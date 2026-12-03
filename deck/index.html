@@ -105,9 +105,9 @@
     .mrow .tag img.me { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
 
     /* slide 3: one reply, and the questions it leaves */
-    .lone { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 28px; }
-    .lone .mail { width: 760px; box-shadow: 0 12px 32px rgba(17,24,39,.06); }
-    .asks { display: flex; gap: 12px; }
+    .lone { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+    .lone .mail { width: 100%; box-shadow: 0 12px 32px rgba(17,24,39,.06); }
+    .asks { display: flex; flex-wrap: wrap; gap: 12px; }
     .asks span { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 24px; border: 1px dashed #cfd3d9; font-size: 20px; color: var(--text-secondary); }
 
     /* slide 5: three parts, one icon each */
@@ -180,9 +180,12 @@
     </section>
 
     <!-- 3: the core problem, shown -->
-    <section class="slide s-compare">
-      <div class="kicker">The real problem</div>
-      <h2>Seeing what it did isn't enough to trust it.</h2>
+    <section class="slide">
+      <div class="split">
+        <div>
+          <div class="kicker">The real problem</div>
+          <h2>Seeing what it did isn't enough to trust it.</h2>
+        </div>
       <div class="lone">
         <div class="mail">
           <div class="from"><span class="orb"></span><b>Planned agent</b>Sent 08:41</div>
@@ -193,6 +196,7 @@
           <span><svg class="i"><use href="#i-can"/></svg>Was it allowed to?</span>
           <span><svg class="i"><use href="#i-decide"/></svg>Why did it send it?</span>
         </div>
+      </div>
       </div>
     </section>
 
