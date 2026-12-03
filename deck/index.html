@@ -49,29 +49,15 @@
     .mrow.you .tag { color: var(--text-primary); font-weight: 500; }
     .inbox .fade { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
 
-    /* the same reply, with and without context */
     .s-compare, .s-fill { display: flex; flex-direction: column; }
     .s-fill > .vs, .s-fill > .inout, .s-fill > .tiles { margin-top: auto !important; margin-bottom: auto; }
-    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: auto 0; }
-    .compare .label { font-size: 18px; color: var(--text-subtle); margin-bottom: 14px; }
     .mail { background: var(--bg-low); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px 36px; }
     .mail .from { display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--text-subtle); }
     .mail .from .orb { width: 22px; height: 22px; }
     .mail .from b { color: var(--text-primary); font-weight: 500; }
     .mail .body { font-size: 26px; line-height: 1.45; margin-top: 14px; }
-    .ctx { display: grid; gap: 14px; margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--border-subtle); }
-    .ctx div { display: grid; grid-template-columns: 32px 170px 1fr; align-items: center; font-size: 21px; color: var(--text-secondary); }
-    .ctx b { font-weight: 500; color: var(--text-primary); }
-    .ctx .unknown { color: var(--text-subtle); }
     svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--text-subtle); }
 
-    /* three live screens in a row */
-    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
-    /* cropped to the agent panel: it starts 616px in, after the nav and the list */
-    .trio .window { height: 330px; }
-    .trio .window iframe { width: 1440px; height: 900px; left: -329px; transform: scale(.534); }
-    .trio b { display: block; margin-top: 18px; font-size: 26px; font-weight: 500; }
-    .trio p { margin-top: 6px; font-size: 19px; line-height: 1.4; color: var(--text-secondary); }
 
     /* figure slides: one line of words, the live prototype large */
     .s-fig { display: grid; grid-template-columns: 1fr 1040px; gap: 56px; align-items: center; padding: 0 64px 0 112px; }
@@ -89,13 +75,7 @@
     .notice .nh b { color: var(--text-primary); font-weight: 500; }
     .notice p { font-size: 22px; line-height: 1.45; margin-top: 14px; }
     .notice .btn { display: inline-block; margin-top: 18px; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border-subtle); font-size: 18px; font-weight: 500; }
-    .ping { display: flex; flex-direction: column; gap: 10px; }
-    .ping div { width: 420px; height: 52px; border-radius: 12px; background: var(--bg-low); border: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 12px; padding: 0 16px; opacity: .5; }
-    .ping div i { height: 8px; border-radius: 4px; background: rgba(17,24,39,.08); }
-    .vs { display: grid; grid-template-columns: auto auto; gap: 96px; align-items: center; justify-content: center; margin-top: 64px; }
-    .vs .cap { margin-top: 18px; font-size: 19px; color: var(--text-subtle); text-align: center; }
-    .strike { position: relative; }
-    .strike::after { content: ""; position: absolute; left: -12px; right: -12px; top: 50%; height: 2px; background: var(--text-primary); transform: rotate(-8deg); }
+    .vs { display: flex; justify-content: center; margin-top: 64px; }
 
     /* in and out */
     .inout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 56px; }
@@ -121,6 +101,28 @@
     .three { display: flex; gap: 12px; justify-content: center; margin-top: 40px; }
     .three span { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--bg-low); border: 1px solid var(--border-subtle); font-size: 20px; }
 
+    /* slide 2: the planner's face on what reaches them */
+    .mrow .tag img.me { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+
+    /* slide 3: one reply, and the questions it leaves */
+    .lone { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+    .lone .mail { width: 760px; box-shadow: 0 12px 32px rgba(17,24,39,.06); }
+    .asks { display: flex; gap: 12px; }
+    .asks span { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 24px; border: 1px dashed #cfd3d9; font-size: 20px; color: var(--text-secondary); }
+
+    /* slide 5: three parts, one icon each */
+    .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: auto 0; }
+    .part { background: var(--bg-low); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 36px; }
+    .big-ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--bg-base); margin-bottom: 40px; }
+    .big-ic svg.i { width: 30px; height: 30px; color: var(--text-primary); stroke-width: 1.6; }
+    .part b { display: block; font-size: 30px; font-weight: 500; }
+    .part p { margin-top: 10px; font-size: 21px; line-height: 1.45; color: var(--text-secondary); }
+
+    /* slide 15: an icon per question */
+    .tile .glyph + b, .tile .tile-ic + b { margin-top: 72px; }
+    .tile { min-height: 0 !important; }
+    .tile-ic svg.i { width: 34px; height: 34px; color: var(--text-primary); stroke-width: 1.6; }
+
     /* ?thumb: a still for the cover page */
     .thumb .ctrl { display: none; }
     .thumb .slide { box-shadow: none; border-radius: 0; }
@@ -140,6 +142,9 @@
     <symbol id="i-know" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
     <symbol id="i-can" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
     <symbol id="i-decide" viewBox="0 0 24 24"><path d="M10 6h11"/><path d="M10 12h11"/><path d="M10 18h11"/><path d="m3 6 1 1 2-2"/><path d="m3 12 1 1 2-2"/><path d="m3 18 1 1 2-2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
   </svg>
 
   <div class="viewport"><div class="stage">
@@ -157,16 +162,16 @@
         <div>
           <div class="kicker">The brief</div>
           <h2>The agent answers attendees now. The planner has lost the pulse.</h2>
-          <p class="lead">Hundreds of threads across several events. The planner only sees what reaches them.</p>
+          <p class="lead">Hundreds of threads. The planner only sees the few that reach them.</p>
         </div>
         <div class="inbox"><div class="fade">
           <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:56%"></i><i style="width:78%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
           <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:44%"></i><i style="width:70%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
-          <div class="mrow you"><span class="pic"></span><span class="ln"><i style="width:50%"></i><i style="width:74%"></i></span><span class="tag">Needs you</span></div>
-          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:60%"></i><i style="width:66%"></i></span><span class="tag"><span class="orb"></span>Waiting on hotel</span></div>
+          <div class="mrow you"><span class="pic"></span><span class="ln"><i style="width:50%"></i><i style="width:74%"></i></span><span class="tag"><img class="me" src="../prototype/avatars/sam.jpg" alt="">Needs you</span></div>
+          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:60%"></i><i style="width:66%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
           <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:40%"></i><i style="width:72%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
           <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:52%"></i><i style="width:80%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
-          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:46%"></i><i style="width:64%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+          <div class="mrow you"><span class="pic"></span><span class="ln"><i style="width:46%"></i><i style="width:64%"></i></span><span class="tag"><img class="me" src="../prototype/avatars/sam.jpg" alt="">Needs you</span></div>
           <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:58%"></i><i style="width:76%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
           <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:42%"></i><i style="width:68%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
           <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:54%"></i><i style="width:72%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
@@ -178,30 +183,15 @@
     <section class="slide s-compare">
       <div class="kicker">The real problem</div>
       <h2>Seeing what it did isn't enough to trust it.</h2>
-      <div class="compare">
-        <div>
-          <div class="label">What a planner sees today</div>
-          <div class="mail">
-            <div class="from"><span class="orb"></span><b>Planned agent</b>Sent 08:41</div>
-            <div class="body">Hi Jordan, coaches can park on level P2 of the venue car park. There's no charge.</div>
-            <div class="ctx">
-              <div><svg class="i"><use href="#i-know"/></svg><b>Where from?</b><span class="unknown">Unknown</span></div>
-              <div><svg class="i"><use href="#i-can"/></svg><b>Allowed to?</b><span class="unknown">Unknown</span></div>
-              <div><svg class="i"><use href="#i-decide"/></svg><b>Why send it?</b><span class="unknown">Unknown</span></div>
-            </div>
-          </div>
+      <div class="lone">
+        <div class="mail">
+          <div class="from"><span class="orb"></span><b>Planned agent</b>Sent 08:41</div>
+          <div class="body">Hi Jordan, coaches can park on level P2 of the venue car park. There's no charge.</div>
         </div>
-        <div>
-          <div class="label">What they need to trust it</div>
-          <div class="mail">
-            <div class="from"><span class="orb"></span><b>Planned agent</b>Sent 08:41</div>
-            <div class="body">Hi Jordan, coaches can park on level P2 of the venue car park. There's no charge.</div>
-            <div class="ctx">
-              <div><svg class="i"><use href="#i-know"/></svg><b>It knows</b><span>Venue guide, which you added</span></div>
-              <div><svg class="i"><use href="#i-can"/></svg><b>It can</b><span>Reply to attendees, nothing else</span></div>
-              <div><svg class="i"><use href="#i-decide"/></svg><b>It decided</b><span>Answers in your docs, it sends itself</span></div>
-            </div>
-          </div>
+        <div class="asks">
+          <span><svg class="i"><use href="#i-know"/></svg>What did it know?</span>
+          <span><svg class="i"><use href="#i-can"/></svg>Was it allowed to?</span>
+          <span><svg class="i"><use href="#i-decide"/></svg>Why did it send it?</span>
         </div>
       </div>
     </section>
@@ -218,14 +208,14 @@
       </div>
     </section>
 
-    <!-- 5: the mental model, as the product shows it -->
-    <section class="slide">
+    <!-- 5: the mental model -->
+    <section class="slide s-fill">
       <div class="kicker">The mental model</div>
       <h2>So the product shows its context, in three parts.</h2>
-      <div class="trio">
-        <div><div class="window"><iframe data-src="../prototype/?shot=know" title="What it knows" tabindex="-1"></iframe></div><b>What it knows</b><p>Your docs for each event, and the gaps in them.</p></div>
-        <div><div class="window"><iframe data-src="../prototype/?shot=can" title="What it can do" tabindex="-1"></iframe></div><b>What it can do</b><p>Each connected system, and whether it can act or only read.</p></div>
-        <div><div class="window"><iframe data-src="../prototype/?shot=rules" title="How it decides" tabindex="-1"></iframe></div><b>How it decides</b><p>What always comes to you, and the rules for the rest.</p></div>
+      <div class="parts">
+        <div class="part"><span class="big-ic"><svg class="i"><use href="#i-know"/></svg></span><b>What it knows</b><p>Your docs for each event, and the gaps in them.</p></div>
+        <div class="part"><span class="big-ic"><svg class="i"><use href="#i-can"/></svg></span><b>What it can do</b><p>Each connected system, and whether it can act or only read.</p></div>
+        <div class="part"><span class="big-ic"><svg class="i"><use href="#i-decide"/></svg></span><b>How it decides</b><p>What always comes to you, and the rules for the rest.</p></div>
       </div>
     </section>
 
@@ -289,22 +279,10 @@
       <div class="kicker">Outside Planned</div>
       <h2>One message a day, not a ping per email.</h2>
       <div class="vs">
-        <div>
-          <div class="ping strike">
-            <div><span class="orb" style="width:20px;height:20px;opacity:.6"></span><i style="width:240px"></i></div>
-            <div><span class="orb" style="width:20px;height:20px;opacity:.6"></span><i style="width:200px"></i></div>
-            <div><span class="orb" style="width:20px;height:20px;opacity:.6"></span><i style="width:260px"></i></div>
-            <div><span class="orb" style="width:20px;height:20px;opacity:.6"></span><i style="width:180px"></i></div>
-          </div>
-          <div class="cap">A ping for everything</div>
-        </div>
-        <div>
-          <div class="notice">
-            <div class="nh"><span class="orb"></span><b>Planned agent</b>08:00</div>
-            <p>Morning Sam. 3 requests need you today, the soonest at 12:00. I handled 42 others.</p>
-            <span class="btn">Open inbox</span>
-          </div>
-          <div class="cap">Once a day, in email or chat</div>
+        <div class="notice">
+          <div class="nh"><span class="orb"></span><b>Planned agent</b>08:00</div>
+          <p>Morning Sam. 3 requests need you today, the soonest at 12:00. I handled 42 others.</p>
+          <span class="btn">Open inbox</span>
         </div>
       </div>
     </section>
@@ -336,10 +314,10 @@
       <div class="kicker">Open questions</div>
       <h2>What I'd ask Planned.</h2>
       <div class="tiles">
-        <div class="tile"><b>Volume</b><p>How many emails per event per day at peak?</p></div>
-        <div class="tile"><b>The team</b><p>One planner per event, or a team sharing inboxes?</p></div>
-        <div class="tile"><b>Reach</b><p>Can the agent refund or rebook today, or only message?</p></div>
-        <div class="tile"><b>Accountability</b><p>Who answers for a wrong medical reply?</p></div>
+        <div class="tile"><span class="tile-ic"><svg class="i"><use href="#i-volume"/></svg></span><b>Volume</b><p>How many emails per event per day at peak?</p></div>
+        <div class="tile"><span class="tile-ic"><svg class="i"><use href="#i-team"/></svg></span><b>The team</b><p>One planner per event, or a team sharing inboxes?</p></div>
+        <div class="tile"><span class="tile-ic"><svg class="i"><use href="#i-can"/></svg></span><b>Reach</b><p>Can the agent refund or rebook today, or only message?</p></div>
+        <div class="tile"><span class="tile-ic"><svg class="i"><use href="#i-shield"/></svg></span><b>Accountability</b><p>Who answers for a wrong medical reply?</p></div>
       </div>
     </section>
 
