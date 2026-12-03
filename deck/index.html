@@ -123,6 +123,26 @@
     .tile { min-height: 0 !important; }
     .tile-ic svg.i { width: 34px; height: 34px; color: var(--text-primary); stroke-width: 1.6; }
 
+    /* title slide: the agent, with the inbox drifting past behind it */
+    .s-title h1 { font-size: 84px; position: relative; }
+    .s-title .lead { position: relative; }
+    .hero { position: absolute; right: 72px; top: 0; bottom: 0; width: 440px; }
+    .flow { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+    .flow-track { animation: flow 48s linear infinite; }
+    .flow-track .mrow { background: var(--bg-low); border: 1px solid var(--border-subtle); margin-bottom: 10px; height: 62px; border-radius: 12px; }
+    .flow-track .mrow.you { background: var(--bg-low); }
+    @keyframes flow { to { transform: translateY(-50%); } }
+    .big-orb { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: linear-gradient(150deg, #36b9b4 0%, #2f95cf 55%, #2b66c4 100%); box-shadow: 0 0 0 28px rgba(246,247,249,.92), 0 0 0 29px var(--border-subtle), 0 40px 80px rgba(43,102,196,.28); animation: bob 6s ease-in-out infinite; }
+    .big-orb { overflow: hidden; }
+    .eyes { position: absolute; inset: 0; transform: translate(var(--ex, 0px), var(--ey, 0px)); }
+    .eyes i { position: absolute; border-radius: 999px; background: #fffaf5; animation: blink 4.6s infinite; }
+    /* looking left, toward the title */
+    .eyes i:first-child { left: 40.2%; top: 19.5%; width: 8.5%; height: 19.9%; transform: rotate(27deg); }
+    .eyes i:last-child { left: 18.4%; top: 14.6%; width: 5.8%; height: 19.7%; transform: rotate(27deg); }
+    @keyframes blink { 0%, 90%, 100% { scale: 1; } 93% { scale: 1 .1; } 96% { scale: 1; } }
+    @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+    @media (prefers-reduced-motion: reduce) { .flow-track, .big-orb, .eyes i { animation: none; } }
+
     /* ?thumb: a still for the cover page */
     .thumb .ctrl { display: none; }
     .thumb .slide { box-shadow: none; border-radius: 0; }
@@ -151,6 +171,39 @@
 
     <!-- 1 -->
     <section class="slide s-title">
+      <div class="hero" aria-hidden="true">
+        <div class="flow"><div class="flow-track">
+          <div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:56%"></i><i style="width:78%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:44%"></i><i style="width:70%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow you"><span class="pic"></span><span class="ln"><i style="width:50%"></i><i style="width:74%"></i></span><span class="tag"><img class="me" src="../prototype/avatars/sam.jpg" alt="">Needs you</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:60%"></i><i style="width:66%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:40%"></i><i style="width:72%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:52%"></i><i style="width:80%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:46%"></i><i style="width:64%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow you"><span class="pic"></span><span class="ln"><i style="width:58%"></i><i style="width:76%"></i></span><span class="tag"><img class="me" src="../prototype/avatars/sam.jpg" alt="">Needs you</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:42%"></i><i style="width:68%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:54%"></i><i style="width:72%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:48%"></i><i style="width:70%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:62%"></i><i style="width:74%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+          </div>
+          <div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:56%"></i><i style="width:78%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:44%"></i><i style="width:70%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow you"><span class="pic"></span><span class="ln"><i style="width:50%"></i><i style="width:74%"></i></span><span class="tag"><img class="me" src="../prototype/avatars/sam.jpg" alt="">Needs you</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:60%"></i><i style="width:66%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:40%"></i><i style="width:72%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:52%"></i><i style="width:80%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:46%"></i><i style="width:64%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow you"><span class="pic"></span><span class="ln"><i style="width:58%"></i><i style="width:76%"></i></span><span class="tag"><img class="me" src="../prototype/avatars/sam.jpg" alt="">Needs you</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:42%"></i><i style="width:68%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:54%"></i><i style="width:72%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:48%"></i><i style="width:70%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+            <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:62%"></i><i style="width:74%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
+          </div>
+        </div></div>
+        <div class="big-orb"><span class="eyes"><i></i><i></i></span></div>
+      </div>
       <div class="mark">Design take-home for Planned</div>
       <h1>You can't trust an agent<br>you never briefed.</h1>
       <p class="lead">An inbox for event planners who work alongside an AI agent.</p>
@@ -376,6 +429,17 @@
     });
     document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => show(at + +b.dataset.go)));
     show(at);
+
+    const orb = document.querySelector(".big-orb"), eyes = orb.querySelector(".eyes"), gaze = { x: 0, y: 0, tx: 0, ty: 0 };
+    addEventListener("pointermove", (e) => {
+      const r = orb.getBoundingClientRect(), cl = (v) => Math.max(-1, Math.min(1, v));
+      gaze.tx = cl((e.clientX - r.left - r.width / 2) / (r.width * 3)); gaze.ty = cl((e.clientY - r.top - r.height / 2) / (r.height * 3));
+    });
+    (function step() {
+      gaze.x += (gaze.tx - gaze.x) * 0.08; gaze.y += (gaze.ty - gaze.y) * 0.08;
+      eyes.style.setProperty("--ex", gaze.x * (gaze.x < 0 ? 6 : 50) + "px"); eyes.style.setProperty("--ey", gaze.y * (gaze.y < 0 ? 6 : 16) + "px"); // the eyes rest left, so they have more room to look right
+      requestAnimationFrame(step);
+    })();
   </script>
 </body>
 </html>
