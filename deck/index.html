@@ -185,29 +185,37 @@
     .chain svg.i { color: var(--text-primary); }
     .chain .arrow-r { width: 16px; flex: none; }
 
-    /* outside Planned: the daily summary as an email */
-    .mail { display: grid; grid-template-columns: 380px 1fr; width: 1120px; height: 540px; background: var(--bg-low); border: 1px solid var(--border-subtle); border-radius: 16px; box-shadow: 0 12px 32px rgba(17,24,39,.08); overflow: hidden; text-align: left; }
-    .mail .orb { width: 32px; height: 32px; flex: none; }
-    .mail-list { border-right: 1px solid var(--border-subtle); padding: 12px; display: flex; flex-direction: column; gap: 4px; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
-    .ml-row { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 10px; }
-    .ml-row.on { background: rgba(17,24,39,.05); }
-    .ml-row > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-    .ml-row b { font-size: 17px; font-weight: 500; }
-    .ml-row span { font-size: 16px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ml-row em, .mr-from em { font-style: normal; font-size: 15px; color: var(--text-subtle); align-self: flex-start; padding-top: 2px; }
-    .ml-row:not(.on) { opacity: .7; }
-    .mail-read { padding: 36px 44px; }
-    .mr-subject { font-size: 28px; font-weight: 500; letter-spacing: -.01em; }
-    .mr-from { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
-    .mr-from > div { display: flex; flex-direction: column; flex: 1; }
-    .mr-from b { font-size: 17px; font-weight: 500; }
-    .mr-from span { font-size: 15px; color: var(--text-subtle); }
-    .mail-read p { font-size: 20px; line-height: 1.45; margin-top: 24px; }
-    .mr-items { margin-top: 14px; border-top: 1px solid var(--border-subtle); }
-    .mr-items > div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); font-size: 19px; }
-    .mr-items em { font-style: normal; color: var(--text-subtle); }
-    .mail-read .btn { display: inline-block; margin-top: 22px; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border-subtle); font-size: 17px; font-weight: 500; }
-    .mail-read p.mr-foot { font-size: 16px; color: var(--text-subtle); margin-top: 18px; }
+    /* outside Planned: the daily summary, in team chat */
+    .chat { display: grid; grid-template-columns: 260px 1fr; width: 1120px; height: 560px; background: var(--bg-low); border: 1px solid var(--border-subtle); border-radius: 16px; box-shadow: 0 12px 32px rgba(17,24,39,.08); overflow: hidden; text-align: left; }
+    .chat .orb { width: 22px; height: 22px; flex: none; }
+    .ch-side { background: #1f2430; color: rgba(255,255,255,.66); padding: 20px 12px; font-size: 16px; }
+    .ch-ws { color: #fff; font-size: 18px; font-weight: 600; padding: 0 10px 16px; }
+    .ch-h { font-size: 13px; padding: 14px 10px 6px; color: rgba(255,255,255,.45); }
+    .ch-ch { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; }
+    .ch-ch.on { background: rgba(255,255,255,.12); color: #fff; }
+    .ch-ch .orb { width: 18px; height: 18px; }
+    .ch-ch .dot { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.2); }
+    .ch-main { display: flex; flex-direction: column; min-width: 0; }
+    .ch-top { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 28px; border-bottom: 1px solid var(--border-subtle); font-size: 18px; }
+    .ch-top b { font-weight: 600; }
+    .app { font-size: 12px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: rgba(17,24,39,.07); color: var(--text-secondary); }
+    .ch-feed { flex: 1; padding: 8px 28px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .ch-day { position: relative; text-align: center; margin: 14px 0 6px; }
+    .ch-day::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--border-subtle); }
+    .ch-day span { position: relative; background: var(--bg-low); padding: 2px 12px; border: 1px solid var(--border-subtle); border-radius: 12px; font-size: 13px; color: var(--text-subtle); }
+    .ch-msg { display: flex; gap: 14px; padding: 8px 0; }
+    .ch-msg > .orb { width: 40px; height: 40px; }
+    .ch-msg > div { flex: 1; min-width: 0; }
+    .ch-msg.old { opacity: .55; }
+    .ch-who { display: flex; align-items: baseline; gap: 10px; }
+    .ch-who b { font-size: 17px; font-weight: 600; }
+    .ch-who em { font-style: normal; font-size: 14px; color: var(--text-subtle); }
+    .ch-msg p { font-size: 18px; line-height: 1.45; margin-top: 2px; }
+    .ch-msg ul { list-style: none; margin: 10px 0 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--border-subtle); }
+    .ch-msg li { display: flex; justify-content: space-between; max-width: 560px; font-size: 17px; padding: 4px 0; }
+    .ch-msg li em { font-style: normal; color: var(--text-subtle); }
+    .ch-msg .btn { display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border-subtle); font-size: 15px; font-weight: 600; }
+    .ch-compose { margin: 8px 28px 20px; height: 48px; display: flex; align-items: center; padding: 0 16px; border: 1px solid var(--border-subtle); border-radius: 10px; font-size: 16px; color: var(--text-subtle); }
 
     /* ?thumb: a still for the cover page */
     .thumb .ctrl { display: none; }
@@ -400,11 +408,11 @@
     <!-- what I ruled out -->
     <section class="slide s-fill">
       <div class="kicker">What I ruled out</div>
-      <h2>Each one hides why the agent acted.</h2>
+      <h2>Each one pulls the decision away from the email.</h2>
       <div class="tiles t3">
-        <div class="tile ruled"><span class="tile-ic"><svg class="i"><use href="#i-chart"/></svg></span><b>A dashboard</b><p>Shows outcomes, not reasoning. It invites watching instead of acting.</p></div>
-        <div class="tile ruled"><span class="tile-ic"><svg class="i"><use href="#i-cards"/></svg></span><b>Decision cards</b><p>They hide the conversation you'd need to check the agent.</p></div>
-        <div class="tile ruled"><span class="tile-ic"><svg class="i"><use href="#i-chat"/></svg></span><b>Chat only</b><p>A good nudge, but not enough context to decide on money or contracts.</p></div>
+        <div class="tile ruled"><span class="tile-ic"><svg class="i"><use href="#i-chart"/></svg></span><b>A dashboard</b><p>Shows totals, not threads. You watch numbers instead of answering people.</p></div>
+        <div class="tile ruled"><span class="tile-ic"><svg class="i"><use href="#i-cards"/></svg></span><b>Decision cards</b><p>Approve or reject, with the email stripped out. You can't check what the guest actually said.</p></div>
+        <div class="tile ruled"><span class="tile-ic"><svg class="i"><use href="#i-chat"/></svg></span><b>Chat only</b><p>Quick to reply to, but too small to read a contract or a long thread.</p></div>
       </div>
     </section>
 
@@ -468,25 +476,31 @@
       <div class="kicker">Outside Planned</div>
       <h2>One message a day, not a ping per email.</h2>
       <div class="vs">
-        <div class="mail">
-          <div class="mail-list">
-            <div class="ml-row on"><span class="orb"></span><div><b>Planned agent</b><span>3 things need you today</span></div><em>08:00</em></div>
-            <div class="ml-row"><span class="orb"></span><div><b>Planned agent</b><span>1 thing needs you today</span></div><em>2026-12-03</em></div>
-            <div class="ml-row"><span class="orb"></span><div><b>Planned agent</b><span>Nothing needs you today</span></div><em>2026-12-02</em></div>
-            <div class="ml-row"><span class="orb"></span><div><b>Planned agent</b><span>2 things need you today</span></div><em>2026-12-01</em></div>
-            <div class="ml-row"><span class="orb"></span><div><b>Planned agent</b><span>4 things need you today</span></div><em>2026-11-30</em></div>
+        <div class="chat">
+          <div class="ch-side">
+            <div class="ch-ws">Fernway Events</div>
+            <div class="ch-h">Channels</div>
+            <div class="ch-ch"># general</div>
+            <div class="ch-ch"># fernway-forum</div>
+            <div class="ch-ch"># suppliers</div>
+            <div class="ch-h">Direct messages</div>
+            <div class="ch-ch"><span class="dot"></span>Noa</div>
+            <div class="ch-ch on"><span class="orb"></span>Planned agent</div>
           </div>
-          <div class="mail-read">
-            <div class="mr-subject">3 things need you today</div>
-            <div class="mr-from"><span class="orb"></span><div><b>Planned agent</b><span>To Sam</span></div><em>08:00</em></div>
-            <p>Morning Sam. I handled 42 emails since yesterday. These 3 need you:</p>
-            <div class="mr-items">
-              <div><span>Hotel is 8 rooms short</span><em>Due 12:00</em></div>
-              <div><span>Charged in the wrong currency</span><em>Due today</em></div>
-              <div><span>Coeliac guest, safe meals</span><em>Due tomorrow</em></div>
+          <div class="ch-main">
+            <div class="ch-top"><span class="orb"></span><b>Planned agent</b><span class="app">App</span></div>
+            <div class="ch-feed">
+              <div class="ch-day"><span>2026-12-03</span></div>
+              <div class="ch-msg old"><span class="orb"></span><div><div class="ch-who"><b>Planned agent</b><em>08:00</em></div><p>Morning Sam. Nothing needs you today. I handled 37 emails.</p></div></div>
+              <div class="ch-day"><span>Today</span></div>
+              <div class="ch-msg"><span class="orb"></span><div>
+                <div class="ch-who"><b>Planned agent</b><em>08:00</em></div>
+                <p>Morning Sam. I handled 42 emails since yesterday. These 3 need you:</p>
+                <ul><li>Hotel is 8 rooms short<em>Due 12:00</em></li><li>Charged in the wrong currency<em>Due today</em></li><li>Coeliac guest, safe meals<em>Due tomorrow</em></li></ul>
+                <span class="btn">Open inbox</span>
+              </div></div>
             </div>
-            <span class="btn">Open inbox</span>
-            <p class="mr-foot">That's all from me today. Next summary tomorrow at 08:00.</p>
+            <div class="ch-compose">Message Planned agent</div>
           </div>
         </div>
       </div>
