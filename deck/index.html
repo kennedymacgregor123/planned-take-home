@@ -145,6 +145,33 @@
     @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
     @media (prefers-reduced-motion: reduce) { .flow-track, .big-orb, .eyes i { animation: none; } }
 
+    /* the gap in the brief: email in, an agent nobody briefed, two outcomes */
+    .flowchart { display: flex; align-items: center; justify-content: center; gap: 0; margin: auto 0; zoom: 1.4; }
+    .fc-card { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 22px; border-radius: 14px; background: var(--bg-low); border: 1px solid var(--border-subtle); font-size: 21px; white-space: nowrap; }
+    .fc-card .orb { width: 22px; height: 22px; }
+    .fc-card img.me { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+    .fc-out { display: flex; flex-direction: column; gap: 16px; }
+    .fc-arrow { position: relative; width: 64px; height: 2px; background: #cfd3d9; flex: none; }
+    .fc-arrow::after { content: ""; position: absolute; right: -1px; top: -5px; width: 10px; height: 10px; border-top: 2px solid #cfd3d9; border-right: 2px solid #cfd3d9; transform: rotate(45deg); }
+    .fc-agent { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 40px 32px 28px; border: 2px dashed #cfd3d9; border-radius: 24px; }
+    .fc-agent > .orb { width: 72px; height: 72px; }
+    .fc-tag { position: absolute; top: -15px; padding: 2px 12px; background: var(--bg-base); font-size: 18px; color: var(--text-subtle); }
+    .fc-asks { display: flex; flex-direction: column; gap: 10px; }
+    .fc-asks span { display: flex; align-items: center; gap: 10px; font-size: 19px; color: var(--text-subtle); }
+
+    /* why an inbox: the tabs are the agent's states */
+    .tabmap { display: flex; flex-direction: column; gap: 18px; zoom: 1.2; }
+    .tabmap > div { display: grid; grid-template-columns: 180px 56px 1fr; align-items: center; font-size: 22px; color: var(--text-secondary); }
+    .tabmap .tab { justify-self: start; height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 22px; background: rgba(17,24,39,.04); font-size: 20px; font-weight: 500; color: var(--text-primary); }
+    .tabmap .tab.on { background: var(--bg-low); border: 1px solid var(--border-subtle); box-shadow: 0 1px 2px rgba(17,24,39,.05); }
+    .arrow-r { position: relative; width: 32px; height: 2px; background: #cfd3d9; }
+    .arrow-r::after { content: ""; position: absolute; right: -1px; top: -4px; width: 8px; height: 8px; border-top: 2px solid #cfd3d9; border-right: 2px solid #cfd3d9; transform: rotate(45deg); }
+
+    /* what I ruled out */
+    .tiles.t3 { grid-template-columns: repeat(3, 1fr); }
+    .tile.ruled { background: none; border-style: dashed; border-color: #cfd3d9; }
+    .tile.ruled .tile-ic svg.i { color: var(--text-subtle); }
+
     /* ?thumb: a still for the cover page */
     .thumb .ctrl { display: none; }
     .thumb .slide { box-shadow: none; border-radius: 0; }
@@ -167,6 +194,10 @@
     <symbol id="i-volume" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></symbol>
     <symbol id="i-team" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2"/><path d="M12 10v7"/><path d="M17 6v11"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
   </svg>
 
   <div class="viewport"><div class="stage">
@@ -235,6 +266,30 @@
       </div>
     </section>
 
+    <!-- the gap in the brief -->
+    <section class="slide s-fill">
+      <div class="kicker">What the brief leaves out</div>
+      <h2>It says what the agent does. Never how it decides.</h2>
+      <div class="flowchart">
+        <div class="fc-card"><svg class="i"><use href="#i-mail"/></svg>An attendee emails</div>
+        <span class="fc-arrow"></span>
+        <div class="fc-agent">
+          <span class="orb"></span>
+          <span class="fc-tag">Not in the brief</span>
+          <div class="fc-asks">
+            <span><svg class="i"><use href="#i-know"/></svg>What it knows</span>
+            <span><svg class="i"><use href="#i-can"/></svg>What it can do</span>
+            <span><svg class="i"><use href="#i-decide"/></svg>How it decides</span>
+          </div>
+        </div>
+        <span class="fc-arrow"></span>
+        <div class="fc-out">
+          <div class="fc-card"><span class="orb"></span>Handles it</div>
+          <div class="fc-card"><img class="me" src="../prototype/avatars/sam.jpg" alt="">Brings it to the planner</div>
+        </div>
+      </div>
+    </section>
+
     <!-- 3: the core problem, shown -->
     <section class="slide">
       <div class="split">
@@ -276,6 +331,33 @@
         <div class="part"><span class="big-ic"><svg class="i"><use href="#i-know"/></svg></span><b>What it knows</b><p>Your docs for each event, and the gaps in them.</p></div>
         <div class="part"><span class="big-ic"><svg class="i"><use href="#i-can"/></svg></span><b>What it can do</b><p>Each connected system, and whether it can act or only read.</p></div>
         <div class="part"><span class="big-ic"><svg class="i"><use href="#i-decide"/></svg></span><b>How it decides</b><p>What always comes to you, and the rules for the rest.</p></div>
+      </div>
+    </section>
+
+    <!-- why an inbox -->
+    <section class="slide">
+      <div class="split">
+        <div>
+          <div class="kicker">Why an inbox</div>
+          <h2>The work is already email. So the tool is an inbox.</h2>
+          <p class="lead">Nothing new to learn, one place across every event, and the agent's reasoning sits right next to the conversation.</p>
+        </div>
+        <div class="tabmap">
+          <div><span class="tab on">Needs you</span><span class="arrow-r"></span><span>Brought to you, with the reason</span></div>
+          <div><span class="tab">In progress</span><span class="arrow-r"></span><span>Waiting on a supplier or guest</span></div>
+          <div><span class="tab">All</span><span class="arrow-r"></span><span>Everything, including what it handled</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- what I ruled out -->
+    <section class="slide s-fill">
+      <div class="kicker">What I ruled out</div>
+      <h2>Not a dashboard.</h2>
+      <div class="tiles t3">
+        <div class="tile ruled"><span class="tile-ic"><svg class="i"><use href="#i-chart"/></svg></span><b>A dashboard</b><p>Shows outcomes, not reasoning. It invites watching instead of acting.</p></div>
+        <div class="tile ruled"><span class="tile-ic"><svg class="i"><use href="#i-cards"/></svg></span><b>Decision cards</b><p>They hide the conversation you'd need to check the agent.</p></div>
+        <div class="tile ruled"><span class="tile-ic"><svg class="i"><use href="#i-chat"/></svg></span><b>Chat only</b><p>A good nudge, but not enough context to decide on money or contracts.</p></div>
       </div>
     </section>
 
