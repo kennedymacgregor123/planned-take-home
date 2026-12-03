@@ -189,16 +189,17 @@
     .s-mid > .kicker, .s-mid > h2 { text-align: center; margin-left: auto; margin-right: auto; }
     .s-mid > .vs { padding-top: 24px; }
     .chat { display: grid; grid-template-columns: 260px 1fr; width: 1120px; height: 560px; background: var(--bg-low); border: 1px solid var(--border-subtle); border-radius: 16px; box-shadow: 0 12px 32px rgba(17,24,39,.08); overflow: hidden; text-align: left; }
-    .chat .orb { width: 22px; height: 22px; flex: none; }
+    .chat .ag { position: relative; display: inline-block; flex: none; width: 22px; height: 22px; border-radius: 6px; overflow: hidden; background: #dcEFF6; }
+    .chat .ag .orb { position: absolute; width: 120%; height: 120%; left: -30%; top: 34%; }
+    .chat .ag .orb.face i:first-child { top: 13%; }
+    .chat .ag .orb.face i:last-child { top: 8%; }
     .ch-side { background: #1f2430; color: rgba(255,255,255,.66); padding: 20px 12px; font-size: 16px; }
     .ch-ws { color: #fff; font-size: 18px; font-weight: 600; padding: 0 10px 16px; }
     .ch-h { font-size: 13px; padding: 14px 10px 6px; color: rgba(255,255,255,.45); }
     .ch-ch { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; }
     .ch-ch.on { background: rgba(255,255,255,.12); color: #fff; }
     .ch-ch .av { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; }
-    .chat .orb { border-radius: 6px; }
-    .chat .ch-ch .orb { width: 20px; height: 20px; border-radius: 5px; }
-    .chat .ch-msg > .orb { border-radius: 8px; }
+    .chat .ch-ch .ag { width: 20px; height: 20px; border-radius: 5px; }
     .ch-main { display: flex; flex-direction: column; min-width: 0; }
     .ch-top { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 28px; border-bottom: 1px solid var(--border-subtle); font-size: 18px; }
     .ch-top b { font-weight: 600; }
@@ -208,7 +209,7 @@
     .ch-day::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--border-subtle); }
     .ch-day span { position: relative; background: var(--bg-low); padding: 2px 12px; border: 1px solid var(--border-subtle); border-radius: 12px; font-size: 13px; color: var(--text-subtle); }
     .ch-msg { display: flex; gap: 14px; padding: 8px 0; }
-    .ch-msg > .orb { width: 40px; height: 40px; }
+    .ch-msg > .ag { width: 40px; height: 40px; border-radius: 8px; }
     .ch-msg > div { flex: 1; min-width: 0; }
     .ch-msg.old { opacity: .55; }
     .ch-who { display: flex; align-items: baseline; gap: 10px; }
@@ -489,15 +490,15 @@
             <div class="ch-ch"># suppliers</div>
             <div class="ch-h">Direct messages</div>
             <div class="ch-ch"><img class="av" src="../prototype/avatars/noa.jpg" alt="">Noa</div>
-            <div class="ch-ch on"><span class="orb"></span>Planned agent</div>
+            <div class="ch-ch on"><span class="ag"><span class="orb face"><i></i><i></i></span></span>Planned agent</div>
           </div>
           <div class="ch-main">
-            <div class="ch-top"><span class="orb"></span><b>Planned agent</b><span class="app">App</span></div>
+            <div class="ch-top"><span class="ag"><span class="orb face"><i></i><i></i></span></span><b>Planned agent</b><span class="app">App</span></div>
             <div class="ch-feed">
               <div class="ch-day"><span>2026-12-03</span></div>
-              <div class="ch-msg old"><span class="orb"></span><div><div class="ch-who"><b>Planned agent</b><em>08:00</em></div><p>Morning Sam. Nothing needs you today. I handled 37 emails.</p></div></div>
+              <div class="ch-msg old"><span class="ag"><span class="orb face"><i></i><i></i></span></span><div><div class="ch-who"><b>Planned agent</b><em>08:00</em></div><p>Morning Sam. Nothing needs you today. I handled 37 emails.</p></div></div>
               <div class="ch-day"><span>Today</span></div>
-              <div class="ch-msg"><span class="orb"></span><div>
+              <div class="ch-msg"><span class="ag"><span class="orb face"><i></i><i></i></span></span><div>
                 <div class="ch-who"><b>Planned agent</b><em>08:00</em></div>
                 <p>Morning Sam. I handled 42 emails since yesterday. These 3 need you:</p>
                 <ul><li>Hotel is 8 rooms short<em>Due 12:00</em></li><li>Charged in the wrong currency<em>Due today</em></li><li>Coeliac guest, safe meals<em>Due tomorrow</em></li></ul>
