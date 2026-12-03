@@ -125,6 +125,8 @@
 
     /* title slide: the agent, with the inbox drifting past behind it */
     .s-title h1 { font-size: 84px; position: relative; }
+    .title-ic { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 32px; border-radius: 16px; background: var(--bg-low); border: 1px solid var(--border-subtle); box-shadow: 0 1px 2px rgba(17,24,39,.05); }
+    .title-ic svg.i { width: 30px; height: 30px; color: var(--text-primary); stroke-width: 1.6; }
     .s-title .lead { position: relative; }
     .hero { position: absolute; right: 72px; top: 0; bottom: 0; width: 440px; }
     .flow { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
@@ -205,6 +207,7 @@
         <div class="big-orb"><span class="eyes"><i></i><i></i></span></div>
       </div>
       <div class="mark">Design take-home for Planned</div>
+      <span class="title-ic"><svg class="i"><use href="#i-volume"/></svg></span>
       <h1>You can't trust an agent<br>you never briefed.</h1>
       <p class="lead">An inbox for event planners who work alongside an AI agent.</p>
     </section>
