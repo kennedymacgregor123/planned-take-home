@@ -86,6 +86,9 @@
     .inout li:last-child { border-bottom: 0; }
     .inout ul { margin: 0; padding: 0; }
     .inout .out li { color: var(--text-subtle); }
+    .why-out { grid-column: 1 / -1; display: flex; gap: 24px; align-items: baseline; }
+    .why-out b { flex: none; font-size: 20px; font-weight: 500; }
+    .why-out p { font-size: 20px; line-height: 1.5; color: var(--text-secondary); }
 
     /* four tiles */
     .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 64px; }
@@ -559,6 +562,7 @@
       <div class="inout">
         <div class="col"><div class="ch">In</div><ul><li>Rules in plain words, suggested by the agent</li><li>One short summary a day</li><li>Deadlines from events and suppliers</li><li>Freedom earned rule by rule</li></ul></div>
         <div class="col out"><div class="ch">Out</div><ul><li>A rule builder</li><li>Dashboards and charts</li><li>SLA timers and assignment</li><li>Bulk sending health, money or contracts</li></ul></div>
+        <div class="why-out"><b>Why no bulk approval?</b><p>The agent already does the bulk work. What reaches you are the exceptions, and exceptions need a look each. If you keep approving the same thing, it should become a rule, not a batch.</p></div>
       </div>
     </section>
 
