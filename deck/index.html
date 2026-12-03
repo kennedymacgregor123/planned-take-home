@@ -193,8 +193,10 @@
     .ch-h { font-size: 13px; padding: 14px 10px 6px; color: rgba(255,255,255,.45); }
     .ch-ch { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; }
     .ch-ch.on { background: rgba(255,255,255,.12); color: #fff; }
-    .ch-ch .orb { width: 18px; height: 18px; }
-    .ch-ch .dot { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.2); }
+    .ch-ch .av { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; }
+    .chat .orb { border-radius: 6px; }
+    .chat .ch-ch .orb { width: 20px; height: 20px; border-radius: 5px; }
+    .chat .ch-msg > .orb { border-radius: 8px; }
     .ch-main { display: flex; flex-direction: column; min-width: 0; }
     .ch-top { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 28px; border-bottom: 1px solid var(--border-subtle); font-size: 18px; }
     .ch-top b { font-weight: 600; }
@@ -484,7 +486,7 @@
             <div class="ch-ch"># fernway-forum</div>
             <div class="ch-ch"># suppliers</div>
             <div class="ch-h">Direct messages</div>
-            <div class="ch-ch"><span class="dot"></span>Noa</div>
+            <div class="ch-ch"><img class="av" src="../prototype/avatars/noa.jpg" alt="">Noa</div>
             <div class="ch-ch on"><span class="orb"></span>Planned agent</div>
           </div>
           <div class="ch-main">
