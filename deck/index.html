@@ -178,6 +178,13 @@
     .tile.ruled { background: none; border-style: dashed; border-color: #cfd3d9; }
     .tile.ruled .tile-ic svg.i { color: var(--text-subtle); }
 
+    /* slide 4: understand the machine, then package it */
+    .chain { display: flex; align-items: center; gap: 6px; margin-top: 40px; }
+    .chain > span:not(.arrow-r) { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 20px; background: var(--bg-low); border: 1px solid var(--border-subtle); font-size: 17px; font-weight: 500; white-space: nowrap; }
+    .chain .orb.face { width: 22px; height: 22px; }
+    .chain svg.i { color: var(--text-primary); }
+    .chain .arrow-r { width: 16px; flex: none; }
+
     /* ?thumb: a still for the cover page */
     .thumb .ctrl { display: none; }
     .thumb .slide { box-shadow: none; border-radius: 0; }
@@ -204,6 +211,7 @@
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2"/><path d="M12 10v7"/><path d="M17 6v11"/></symbol>
     <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
   </svg>
 
   <div class="viewport"><div class="stage">
@@ -303,6 +311,14 @@
         <div>
           <div class="kicker">The real problem</div>
           <h2>Seeing what it did isn't enough to trust it.</h2>
+          <p class="lead">The answers live inside the machine. So I started there, with how the agent works, before deciding what the planner sees.</p>
+          <div class="chain">
+            <span><span class="orb face"><i></i><i></i></span>How it works</span>
+            <span class="arrow-r"></span>
+            <span><svg class="i"><use href="#i-volume"/></svg>What planners see</span>
+            <span class="arrow-r"></span>
+            <span><svg class="i"><use href="#i-check"/></svg>Trust</span>
+          </div>
         </div>
       <div class="lone">
         <div class="mail">
