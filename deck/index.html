@@ -186,6 +186,8 @@
     .chain .arrow-r { width: 16px; flex: none; }
 
     /* outside Planned: the daily summary, in team chat */
+    .s-mid > .kicker, .s-mid > h2 { text-align: center; margin-left: auto; margin-right: auto; }
+    .s-mid > .vs { padding-top: 24px; }
     .chat { display: grid; grid-template-columns: 260px 1fr; width: 1120px; height: 560px; background: var(--bg-low); border: 1px solid var(--border-subtle); border-radius: 16px; box-shadow: 0 12px 32px rgba(17,24,39,.08); overflow: hidden; text-align: left; }
     .chat .orb { width: 22px; height: 22px; flex: none; }
     .ch-side { background: #1f2430; color: rgba(255,255,255,.66); padding: 20px 12px; font-size: 16px; }
@@ -474,7 +476,7 @@
     </section>
 
     <!-- 12: outside Planned -->
-    <section class="slide s-fill">
+    <section class="slide s-fill s-mid">
       <div class="kicker">Outside Planned</div>
       <h2>One message a day, not a ping per email.</h2>
       <div class="vs">
