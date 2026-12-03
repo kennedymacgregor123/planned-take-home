@@ -223,6 +223,20 @@
     .ch-msg .btn { display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border-subtle); font-size: 15px; font-weight: 600; }
     .ch-compose { margin: 8px 28px 20px; height: 48px; display: flex; align-items: center; padding: 0 16px; border: 1px solid var(--border-subtle); border-radius: 10px; font-size: 16px; color: var(--text-subtle); }
 
+    /* scoping: three columns of vertical scopes */
+    .s-fill > .scopes { margin-top: auto !important; margin-bottom: auto; }
+    .scopes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+    .sc-col { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 16px; border: 1px dashed #cfd3d9; }
+    .sc-col.must { border: 1px solid var(--border-subtle); background: var(--bg-low); box-shadow: 0 1px 2px rgba(17,24,39,.05); }
+    .sc-h { display: flex; flex-direction: column; gap: 2px; font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+    .sc-h span { font-size: 17px; font-weight: 400; color: var(--text-subtle); }
+    .sc { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--border-subtle); }
+    .sc i { font-style: normal; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 500; background: rgba(17,24,39,.06); color: var(--text-secondary); }
+    .sc-col.must .sc i { background: var(--text-primary); color: var(--bg-low); }
+    .sc b { display: block; font-size: 19px; font-weight: 500; }
+    .sc p { font-size: 16px; color: var(--text-secondary); margin-top: 2px; }
+    .sc em { display: inline-block; margin-top: 6px; font-style: normal; font-size: 14px; color: var(--text-subtle); }
+
     /* ?thumb: a still for the cover page */
     .thumb .ctrl { display: none; }
     .thumb .slide { box-shadow: none; border-radius: 0; }
@@ -508,6 +522,32 @@
             </div>
             <div class="ch-compose">Message Planned agent</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- scoping: vertical scopes, each ships on its own -->
+    <section class="slide s-fill">
+      <div class="kicker">Scoping</div>
+      <h2>Nine scopes. Each one ships value on its own.</h2>
+      <div class="scopes">
+        <div class="sc-col must">
+          <div class="sc-h">Must<span>Solves the core problem</span></div>
+          <div class="sc"><i>1</i><div><b>Every handoff says why</b><p>The reason, the thread and a draft</p></div></div>
+          <div class="sc"><i>2</i><div><b>Show what it used</b><p>Each sent reply names its source</p></div></div>
+          <div class="sc"><i>3</i><div><b>The brief, read-only</b><p>What it knows, can do, and its rules</p></div></div>
+        </div>
+        <div class="sc-col">
+          <div class="sc-h">Should<span>Builds trust faster</span></div>
+          <div class="sc"><i>4</i><div><b>Learns from mistakes</b><p>A fix or a failed reply becomes a lesson</p></div></div>
+          <div class="sc"><i>5</i><div><b>Rehearse</b><p>Test it before it goes live</p><em>After 3</em></div></div>
+          <div class="sc"><i>6</i><div><b>Edit the brief</b><p>Change rules in plain words</p><em>After 3</em></div></div>
+          <div class="sc"><i>7</i><div><b>Freedom, rule by rule</b><p>From "draft for me" to "just send"</p><em>After 4 and 6</em></div></div>
+        </div>
+        <div class="sc-col">
+          <div class="sc-h">Could<span>Useful, any order</span></div>
+          <div class="sc"><i>8</i><div><b>Daily summary</b><p>One message a day, in chat or email</p></div></div>
+          <div class="sc"><i>9</i><div><b>Handover</b><p>Pass a thread on with its context</p></div></div>
         </div>
       </div>
     </section>
