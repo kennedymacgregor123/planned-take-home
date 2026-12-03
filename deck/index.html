@@ -136,7 +136,7 @@
     @keyframes flow { to { transform: translateY(-50%); } }
     .big-orb { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: linear-gradient(150deg, #36b9b4 0%, #2f95cf 55%, #2b66c4 100%); box-shadow: 0 40px 80px rgba(43,102,196,.28); animation: bob 6s ease-in-out infinite; }
     .big-orb { overflow: hidden; }
-    .eyes { position: absolute; inset: 0; transform: translate(var(--ex, 0px), var(--ey, 0px)); }
+    .eyes { position: absolute; inset: 0; }
     .eyes i { position: absolute; border-radius: 999px; background: #fffaf5; animation: blink 4.6s infinite; }
     /* looking left, toward the title */
     .eyes i:first-child { left: 40.2%; top: 19.5%; width: 8.5%; height: 19.9%; transform: rotate(27deg); }
@@ -433,14 +433,26 @@
     document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => show(at + +b.dataset.go)));
     show(at);
 
-    const orb = document.querySelector(".big-orb"), eyes = orb.querySelector(".eyes"), gaze = { x: 0, y: 0, tx: 0, ty: 0 };
+    // The agent looks around like the orb in the prototype: the eyes morph between looking left and right,
+    // jump to where you point and hold, then drift back to the title when you stop moving.
+    const orb = document.querySelector(".big-orb"), [eA, eB] = orb.querySelectorAll(".eyes i");
+    const REST = { x: -0.9, y: 0.2 }, gaze = { x: REST.x, y: REST.y }, target = { ...REST };
+    let still;
     addEventListener("pointermove", (e) => {
-      const r = orb.getBoundingClientRect(), cl = (v) => Math.max(-1, Math.min(1, v));
-      gaze.tx = cl((e.clientX - r.left - r.width / 2) / (r.width * 3)); gaze.ty = cl((e.clientY - r.top - r.height / 2) / (r.height * 3));
+      const r = orb.getBoundingClientRect(), cl = (v, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, v));
+      const x = cl((e.clientX - r.left - r.width / 2) / (r.width * 1.2)), y = cl((e.clientY - r.top - r.height / 2) / (r.height * 2.5), -0.6, 1);
+      if (Math.hypot(x - target.x, y - target.y) > 0.12) { target.x = x; target.y = y; } // small moves don't count, so the eyes hold
+      clearTimeout(still); still = setTimeout(() => Object.assign(target, REST), 2500);
+    });
+    const mix = (p, q, t) => p + (q - p) * t;
+    const place = (el, t, [l0, l1], [t0, t1], [w0, w1], dy) => Object.assign(el.style, {
+      left: mix(l0, l1, t) + "%", top: mix(t0, t1, t) + dy + "%", width: mix(w0, w1, t) + "%", transform: "rotate(" + mix(27, -27, t) + "deg)",
     });
     (function step() {
-      gaze.x += (gaze.tx - gaze.x) * 0.08; gaze.y += (gaze.ty - gaze.y) * 0.08;
-      eyes.style.setProperty("--ex", gaze.x * (gaze.x < 0 ? 6 : 50) + "px"); eyes.style.setProperty("--ey", gaze.y * (gaze.y < 0 ? 6 : 16) + "px"); // the eyes rest left, so they have more room to look right
+      gaze.x += (target.x - gaze.x) * 0.2; gaze.y += (target.y - gaze.y) * 0.2;
+      const t = (gaze.x + 1) / 2, dy = gaze.y * 7;
+      place(eA, t, [18.4, 51.3], [14.6, 19.5], [5.8, 8.5], dy); // the left eye: far when looking left, near when looking right
+      place(eB, t, [40.2, 75.8], [19.5, 14.6], [8.5, 5.8], dy);
       requestAnimationFrame(step);
     })();
   </script>
