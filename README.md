@@ -1,4 +1,4 @@
-# Trust is a context problem
+# You can't trust an agent you never briefed
 
 A design take-home for Planned: an inbox for event planners who work alongside an AI agent.
 
