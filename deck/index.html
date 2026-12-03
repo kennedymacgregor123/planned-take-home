@@ -185,6 +185,30 @@
     .chain svg.i { color: var(--text-primary); }
     .chain .arrow-r { width: 16px; flex: none; }
 
+    /* outside Planned: the daily summary as an email */
+    .mail { display: grid; grid-template-columns: 380px 1fr; width: 1120px; height: 540px; background: var(--bg-low); border: 1px solid var(--border-subtle); border-radius: 16px; box-shadow: 0 12px 32px rgba(17,24,39,.08); overflow: hidden; text-align: left; }
+    .mail .orb { width: 32px; height: 32px; flex: none; }
+    .mail-list { border-right: 1px solid var(--border-subtle); padding: 12px; display: flex; flex-direction: column; gap: 4px; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+    .ml-row { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 10px; }
+    .ml-row.on { background: rgba(17,24,39,.05); }
+    .ml-row > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .ml-row b { font-size: 17px; font-weight: 500; }
+    .ml-row span { font-size: 16px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ml-row em, .mr-from em { font-style: normal; font-size: 15px; color: var(--text-subtle); align-self: flex-start; padding-top: 2px; }
+    .ml-row:not(.on) { opacity: .7; }
+    .mail-read { padding: 36px 44px; }
+    .mr-subject { font-size: 28px; font-weight: 500; letter-spacing: -.01em; }
+    .mr-from { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+    .mr-from > div { display: flex; flex-direction: column; flex: 1; }
+    .mr-from b { font-size: 17px; font-weight: 500; }
+    .mr-from span { font-size: 15px; color: var(--text-subtle); }
+    .mail-read p { font-size: 20px; line-height: 1.45; margin-top: 24px; }
+    .mr-items { margin-top: 14px; border-top: 1px solid var(--border-subtle); }
+    .mr-items > div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); font-size: 19px; }
+    .mr-items em { font-style: normal; color: var(--text-subtle); }
+    .mail-read .btn { display: inline-block; margin-top: 22px; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border-subtle); font-size: 17px; font-weight: 500; }
+    .mail-read p.mr-foot { font-size: 16px; color: var(--text-subtle); margin-top: 18px; }
+
     /* ?thumb: a still for the cover page */
     .thumb .ctrl { display: none; }
     .thumb .slide { box-shadow: none; border-radius: 0; }
@@ -444,10 +468,26 @@
       <div class="kicker">Outside Planned</div>
       <h2>One message a day, not a ping per email.</h2>
       <div class="vs">
-        <div class="notice">
-          <div class="nh"><span class="orb"></span><b>Planned agent</b>08:00</div>
-          <p>Morning Sam. 3 requests need you today, the soonest at 12:00. I handled 42 others.</p>
-          <span class="btn">Open inbox</span>
+        <div class="mail">
+          <div class="mail-list">
+            <div class="ml-row on"><span class="orb"></span><div><b>Planned agent</b><span>3 things need you today</span></div><em>08:00</em></div>
+            <div class="ml-row"><span class="orb"></span><div><b>Planned agent</b><span>1 thing needs you today</span></div><em>2026-12-03</em></div>
+            <div class="ml-row"><span class="orb"></span><div><b>Planned agent</b><span>Nothing needs you today</span></div><em>2026-12-02</em></div>
+            <div class="ml-row"><span class="orb"></span><div><b>Planned agent</b><span>2 things need you today</span></div><em>2026-12-01</em></div>
+            <div class="ml-row"><span class="orb"></span><div><b>Planned agent</b><span>4 things need you today</span></div><em>2026-11-30</em></div>
+          </div>
+          <div class="mail-read">
+            <div class="mr-subject">3 things need you today</div>
+            <div class="mr-from"><span class="orb"></span><div><b>Planned agent</b><span>To Sam</span></div><em>08:00</em></div>
+            <p>Morning Sam. I handled 42 emails since yesterday. These 3 need you:</p>
+            <div class="mr-items">
+              <div><span>Hotel is 8 rooms short</span><em>Due 12:00</em></div>
+              <div><span>Charged in the wrong currency</span><em>Due today</em></div>
+              <div><span>Coeliac guest, safe meals</span><em>Due tomorrow</em></div>
+            </div>
+            <span class="btn">Open inbox</span>
+            <p class="mr-foot">That's all from me today. Next summary tomorrow at 08:00.</p>
+          </div>
         </div>
       </div>
     </section>
