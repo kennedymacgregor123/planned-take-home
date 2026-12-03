@@ -1,0 +1,25 @@
+/* Shared by the cover page and the deck. Tokens from the brief's sample design system. */
+:root {
+  --bg-base: #f6f7f9;
+  --bg-low: #ffffff;
+  --bg-medium: #eef0f2;
+  --text-primary: #1d1d1b;
+  --text-secondary: #6b6b68;
+  --text-subtle: #8a8a87;
+  --border-subtle: #e8eaed;
+  --accent: #4a90f5;
+  --ink: #1d1d1b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Geist", "Inter", system-ui, sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+
+/* A live view of the prototype, drawn as a quiet app window */
+.window { position: relative; overflow: hidden; border-radius: 14px; background: var(--bg-base); border: 1px solid var(--border-subtle); box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 12px 32px rgba(17,24,39,.08); }
+.window iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: var(--bg-base); }

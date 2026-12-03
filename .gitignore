@@ -1,0 +1,6 @@
+# Working notes stay local; only the site is published
+01-problem-framing.md
+archive/
+.claude/
+serve.mjs
+.DS_Store
