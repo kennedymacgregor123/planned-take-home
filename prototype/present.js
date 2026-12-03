@@ -86,6 +86,7 @@
       correct() { live(); state.view = "all"; state.sel = "h2"; state.correcting = "h2"; state.drafts["h2:fix"] = CORRECTIONS.h2.draft; state.stopLike.h2 = true; },
       handover() { live(); state.sel = "s1"; state.handover = { id: "s1", to: "Noa", text: handoverDraft(item("s1")) }; },
       know() { live(); state.settings = true; state.briefTab = "know"; },
+      can() { live(); state.settings = true; state.briefTab = "can"; },
       rules() { live(); state.settings = true; state.briefTab = "decide"; },
     };
     restore(); (SHOTS[params.get("shot")] || SHOTS.today)(); render();
