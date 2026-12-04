@@ -79,6 +79,20 @@
   if (params.has("demo")) {
     window.NO_TODAY = true;
     document.documentElement.classList.add("demo-mode");
+    // Inside the cover page's frame, scrolling or focusing must never move the page around it:
+    // scroll only the panel an element sits in
+    const within = (el) => {
+      for (let box = el.parentElement; box && box !== document.body; box = box.parentElement) {
+        if (!/(auto|scroll)/.test(getComputedStyle(box).overflowY) || box.scrollHeight <= box.clientHeight) continue;
+        const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+        if (r.top < b.top + 8) box.scrollTop -= b.top + 8 - r.top;
+        else if (r.bottom > b.bottom - 8) box.scrollTop += r.bottom - b.bottom + 8;
+        return;
+      }
+    };
+    Element.prototype.scrollIntoView = function () { within(this); };
+    const focus = HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus = function (o) { focus.call(this, { ...o, preventScroll: true }); within(this); };
     const sleep = (ms) => new Promise((r) => nativeTimeout(r, ms));
     const until = async (fn, max = 8000) => { const t0 = performance.now(); while (performance.now() - t0 < max) { const v = fn(); if (v) return v; await sleep(80); } return null; };
     const cur = document.createElement("div");
@@ -86,7 +100,8 @@
     cur.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg>';
     document.body.append(cur);
     const moveTo = async (el) => {
-      el.scrollIntoView({ block: "nearest" }); await sleep(80);
+      within(el);
+      await sleep(80);
       const r = el.getBoundingClientRect();
       cur.style.transform = `translate(${r.left + Math.min(r.width / 2, 60)}px, ${r.top + r.height / 2}px)`;
       await sleep(800);
