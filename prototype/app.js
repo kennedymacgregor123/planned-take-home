@@ -1459,7 +1459,9 @@ function render() {
     if (state.lastSig && sig !== state.lastSig && !state.test && !state.setup) { state.changes++; state.testBanner = true; }
     state.lastSig = sig;
   }
-  document.getElementById("root").innerHTML = `<div class="app">${nav()}<main class="main ${state.settings && state.aiBar ? "ai-open" : ""}">${list()}${detail()}${state.settings && state.aiBar ? aiPanel() : ""}</main></div>`;
+  const aiOpen = state.settings && state.aiBar;
+  // The chat sits beside the page, on the same ground as the nav, not inside it
+  document.getElementById("root").innerHTML = `<div class="app ${aiOpen ? "ai-open" : ""}">${nav()}<main class="main ${aiOpen ? "ai-open" : ""}">${list()}${detail()}</main>${aiOpen ? aiPanel() : ""}</div>`;
   const m = document.querySelector(".messages");
   if (m && document.querySelector(".msg")) m.scrollTop = m.scrollHeight;
   const ta = document.querySelector("textarea[data-draft]");
