@@ -11,35 +11,35 @@
   <link rel="stylesheet" href="site.css">
   <style>
     body { overflow-x: hidden; }
-    main { max-width: 1200px; margin: 0 auto; padding: 120px 32px 0; text-align: center; }
+    main { max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; text-align: center; }
 
     /* Hero: one big element, one medium, one small */
-    h1 { margin: 0 auto; max-width: 900px; font-size: 76px; line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
-    .sub { margin: 28px auto 0; max-width: 600px; font-size: 20px; line-height: 1.45; color: var(--text-secondary); text-wrap: balance; }
+    h1 { margin: 0 auto; max-width: 820px; font-size: 64px; line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+    .sub { margin: 22px auto 0; max-width: 560px; font-size: 18px; line-height: 1.45; color: var(--text-secondary); text-wrap: balance; }
 
     /* Three ways in, in three weights: a button, a quieter button, a text link */
-    .ctas { display: flex; justify-content: center; gap: 12px; margin-top: 40px; }
-    .btn { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 10px; font-size: 16px; font-weight: 500; text-decoration: none; border: 1px solid var(--border-subtle); background: var(--bg-low); color: var(--text-primary); transition: box-shadow .2s; }
+    .ctas { display: flex; justify-content: center; gap: 10px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 9px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--border-subtle); background: var(--bg-low); color: var(--text-primary); transition: box-shadow .2s; }
     .btn:hover { box-shadow: 0 4px 12px rgba(17,24,39,.08); }
     .btn.primary { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-low); }
-    .or { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 15px; color: var(--text-secondary); text-decoration: none; }
+    .or { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; color: var(--text-secondary); text-decoration: none; }
     .or:hover { color: var(--text-primary); }
     .or svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .btn:focus-visible, .or:focus-visible, .demo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     /* The prototype, playing through the walkthrough's scenes, fading into the page */
-    .demo { display: block; position: relative; margin-top: 72px; aspect-ratio: 16 / 10; -webkit-mask-image: linear-gradient(#000 40%, transparent 92%); mask-image: linear-gradient(#000 40%, transparent 92%); }
+    .demo { display: block; position: relative; margin-top: 48px; aspect-ratio: 16 / 10; -webkit-mask-image: linear-gradient(#000 40%, transparent 92%); mask-image: linear-gradient(#000 40%, transparent 92%); }
     .demo .window { position: absolute; inset: 0; }
     .demo iframe { width: 1440px; height: 900px; opacity: 0; transition: opacity .8s; }
     .demo iframe.on { opacity: 1; }
 
     @media (max-width: 860px) {
       main { padding: 64px 16px 0; }
-      h1 { font-size: 44px; }
-      .sub { font-size: 17px; margin-top: 20px; }
+      h1 { font-size: 40px; }
+      .sub { font-size: 16px; margin-top: 16px; }
       .ctas { flex-direction: column; align-items: stretch; margin-top: 32px; }
       .btn { justify-content: center; }
-      .demo { margin-top: 48px; }
+      .demo { margin-top: 36px; }
     }
     @media (prefers-reduced-motion: reduce) { .demo iframe { transition: none; } }
   </style>
