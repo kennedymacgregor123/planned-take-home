@@ -1458,3 +1458,7 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .demo-cursor.down::after { animation: demo-tap .5s ease-out; }
 @keyframes demo-tap { 0% { opacity: 1; scale: .4; } 100% { opacity: 0; scale: 1.6; } }
 .demo-mode, .demo-mode * { cursor: none !important; }
+
+/* Inbox views span the column: edges line up with the row cards (8px in), three equal tabs */
+.list-head .views { margin-right: -8px; }
+.list-head .views .pill { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 8px; white-space: nowrap; }
