@@ -38,7 +38,7 @@
     .btn:focus-visible, .or:focus-visible, .demo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     /* The prototype, playing through the walkthrough's scenes, fading into the page */
-    .steps { display: flex; justify-content: center; gap: 28px; margin-top: 40px; font-size: 13px; color: var(--text-subtle); }
+    .steps { display: flex; justify-content: center; gap: 28px; margin-top: clamp(56px, 6.5vw, 120px); font-size: 13px; color: var(--text-subtle); }
     .steps span { position: relative; padding-bottom: 10px; transition: color .3s; }
     .steps span::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: var(--border-subtle); }
     .steps span.on { color: var(--text-primary); }
