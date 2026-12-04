@@ -1547,3 +1547,7 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .thread { --col-pad: max(32px, calc((100% - 700px) / 2)); }
 .settings, .brief-tabs, .brief-compose { padding-left: var(--col-pad); padding-right: var(--col-pad); }
 .brief-compose .test-banner { left: var(--col-pad); right: var(--col-pad); }
+
+/* Status bars under an email keep to the email column, like the composer */
+.handled-foot { padding: 0 32px 24px; }
+.handled-foot > .handled-bar { max-width: 700px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
