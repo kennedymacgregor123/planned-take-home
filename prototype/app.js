@@ -566,7 +566,8 @@ const HANDLED_KINDS = [["dietary questions", 11, "dietary"], ["shuttle times", 8
 const handledToday = () => Object.values(HANDLED_TODAY).reduce((a, b) => a + b, 0);
 
 // Shelf life: the summary sits in Needs you until you've read it and moved on; it always stays in All
-const showToday = () => !window.NO_TODAY && !state.revealing && !state.q && state.by === "all" && state.inbox === "all" && (state.view === "all" || state.view === "needs");
+// Dismissed: it leaves Needs you, and stays in All like any email you've dealt with
+const showToday = () => !window.NO_TODAY && !state.revealing && !state.q && state.by === "all" && state.inbox === "all" && (state.view === "all" || (state.view === "needs" && !state.todayDismissed));
 
 function todayRow() {
   return `
@@ -699,6 +700,7 @@ Planned agent`;
     <div class="thread-head">
       ${agentFace}
       <div style="flex:1;min-width:0"><div class="thread-title">Today so far</div><div class="thread-sub">All events</div></div>
+      ${state.todayDismissed ? "" : `<button class="btn btn-outline head-btn" data-todaydismiss="1" title="Remove from Needs you">${icon("check")}Dismiss</button>`}
       <button class="icon-btn" title="More">${icon("more")}</button>
     </div>
     <div class="messages">${message({ from: "Planned agent", to: "you", body, time: "10:30", agent: true })}${state.chat.map(message).join("")}</div>
@@ -1580,7 +1582,7 @@ function resolve(c, how) {
 
 // ------------------------------------------------------------------ events
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
+  const t = e.target.closest("[data-todaydismiss],[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
   if (!t) { if (state.menu || state.more || state.topicMenu) { state.menu = null; state.more = false; state.topicMenu = null; render(); } return; }
   if (!t.dataset.topic && !t.dataset.move) state.topicMenu = null;
   if (!t.dataset.move) state.flash = null;
@@ -1633,6 +1635,7 @@ document.addEventListener("click", (e) => {
   }
   if (d.renameopen) { state.renaming = d.renameopen; setTimeout(() => { const el = document.querySelector("[data-rename]"); if (el) { el.focus(); el.select(); } }); }
   if (d.askidea) { newChatAnswer(d.askidea); render(); return; }
+  if (d.todaydismiss) { state.todayDismissed = true; state.todayDone = true; if (state.view === "needs") state.sel = (visible()[0] || {}).id || null; render(); return; }
   if (d.navchat) {
     if (state.aiBar === "guide") state.aiBar = false;
     else { state.aiBar = "guide"; if (!state.guideChat.length || !state.setup) { if (!state.newChat) { state.newChat = []; state.newSeen = 0; } state.chatView = state.setup ? "setup" : "new"; } setTimeout(() => document.querySelector("[data-guidemsg]")?.focus()); }
