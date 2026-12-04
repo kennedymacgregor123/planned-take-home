@@ -3,7 +3,7 @@
 // or jumps to the next scene from a clean state. ← goes back a scene. H hides the guide.
 (() => {
   const params = new URLSearchParams(location.search);
-  if (!params.has("present") && !params.has("shot")) return;
+  if (!params.has("present") && !params.has("shot") && !params.has("demo")) return;
 
   // Track the app's timers so jumping scenes stops anything still animating
   const nativeTimeout = window.setTimeout.bind(window);
@@ -73,6 +73,64 @@
       clicks: [$('[data-settings="toggle"]'), $('[data-brief="decide"]'), $('[data-suggest="sg1:yes"]')],
     },
   ];
+
+  // ?demo plays the highlights by itself, for the cover page: a cursor makes the walkthrough's clicks.
+  // Each step tells the page around it what is happening, so it can caption it.
+  if (params.has("demo")) {
+    window.NO_TODAY = true;
+    document.documentElement.classList.add("demo-mode");
+    const sleep = (ms) => new Promise((r) => nativeTimeout(r, ms));
+    const until = async (fn, max = 8000) => { const t0 = performance.now(); while (performance.now() - t0 < max) { const v = fn(); if (v) return v; await sleep(80); } return null; };
+    const cur = document.createElement("div");
+    cur.className = "demo-cursor";
+    cur.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg>';
+    document.body.append(cur);
+    const moveTo = async (el) => {
+      el.scrollIntoView({ block: "nearest" }); await sleep(80);
+      const r = el.getBoundingClientRect();
+      cur.style.transform = `translate(${r.left + Math.min(r.width / 2, 60)}px, ${r.top + r.height / 2}px)`;
+      await sleep(800);
+    };
+    const tap = async (sel, after = 1100) => {
+      const el = await until(() => document.querySelector(sel));
+      if (!el) return;
+      await moveTo(el);
+      cur.classList.add("down"); await sleep(150); cur.classList.remove("down");
+      el.click(); await sleep(after);
+    };
+    const say = (i) => parent.postMessage({ demo: i }, "*");
+    const STEPS = [
+      async () => { // emails arrive and get sorted
+        restore(); SCENES[3].go(); render(); await sleep(900);
+        await tap('.setup-empty [data-guide="live"]', 400);
+        await until(() => !state.revealing, 20000); await sleep(1200);
+      },
+      async () => { // a handoff says why
+        await tap('[data-sel="a1"]', 3200);
+        await tap('[data-send="a1"]', 1800);
+      },
+      async () => { // correct it once
+        await tap('[data-view="all"]', 700);
+        await tap('[data-sel="h2"]', 1600);
+        await tap('[data-correct="h2"]', 1600);
+        await tap(".stop-like", 900);
+        await tap('[data-send="h2"]', 1800);
+      },
+      async () => { // the handover writes itself
+        await tap('[data-sel="s1"]', 1400);
+        await tap(".thread-head [data-more]", 600);
+        await tap('[data-delegate="s1:Noa"]', 2600);
+        await tap("[data-hosend]", 1600);
+      },
+      async () => { // freedom, rule by rule
+        await tap('[data-settings="toggle"]', 900);
+        await tap('[data-brief="decide"]', 2400);
+        await tap('[data-suggest="sg1:yes"]', 3000);
+      },
+    ];
+    (async () => { for (;;) for (let i = 0; i < STEPS.length; i++) { say(i); await STEPS[i](); } })();
+    return;
+  }
 
   // ?shot=name opens one screen with no guide on top, for the deck and the cover page
   if (params.has("shot")) {

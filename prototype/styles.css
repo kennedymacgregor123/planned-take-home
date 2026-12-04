@@ -1449,3 +1449,12 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .ghost-wrap { isolation: isolate; }
 .ghost-note::before { z-index: auto; }
 .ghost-note > * { position: relative; }
+
+/* ?demo: the cursor that plays the highlights on the cover page */
+.demo-cursor { position: fixed; left: 0; top: 0; z-index: 10000; pointer-events: none; transform: translate(70vw, 70vh); transition: transform .8s cubic-bezier(.45, 0, .2, 1); }
+.demo-cursor svg { display: block; width: 26px; height: 26px; margin: -3px 0 0 -4px; fill: #1d1d1b; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 2px 4px rgba(17,24,39,.25)); transition: scale .15s; }
+.demo-cursor.down svg { scale: .82; }
+.demo-cursor::after { content: ""; position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; background: rgba(74,144,245,.35); opacity: 0; scale: .4; }
+.demo-cursor.down::after { animation: demo-tap .5s ease-out; }
+@keyframes demo-tap { 0% { opacity: 1; scale: .4; } 100% { opacity: 0; scale: 1.6; } }
+.demo-mode, .demo-mode * { cursor: none !important; }

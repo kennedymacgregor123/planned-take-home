@@ -566,7 +566,7 @@ const HANDLED_KINDS = [["dietary questions", 11, "dietary"], ["shuttle times", 8
 const handledToday = () => Object.values(HANDLED_TODAY).reduce((a, b) => a + b, 0);
 
 // Shelf life: the summary sits in Needs you until you've read it and moved on; it always stays in All
-const showToday = () => !state.revealing && !state.q && state.by === "all" && state.inbox === "all" && (state.view === "all" || state.view === "needs");
+const showToday = () => !window.NO_TODAY && !state.revealing && !state.q && state.by === "all" && state.inbox === "all" && (state.view === "all" || state.view === "needs");
 
 function todayRow() {
   return `
@@ -823,7 +823,7 @@ function goLive() {
   state.revealing = true; state.reveal = 0;
   const tick = () => {
     state.reveal++;
-    if (state.reveal >= ITEMS.length) { state.reveal = ITEMS.length; revealStep(); setTimeout(() => { state.revealing = false; state.view = "needs"; state.sel = "today"; render(); }, 1100); return; }
+    if (state.reveal >= ITEMS.length) { state.reveal = ITEMS.length; revealStep(); setTimeout(() => { state.revealing = false; state.view = "needs"; state.sel = window.NO_TODAY ? null : "today"; render(); }, 1100); return; }
     revealStep(); setTimeout(tick, 150);
   };
   setTimeout(tick, 900);
@@ -980,41 +980,15 @@ function aiPanel() {
 }
 
 // The action as a button with who handles it
-// Small drawn portraits for the people a rule can go to (illustrations, not photos)
-const PEOPLE = {
-  me: { bg: "#dbe7f7", skin: "#e8b99a", hair: "#4a3426", top: "#4a90f5", hairPath: "M7 9.2c0-3 2.2-4.6 5-4.6s5 1.6 5 4.6c-.7-1.4-2.3-2.2-5-2.2S7.7 7.8 7 9.2Z" },
-  Noa: { bg: "#dcefe6", skin: "#c98e6b", hair: "#1f1a17", top: "#2f9f7a", hairPath: "M6.6 11c-.4-4.3 1.9-6.6 5.4-6.6s5.8 2.3 5.4 6.6c-.4-2.6-2.2-4-5.4-4s-5 1.4-5.4 4Z" },
-  Theo: { bg: "#f6e6d4", skin: "#f0c9a8", hair: "#b8742f", top: "#8a6a4f", hairPath: "M7.2 8.6c.4-2.6 2.4-3.9 4.8-3.9s4.4 1.3 4.8 3.9c-1.2-.9-2.6-1.3-4.8-1.3s-3.6.4-4.8 1.3Z" },
-};
+// Team photos for the people a rule can go to
 const TEAM_PHOTO = { me: "sam", Noa: "noa", Theo: "theo" };
 const photo = (file) => `<img class="pic photo" src="avatars/${file}.jpg" alt="">`;
-const portrait = (k) => {
-  if (TEAM_PHOTO[k]) return photo(TEAM_PHOTO[k]);
-  const p = PEOPLE[k];
-  return `<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="${p.bg}"/><path d="M4.5 24c.6-4.2 3.6-6.6 7.5-6.6s6.9 2.4 7.5 6.6Z" fill="${p.top}"/><rect x="10.4" y="13.6" width="3.2" height="4" rx="1.4" fill="${p.skin}"/><circle cx="12" cy="10.2" r="4.2" fill="${p.skin}"/><path d="${p.hairPath}" fill="${p.hair}"/></svg>`;
-};
-// Illustrated portraits for email senders, picked from the name so each person always looks the same
-const FACE = {
-  bg: ["#dbe7f7", "#dcefe6", "#f6e6d4", "#ece3f5", "#f7e1e1", "#e3eef0", "#f3eed8"],
-  skin: ["#f3d2b8", "#e8b99a", "#d29e7a", "#b97c58", "#8d5a3e", "#f0c9a8"],
-  hair: ["#1f1a17", "#4a3426", "#7a4b2a", "#b8742f", "#d9b26a", "#8b8b8b"],
-  top: ["#4a90f5", "#2f9f7a", "#8a6a4f", "#7b61c9", "#d9765f", "#3f6f88", "#c49a2c"],
-  // [behind-head path, front path]
-  style: [
-    ["", "M7 9.2c0-3 2.2-4.6 5-4.6s5 1.6 5 4.6c-.7-1.4-2.3-2.2-5-2.2S7.7 7.8 7 9.2Z"],
-    ["", "M6.6 11c-.4-4.3 1.9-6.6 5.4-6.6s5.8 2.3 5.4 6.6c-.4-2.6-2.2-4-5.4-4s-5 1.4-5.4 4Z"],
-    ["M6.4 10.6c0-3.7 2.4-6 5.6-6s5.6 2.3 5.6 6v7.2H6.4Z", "M7.3 9.8c.3-2.7 2.3-4.3 4.7-4.3s4.4 1.6 4.7 4.3c-1.4-1.2-3-1.7-4.7-1.7s-3.3.5-4.7 1.7Z"],
-    ["", "M7.2 8.6c.4-2.6 2.4-3.9 4.8-3.9s4.4 1.3 4.8 3.9c-1.2-.9-2.6-1.3-4.8-1.3s-3.6.4-4.8 1.3Z"],
-    ["M10 4.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0Z", "M7.4 9.4c.2-2.8 2.2-4.2 4.6-4.2s4.4 1.4 4.6 4.2c-1.2-1.3-2.7-1.9-4.6-1.9s-3.4.6-4.6 1.9Z"],
-    ["M5.8 11.6c-.6-4.6 2-7.4 6.2-7.4s6.8 2.8 6.2 7.4c-.3 1.6-1.2 2.6-1.2 2.6s.2-4.4-5-4.4-5 4.4-5 4.4-.9-1-1.2-2.6Z", ""],
-  ],
-};
-const hashOf = (str) => [...str].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+// Anyone without a photo gets their initials, the way an email client shows them
 function personPic(name) {
-  const h = hashOf(name), at = (arr, salt) => arr[(h >>> salt) % arr.length];
-  const [back, front] = at(FACE.style, 3), hair = at(FACE.hair, 9), skin = at(FACE.skin, 6);
-  return `<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="${at(FACE.bg, 0)}"/>${back ? `<path d="${back}" fill="${hair}"/>` : ""}<path d="M4.5 24c.6-4.2 3.6-6.6 7.5-6.6s6.9 2.4 7.5 6.6Z" fill="${at(FACE.top, 12)}"/><rect x="10.4" y="13.6" width="3.2" height="4" rx="1.4" fill="${skin}"/><circle cx="12" cy="10.2" r="4.2" fill="${skin}"/>${front ? `<path d="${front}" fill="${hair}"/>` : ""}</svg>`;
+  const ini = name.replace(/^Dr\. /, "").split(/\s+/).filter((w) => /^[A-Za-zÀ-ž]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+  return `<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#e9ebee"/><text x="12" y="12" dy=".36em" text-anchor="middle" font-size="9" font-weight="600" fill="#6b6b68" font-family="inherit">${ini}</text></svg>`;
 }
+const portrait = (k) => TEAM_PHOTO[k] ? photo(TEAM_PHOTO[k]) : personPic(k);
 // The person behind a thread: the first named sender, without their company
 const contact = (c) => ((c.messages.find((m) => !m.out && !m.agent) || {}).from || c.from).split(",")[0].trim();
 const SENDER_PHOTO = {

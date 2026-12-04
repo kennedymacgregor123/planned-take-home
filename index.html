@@ -28,10 +28,15 @@
     .btn:focus-visible, .or:focus-visible, .demo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     /* The prototype, playing through the walkthrough's scenes, fading into the page */
-    .demo { display: block; position: relative; margin-top: 48px; aspect-ratio: 16 / 10; -webkit-mask-image: linear-gradient(#000 40%, transparent 92%); mask-image: linear-gradient(#000 40%, transparent 92%); }
+    .steps { display: flex; justify-content: center; gap: 28px; margin-top: 56px; font-size: 14px; color: var(--text-subtle); }
+    .steps span { position: relative; padding-bottom: 10px; transition: color .3s; }
+    .steps span::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: var(--border-subtle); }
+    .steps span.on { color: var(--text-primary); }
+    .steps span.on::after { background: linear-gradient(90deg, var(--text-primary) 50%, var(--border-subtle) 50%) 100% 0 / 200% 100%; animation: fill var(--dur, 8s) linear forwards; }
+    @keyframes fill { to { background-position: 0 0; } }
+    .demo { display: block; position: relative; margin-top: 20px; aspect-ratio: 16 / 10; -webkit-mask-image: linear-gradient(#000 40%, transparent 92%); mask-image: linear-gradient(#000 40%, transparent 92%); }
     .demo .window { position: absolute; inset: 0; }
-    .demo iframe { width: 1440px; height: 900px; opacity: 0; transition: opacity .8s; }
-    .demo iframe.on { opacity: 1; }
+    .demo iframe { width: 1440px; height: 900px; }
 
     @media (max-width: 860px) {
       main { padding: 64px 16px 0; }
@@ -39,9 +44,10 @@
       .sub { font-size: 16px; margin-top: 16px; }
       .ctas { flex-direction: column; align-items: stretch; margin-top: 32px; }
       .btn { justify-content: center; }
-      .demo { margin-top: 36px; }
+      .steps { gap: 14px; margin-top: 40px; font-size: 12px; }
+      .demo { margin-top: 14px; }
     }
-    @media (prefers-reduced-motion: reduce) { .demo iframe { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .steps span.on::after { animation: none; background: var(--text-primary); } }
   </style>
 </head>
 <body>
@@ -54,13 +60,9 @@
     </div>
     <a class="or" href="prototype/?present">or take the guided walkthrough<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 
+    <div class="steps" aria-hidden="true"><span>Sorts the inbox</span><span>Says why</span><span>Learns</span><span>Hands over</span><span>Earns freedom</span></div>
     <a class="demo" href="prototype/?present" aria-label="Take the guided walkthrough">
-      <div class="window">
-        <iframe data-src="prototype/?shot=needs" title="" tabindex="-1" aria-hidden="true"></iframe>
-        <iframe data-src="prototype/?shot=correct" title="" tabindex="-1" aria-hidden="true"></iframe>
-        <iframe data-src="prototype/?shot=handover" title="" tabindex="-1" aria-hidden="true"></iframe>
-        <iframe data-src="prototype/?shot=rules" title="" tabindex="-1" aria-hidden="true"></iframe>
-      </div>
+      <div class="window"><iframe data-src="prototype/?demo" title="" tabindex="-1" aria-hidden="true"></iframe></div>
     </a>
   </main>
 
@@ -71,11 +73,13 @@
     frames.forEach((f) => { f.src = f.dataset.src; });
     addEventListener("resize", fit); fit();
 
-    // Play through the scenes, one every few seconds
-    let at = 0; frames[0].classList.add("on");
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
-      frames[at].classList.remove("on"); at = (at + 1) % frames.length; frames[at].classList.add("on");
-    }, 4000);
+    // The prototype plays its highlights by itself and says which one it's on; the labels follow along
+    const steps = [...document.querySelectorAll(".steps span")], DUR = [9, 7, 10, 8, 8];
+    addEventListener("message", (e) => {
+      if (e.source !== frames[0].contentWindow || typeof e.data?.demo !== "number") return;
+      steps.forEach((s) => s.classList.remove("on"));
+      const on = steps[e.data.demo]; if (on) { on.style.setProperty("--dur", DUR[e.data.demo] + "s"); on.offsetWidth; on.classList.add("on"); }
+    });
   </script>
 </body>
 </html>
