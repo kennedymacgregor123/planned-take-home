@@ -184,13 +184,6 @@
     .tile.ruled { background: none; border-style: dashed; border-color: #cfd3d9; }
     .tile.ruled .tile-ic svg.i { color: var(--text-subtle); }
 
-    /* slide 4: understand the machine, then package it */
-    .chain { display: flex; align-items: center; gap: 6px; margin-top: 40px; }
-    .chain > span:not(.arrow-r) { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 20px; background: var(--bg-low); border: 1px solid var(--border-subtle); font-size: 17px; font-weight: 500; white-space: nowrap; }
-    .chain .orb.face { width: 22px; height: 22px; }
-    .chain svg.i { color: var(--text-primary); }
-    .chain .arrow-r { width: 16px; flex: none; }
-
     /* outside Planned: the daily summary, in team chat */
     .s-mid > .kicker, .s-mid > h2 { text-align: center; margin-left: auto; margin-right: auto; }
     .s-mid > .vs { padding-top: 24px; }
@@ -270,7 +263,6 @@
     <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
     <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M10.7 5.1A10 10 0 0 1 12 5c7 0 10 7 10 7a13 13 0 0 1-1.7 2.7"/><path d="M6.6 6.6A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
   </svg>
 
   <div class="viewport"><div class="stage">
@@ -372,13 +364,6 @@
           <div class="kicker">The real problem</div>
           <h2>Seeing what it did isn't enough to trust it.</h2>
           <p class="lead">To answer these questions, I first had to understand how the agent works. Only then could I decide what the planner should see.</p>
-          <div class="chain">
-            <span><span class="orb face"><i></i><i></i></span>How it works</span>
-            <span class="arrow-r"></span>
-            <span><svg class="i"><use href="#i-volume"/></svg>What planners see</span>
-            <span class="arrow-r"></span>
-            <span><svg class="i"><use href="#i-check"/></svg>Trust</span>
-          </div>
         </div>
       <div class="lone">
         <div class="mail">
