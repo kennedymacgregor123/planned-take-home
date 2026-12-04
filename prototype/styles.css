@@ -1524,3 +1524,17 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .ai-panel { padding-top: 23px; padding-bottom: 11px; }
 .composer-wrap { padding-bottom: 14px; }
 .brief-compose { padding-bottom: 14px; }
+
+/* Roomier page, tighter frame: 32px inside the white page, 16px for the nav and chat */
+.thread-head { height: 64px; padding: 0 32px; }
+.list-head { padding-top: 18px; }
+.messages { padding: 32px; }
+.messages.today { padding: 32px; }
+.settings { padding: 28px 32px 32px; }
+.brief-tabs { padding: 16px 32px 0; }
+.composer-wrap { padding: 0 32px 24px; }
+.brief-compose { padding: 12px 32px 20px; }
+.brief-compose .test-banner { left: 32px; right: 32px; }
+.idea-row { width: calc(100% - 64px); }
+.nav { padding-top: 16px; padding-bottom: 16px; }
+.ai-panel { padding-top: 16px; padding-bottom: 4px; } /* + the composer's own 12px = 16px */
