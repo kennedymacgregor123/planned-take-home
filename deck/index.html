@@ -47,6 +47,9 @@
     .mrow .tag .orb { width: 16px; height: 16px; }
     .mrow.you { background: var(--bg-base); }
     .mrow.you .tag { color: var(--text-primary); font-weight: 500; }
+    /* slide 2: the agent's work, out of the planner's sight */
+    .inbox.hidden .fade { filter: blur(3px); opacity: .7; }
+    .unseen { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--bg-low); border: 1px solid var(--border-subtle); box-shadow: 0 8px 24px rgba(17,24,39,.08); font-size: 18px; font-weight: 500; white-space: nowrap; }
     .inbox .fade { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
 
     .s-compare, .s-fill { display: flex; flex-direction: column; }
@@ -266,6 +269,7 @@
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2"/><path d="M12 10v7"/><path d="M17 6v11"/></symbol>
     <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M10.7 5.1A10 10 0 0 1 12 5c7 0 10 7 10 7a13 13 0 0 1-1.7 2.7"/><path d="M6.6 6.6A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
   </svg>
 
@@ -320,18 +324,19 @@
           <h2>The agent answers attendees now. The planner has lost the pulse.</h2>
           <p class="lead">Hundreds of threads a day, handled out of sight. The planner can't see any of it.</p>
         </div>
-        <div class="inbox"><div class="fade">
-          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:56%"></i><i style="width:78%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
-          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:44%"></i><i style="width:70%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
-          <div class="mrow you"><span class="pic"></span><span class="ln"><i style="width:50%"></i><i style="width:74%"></i></span><span class="tag"><img class="me" src="../prototype/avatars/sam.jpg" alt="">Needs you</span></div>
-          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:60%"></i><i style="width:66%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
-          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:40%"></i><i style="width:72%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
-          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:52%"></i><i style="width:80%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
-          <div class="mrow you"><span class="pic"></span><span class="ln"><i style="width:46%"></i><i style="width:64%"></i></span><span class="tag"><img class="me" src="../prototype/avatars/sam.jpg" alt="">Needs you</span></div>
-          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:58%"></i><i style="width:76%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
-          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:42%"></i><i style="width:68%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
-          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:54%"></i><i style="width:72%"></i></span><span class="tag"><span class="orb"></span>Handled</span></div>
-        </div></div>
+        <div class="inbox hidden"><div class="fade">
+          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:56%"></i><i style="width:78%"></i></span></div>
+          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:44%"></i><i style="width:70%"></i></span></div>
+          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:50%"></i><i style="width:74%"></i></span></div>
+          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:60%"></i><i style="width:66%"></i></span></div>
+          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:40%"></i><i style="width:72%"></i></span></div>
+          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:52%"></i><i style="width:80%"></i></span></div>
+          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:46%"></i><i style="width:64%"></i></span></div>
+          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:58%"></i><i style="width:76%"></i></span></div>
+          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:42%"></i><i style="width:68%"></i></span></div>
+          <div class="mrow"><span class="pic"></span><span class="ln"><i style="width:54%"></i><i style="width:72%"></i></span></div>
+        </div>
+        <div class="unseen"><svg class="i"><use href="#i-eyeoff"/></svg>The planner sees none of this</div></div>
       </div>
     </section>
 
