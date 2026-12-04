@@ -1470,7 +1470,16 @@ function render() {
   state.guideSeen = state.guideChat.length; if (state.newChat) state.newSeen = state.newChat.length;
   const ns = document.querySelector(".settings"); if (ns && oldSet && oldTab === state.briefTab + (state.test || "")) ns.scrollTop = oldSetTop + (ns.getBoundingClientRect().top - oldSetY); // a banner appearing above does not move the content
 }
-function fit(ta) { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 260) + "px"; }
+function fit(ta) {
+  if (!ta.clientWidth) { refitLater(ta); return; } // not laid out yet (e.g. a hidden deck slide)
+  ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 260) + "px";
+  refitLater(ta);
+}
+// Re-measure when the box changes width, so text never ends up cut off.
+const fitRO = typeof ResizeObserver === "function" ? new ResizeObserver((es) => es.forEach((e) => { const ta = e.target, w = ta.clientWidth; if (w && w !== ta._fitW) { ta._fitW = w; fit(ta); } })) : null;
+// Web fonts can land after the first measure and change how lines wrap.
+document.fonts?.ready.then(() => document.querySelectorAll("textarea").forEach((ta) => { if (ta.style.height) fit(ta); }));
+function refitLater(ta) { if (fitRO && !ta._fitObs) { ta._fitObs = true; fitRO.observe(ta); } }
 
 function resolve(c, how) {
   c.needs = false;
