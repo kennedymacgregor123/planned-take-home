@@ -596,7 +596,7 @@ const HANDOVER = {
   p1: "Lena asked to transfer her ticket to Owen. I said yes but didn't mention transfers closed that night, so the app blocked her. She's upset and Owen has booked his train.",
   a2: "Hannah was charged CA$615 instead of US$450. I checked Payments and she was overcharged by CA$115. The refund needs approving and she needs a reply today.",
   n1: "The AV supplier added a second screen and projector for the breakout room, +$640. Everything else matches the signed contract. It needs an OK by Friday.",
-  s1: "Wharfside is 8 rooms short on night 2. They offered the Quayline at the same rate, with a car between hotels. Rosa needs a yes or no by tomorrow 12:00.",
+  s1: "Wharfside Hotel is 8 rooms short on the second night. Rosa can move 8 guests to their sister hotel, the Quayline, at the same rate, with a car between the two. She needs a yes or no by noon tomorrow.",
   a3: "Dr. Leila Haddad has to leave by lunch on Day 2 and asked to move her talk. The 15:30 slot on Day 1 is free in the same room, so no one else is affected.",
   n2: "The photographer's deposit is due Monday. It's over the $1,000 limit, and the amount matches the 50% deposit in the signed agreement.",
 };
