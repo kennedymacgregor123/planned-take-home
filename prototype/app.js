@@ -1176,16 +1176,28 @@ function inboxRow(b, canRemove) {
   const menu = state.topicMenu === key ? `<div class="menu topic-menu"><div class="menu-label">People on this inbox</div>${["me", "Noa", "Theo"].map((k) => `<button class="menu-item" data-inbowner="${b.id}:${k}"><span class="mi-ic">${who(k)}</span><span>${OWNER_NAME[k]}</span>${b.owners.includes(k) ? icon("check") : '<span style="width:14px"></span>'}</button>`).join("")}${canRemove ? `<div class="menu-sep"></div><button class="menu-item" data-inbremove="${b.id}"><span class="mi-ic">${icon("trash")}</span><span>Disconnect</span><span style="width:14px"></span></button>` : ""}</div>` : "";
   return `<div class="rule-row inbox-row ${state.flash === key ? "flash" : ""}"><span class="doc-name">${icon("mail")}<span class="rr-text"><span class="rr-title">${esc(b.addr)}</span><span class="rr-sub">${esc(evList(b.ev))}</span></span></span><span class="tok-wrap"><button class="act-btn people-btn" data-topic="${key}"><span class="pics">${b.owners.map(who).join("")}</span>${b.owners.length === 1 ? OWNER_NAME[b.owners[0]] : b.owners.length === 2 ? b.owners.map((k) => OWNER_NAME[k]).join(" and ") : "Everyone"}${icon("chevdown")}</button>${menu}</span></div>`;
 }
+// Add an inbox by hand: pick a provider, type the address
+function focusEnd(el) { if (!el) return; el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) {} }
+function saveNewInbox() {
+  const ni = state.newInbox, addr = (ni && ni.addr || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr)) { if (ni) ni.error = true; return; }
+  if (state.inboxes.some((b) => b.addr === addr)) { state.newInbox = null; state.flash = "inb:" + state.inboxes.find((b) => b.addr === addr).id; return; }
+  const id = "i" + (state.inboxes.length + 1) + Date.now().toString(36).slice(-3);
+  state.inboxes.push({ id, addr, ev: [state.briefEv || "fw"], owners: ["me"], added: true });
+  state.newInbox = null; state.topicMenu = null; state.flash = "inb:" + id;
+}
 function briefInboxes() {
-  if (state.setup && !state.inboxConnected) return "";
-  const list = state.setup ? state.inboxes.slice(0, 1) : state.inboxes;
+  // During setup, show only what you've connected so far
+  const list = state.setup ? state.inboxes.filter((b, i) => (i === 0 && state.inboxConnected) || b.added) : state.inboxes;
+  const ni = state.newInbox;
+  const adding = ni ? `<div class="rule-row adding"><div class="add-line1"><span class="doc-name">${icon("mail")}</span><input class="rr-input" data-newinboxaddr="1" type="text" inputmode="email" autocomplete="off" value="${esc(ni.addr)}" placeholder="Inbox address, like hello@yourteam.co"></div>${ni.error ? '<div class="add-err">Enter a full email address.</div>' : ""}<div class="add-line2"><span class="add-via">Through ${esc(ni.provider)}</span><button class="btn btn-ghost" data-cancelinbox="1">Cancel</button><button class="btn btn-primary" data-saveinbox="1">Connect</button></div></div>` : "";
   return `
       <div class="set-group">
         <div class="set-title">Inboxes</div>
         <div class="set-help">Where emails arrive. What needs a person goes to the people on it.</div>
         <div class="tool-wrap">
-          <div class="set-card rules-card">${list.map((b) => inboxRow(b, list.length > 1)).join("")}${state.setup ? "" : `<button class="rule-row add" data-topic="addinbox">${icon("plus")}<span>Add an inbox</span></button>`}</div>
-          ${state.topicMenu === "addinbox" ? `<div class="menu tool-menu"><div class="menu-label">Sign in to connect</div>${[["Google Workspace", "mail"], ["Microsoft 365", "mails"], ["Other email provider", "globe"]].map(([n, ic]) => `<button class="menu-item"><span class="mi-ic">${icon(ic)}</span><span>${n}</span></button>`).join("")}</div>` : ""}
+          <div class="set-card rules-card">${list.map((b) => inboxRow(b, list.length > 1)).join("")}${adding || `<button class="rule-row add" data-topic="addinbox">${icon("plus")}<span>Add an inbox</span></button>`}</div>
+          ${state.topicMenu === "addinbox" ? `<div class="menu tool-menu"><div class="menu-label">Sign in to connect</div>${[["Google Workspace", "mail"], ["Microsoft 365", "mails"], ["Other email provider", "globe"]].map(([n, ic]) => `<button class="menu-item" data-newinbox="${n}"><span class="mi-ic">${icon(ic)}</span><span>${n}</span></button>`).join("")}</div>` : ""}
         </div>
       </div>`;
 }
@@ -1568,7 +1580,7 @@ function resolve(c, how) {
 
 // ------------------------------------------------------------------ events
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
+  const t = e.target.closest("[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
   if (!t) { if (state.menu || state.more || state.topicMenu) { state.menu = null; state.more = false; state.topicMenu = null; render(); } return; }
   if (!t.dataset.topic && !t.dataset.move) state.topicMenu = null;
   if (!t.dataset.move) state.flash = null;
@@ -1656,6 +1668,9 @@ document.addEventListener("click", (e) => {
   if (d.doc) { const [ev, id] = d.doc.split(":"); state.settings = true; state.briefTab = "know"; state.briefEv = ev; state.flash = ev + ":" + id; }
   if (d.limit) { state.settings = true; state.briefTab = "decide"; state.flash = "L-" + d.limit; }
   if (d.addlimit) { state.newLimit = { name: "", where: d.addlimit === "agent" ? "agent" : "me", group: d.addlimit }; setTimeout(() => document.querySelector("[data-newlimit]")?.focus()); }
+  if (d.newinbox) { state.newInbox = { provider: d.newinbox, addr: "" }; state.topicMenu = null; setTimeout(() => focusEnd(document.querySelector("[data-newinboxaddr]"))); }
+  if (d.cancelinbox) state.newInbox = null;
+  if (d.saveinbox) { saveNewInbox(); if (state.newInbox) setTimeout(() => focusEnd(document.querySelector("[data-newinboxaddr]"))); }
   if (d.cancellimit) state.newLimit = null;
   if (d.savelimit) saveNewLimit();
   if (d.test === "run") { runTest(); if (state.setup) state.aiBar = false; }
@@ -1814,6 +1829,7 @@ document.addEventListener("input", (e) => {
     return;
   }
   if (e.target.dataset.gapanswer) { state.gapDraft = e.target.value; return; }
+  if (e.target.dataset.newinboxaddr && state.newInbox) { state.newInbox.addr = e.target.value; return; }
   if (e.target.dataset.newlimit && state.newLimit) { state.newLimit.name = e.target.value; return; }
   if (e.target.dataset.limitval) { state.payLimit = e.target.value; return; }
   if (e.target.dataset.handover && state.handover) { state.handover.text = e.target.value; fit(e.target); document.querySelector("[data-hosend]")?.toggleAttribute("disabled", !e.target.value.trim()); return; }
@@ -1887,6 +1903,8 @@ document.addEventListener("keydown", (e) => {
     document.querySelector("[data-ai]")?.focus();
     const m = document.querySelector(".ai-msgs"); if (m) m.scrollTop = m.scrollHeight;
   }
+  if (ds.newinboxaddr && e.key === "Enter") { e.preventDefault(); saveNewInbox(); render(); if (state.newInbox) focusEnd(document.querySelector("[data-newinboxaddr]")); return; }
+  if (ds.newinboxaddr && e.key === "Escape") { state.newInbox = null; render(); return; }
   if (ds.newlimit && e.key === "Enter") { e.preventDefault(); saveNewLimit(); render(); return; }
   if (ds.newlimit && e.key === "Escape") { state.newLimit = null; render(); return; }
   if (ds.newrule && e.key === "Enter") { e.preventDefault(); saveNewRule(); render(); return; }
