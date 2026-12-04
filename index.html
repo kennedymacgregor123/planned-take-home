@@ -11,7 +11,15 @@
   <link rel="stylesheet" href="site.css">
   <style>
     body { overflow-x: hidden; }
-    main { max-width: 1200px; margin: 0 auto; padding: 80px 32px 0; text-align: center; }
+    /* Site header: who made this, and where to find them */
+    .top { max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+    .top .name { font-weight: 500; text-decoration: none; }
+    .top nav { display: flex; gap: 24px; }
+    .top nav a { color: var(--text-secondary); text-decoration: none; }
+    .top nav a:hover, .top .name:hover { color: var(--text-primary); }
+    .top a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 48px 32px 0; text-align: center; }
 
     /* Hero: one big element, one medium, one small */
     h1 { margin: 0 auto; max-width: 720px; font-size: 56px; line-height: 1.04; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
@@ -39,7 +47,10 @@
     .demo iframe { width: 1440px; height: 900px; }
 
     @media (max-width: 860px) {
-      main { padding: 64px 16px 0; }
+      .top { padding: 16px; }
+      .top nav { gap: 16px; }
+      main { padding: 40px 16px 0; }
+      .steps span:not(.on) { display: none; }
       h1 { font-size: 40px; }
       .sub { font-size: 16px; margin-top: 16px; }
       .ctas { flex-direction: column; align-items: stretch; margin-top: 32px; }
@@ -51,6 +62,10 @@
   </style>
 </head>
 <body>
+  <header class="top">
+    <a class="name" href="https://kennedymacgregor.pages.dev">Kennedy MacGregor</a>
+    <nav><a href="https://kennedymacgregor.pages.dev">Website</a></nav>
+  </header>
   <main>
     <h1>You can't trust an agent you never briefed.</h1>
     <p class="sub">A design take-home for Planned. An inbox that shows planners what their agent knows, what it can do, and how it decides.</p>
@@ -60,7 +75,7 @@
     </div>
     <a class="or" href="prototype/?present">or take the guided walkthrough<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 
-    <div class="steps" aria-hidden="true"><span>Sorts the inbox</span><span>Says why</span><span>Learns</span><span>Hands over</span><span>Earns freedom</span></div>
+    <div class="steps" aria-hidden="true"><span>Emails arrive and get sorted</span><span>It says why it needs you</span><span>You correct it once</span><span>It writes the handover</span><span>It earns more freedom</span></div>
     <a class="demo" href="prototype/?present" aria-label="Take the guided walkthrough">
       <div class="window"><iframe data-src="prototype/?demo" title="" tabindex="-1" aria-hidden="true"></iframe></div>
     </a>
