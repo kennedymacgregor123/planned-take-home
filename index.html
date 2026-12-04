@@ -10,56 +10,41 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <style>
-    main { max-width: 1120px; margin: 0 auto; padding: 72px 32px 56px; }
-    .hero { display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .kicker { font-size: 14px; color: var(--text-subtle); margin-bottom: 14px; }
-    h1 { margin: 0; max-width: 760px; font-size: 56px; line-height: 1.06; font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
-    .sub { margin: 18px 0 0; max-width: 560px; font-size: 18px; line-height: 1.5; color: var(--text-secondary); text-wrap: balance; }
+    main { max-width: 1120px; margin: 0 auto; padding: 88px 32px 64px; }
+    h1 { margin: 0; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; }
+    .sub { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--text-secondary); }
 
-    /* The agent, as on the deck's cover: it bobs, blinks and looks where you point */
-    .agent { position: relative; width: 112px; height: 112px; margin-bottom: 36px; border-radius: 50%; overflow: hidden; background: linear-gradient(150deg, #36b9b4 0%, #2f95cf 55%, #2b66c4 100%); box-shadow: 0 24px 48px rgba(43,102,196,.24); animation: bob 6s ease-in-out infinite; }
-    .agent i { position: absolute; border-radius: 999px; background: #fffaf5; animation: blink 4.6s infinite; }
-    @keyframes blink { 0%, 90%, 100% { scale: 1; } 93% { scale: 1 .1; } 96% { scale: 1; } }
-    @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
-
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 64px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
     .card { display: flex; flex-direction: column; text-decoration: none; background: var(--bg-low); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 10px; transition: box-shadow .2s, transform .2s; }
     .card:hover { box-shadow: 0 12px 32px rgba(17,24,39,.08); transform: translateY(-2px); }
     .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .card .window { aspect-ratio: 16 / 10; border-radius: 10px; box-shadow: none; }
     .card .window iframe { width: 1440px; height: 900px; }
     .card .text { padding: 16px 8px 8px; }
-    .card b { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 500; }
-    .card b svg { margin-left: auto; }
-    .start { font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 999px; background: var(--text-primary); color: var(--bg-low); }
+    .card b { display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 500; }
     .card b svg { width: 16px; height: 16px; fill: none; stroke: var(--text-subtle); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
     .card:hover b svg { transform: translateX(2px); }
     .card p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text-secondary); }
 
-    .note { margin-top: 48px; text-align: center; font-size: 13px; color: var(--text-subtle); }
+    .note { margin-top: 48px; font-size: 13px; color: var(--text-subtle); }
 
     @media (max-width: 860px) {
       main { padding: 56px 16px 40px; }
-      h1 { font-size: 38px; }
-      .agent { width: 88px; height: 88px; margin-bottom: 28px; }
+      h1 { font-size: 24px; }
       .cards { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
     }
-    @media (prefers-reduced-motion: reduce) { .agent, .agent i { animation: none; } .card, .card b svg { transition: none; } .card:hover { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .card, .card b svg { transition: none; } .card:hover { transform: none; } }
   </style>
 </head>
 <body>
   <main>
-    <div class="hero">
-      <div class="agent" aria-hidden="true"><i></i><i></i></div>
-      <div class="kicker">Design take-home for Planned</div>
-      <h1>You can't trust an agent you never briefed.</h1>
-      <p class="sub">An inbox for event planners who work alongside an AI agent: what it does, why, and how much to let it do.</p>
-    </div>
+    <h1>You can't trust an agent you never briefed.</h1>
+    <p class="sub">A design take-home for Planned. Start with the presentation.</p>
 
     <div class="cards">
       <a class="card" href="deck/">
         <div class="window"><iframe data-src="deck/?thumb" title="Presentation" tabindex="-1"></iframe></div>
-        <div class="text"><b>Presentation<span class="start">Start here</span><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></b><p>The problem, the reframe and the thinking behind it. Use the arrow keys.</p></div>
+        <div class="text"><b>Presentation<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></b><p>The problem, the reframe and the thinking behind it. Use the arrow keys.</p></div>
       </a>
       <a class="card" href="prototype/">
         <div class="window"><iframe data-src="prototype/?shot=setup" title="Live prototype" tabindex="-1"></iframe></div>
@@ -79,29 +64,6 @@
     const fit = () => document.querySelectorAll(".card .window").forEach((w) => { const f = w.querySelector("iframe"); f.style.transform = `scale(${w.clientWidth / 1440})`; });
     document.querySelectorAll("iframe[data-src]").forEach((f) => { f.src = f.dataset.src; });
     addEventListener("resize", fit); fit();
-
-    // The agent's eyes morph between looking left and right, follow your pointer, and rest on the cards below
-    const agent = document.querySelector(".agent"), [eA, eB] = agent.querySelectorAll("i");
-    const REST = { x: 0, y: 0.9 }, gaze = { ...REST }, target = { ...REST };
-    let still;
-    addEventListener("pointermove", (e) => {
-      const r = agent.getBoundingClientRect(), cl = (v, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, v));
-      const x = cl((e.clientX - r.left - r.width / 2) / (r.width * 3)), y = cl((e.clientY - r.top - r.height / 2) / (r.height * 2.5), -0.6, 1);
-      if (Math.hypot(x - target.x, y - target.y) > 0.12) { target.x = x; target.y = y; }
-      clearTimeout(still); still = setTimeout(() => Object.assign(target, REST), 2500);
-    });
-    const mix = (p, q, t) => p + (q - p) * t;
-    const place = (el, t, [l0, l1], [t0, t1], [w0, w1], dy) => Object.assign(el.style, {
-      left: mix(l0, l1, t) + "%", top: mix(t0, t1, t) + dy + "%", width: mix(w0, w1, t) + "%", height: "19.8%", transform: "rotate(" + mix(27, -27, t) + "deg)",
-    });
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    (function step() {
-      gaze.x += (target.x - gaze.x) * 0.2; gaze.y += (target.y - gaze.y) * 0.2;
-      const t = (gaze.x + 1) / 2, dy = gaze.y * 7;
-      place(eA, t, [18.4, 51.3], [14.6, 19.5], [5.8, 8.5], dy);
-      place(eB, t, [40.2, 75.8], [19.5, 14.6], [8.5, 5.8], dy);
-      if (!calm) requestAnimationFrame(step);
-    })();
   </script>
 </body>
 </html>
