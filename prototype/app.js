@@ -1488,9 +1488,17 @@ function detail() {
         <button class="btn btn-primary" data-send="${c.id}" ${(state.drafts[c.id + ":fix"] || "").trim() ? "" : "disabled"}>Send correction</button>
       </div>
     </div></div>`;
+  else if (state.replying === c.id) foot = `<div class="composer-wrap"><div class="composer">
+      <div class="composer-top composer-label">${icon("mail")} Reply to ${esc(contact(c))}</div>
+      <textarea data-draft="${c.id}:more" placeholder="Write your reply">${esc(state.drafts[c.id + ":more"] || "")}</textarea>
+      <div class="composer-foot" style="justify-content:flex-end;gap:8px">
+        <button class="btn btn-ghost" data-unreply="${c.id}">Cancel</button>
+        <button class="btn btn-primary" data-sendmore="${c.id}" ${(state.drafts[c.id + ":more"] || "").trim() ? "" : "disabled"}>Send</button>
+      </div>
+    </div></div>`;
   else if (c.sentByYou) foot = `<div class="handled-foot"><div class="handled-bar">
       <span class="note">${icon("check")}<b>${state.checked[c.id] === "corrected" ? "Corrected by you" : "Sent by you"}</b><span>${esc(c.how)}</span></span>
-      <button class="btn btn-ghost">Reply</button>
+      <button class="btn btn-ghost" data-reply="${c.id}">Reply</button>
     </div></div>`;
   else foot = `<div class="handled-foot"><div class="handled-bar">
       <span class="note">${icon("check")}<b>${state.checked[c.id] ? "Checked by you" : "Handled by the agent"}</b><span>${howHtml(c)}</span></span>
@@ -1582,7 +1590,7 @@ function resolve(c, how) {
 
 // ------------------------------------------------------------------ events
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-todaydismiss],[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
+  const t = e.target.closest("[data-reply],[data-unreply],[data-sendmore],[data-todaydismiss],[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
   if (!t) { if (state.menu || state.more || state.topicMenu) { state.menu = null; state.more = false; state.topicMenu = null; render(); } return; }
   if (!t.dataset.topic && !t.dataset.move) state.topicMenu = null;
   if (!t.dataset.move) state.flash = null;
@@ -1773,7 +1781,13 @@ document.addEventListener("click", (e) => {
   if (d.check) state.checked[d.check] = "checked";
   if (d.correct) { state.correcting = d.correct; state.drafts[d.correct + ":fix"] ??= CORRECTIONS[d.correct].draft; }
   if (d.uncorrect) state.correcting = null;
-  if (d.sel) { state.correcting = null; state.handover = null; if (state.sel === "today" && d.sel !== "today") state.todayDone = true; state.sel = d.sel; }
+  if (d.reply) { state.replying = d.reply; setTimeout(() => { const el = document.querySelector(`[data-draft="${d.reply}:more"]`); if (el) { fit(el); el.focus(); } }); }
+  if (d.unreply) state.replying = null;
+  if (d.sendmore) {
+    const c = ITEMS.find((x) => x.id === d.sendmore), body = (state.drafts[c.id + ":more"] || "").trim();
+    if (body) { c.messages.push({ from: "You", out: true, body, time: "Just now" }); state.drafts[c.id + ":more"] = ""; state.replying = null; c.how = "Just now"; }
+  }
+  if (d.sel) { state.correcting = null; state.handover = null; state.replying = null; if (state.sel === "today" && d.sel !== "today") state.todayDone = true; state.sel = d.sel; }
   if (d.ask) ask(d.ask);
   if (d.send === "today") { ask(state.drafts["today:ask"] || ""); render(); return; }
   if (d.send && state.correcting === d.send) {
@@ -1844,6 +1858,8 @@ document.addEventListener("input", (e) => {
   fit(e.target);
   const btn = document.querySelector(`[data-send="${id.split(":")[0]}"]`);
   if (btn) btn.disabled = !e.target.value.trim();
+  const more = id.endsWith(":more") && document.querySelector(`[data-sendmore="${id.split(":")[0]}"]`);
+  if (more) more.disabled = !e.target.value.trim();
 });
 
 state.sel = (visible()[0] || {}).id || null; // open on the most pressing request
