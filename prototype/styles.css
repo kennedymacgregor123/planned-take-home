@@ -1516,3 +1516,11 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .nav { padding-bottom: 27px; }
 .ai-panel { padding-bottom: 15px; } /* + the composer's own 12px */
 .composer-wrap { padding-bottom: 18px; } /* + the card's 8px margin and 1px border */
+
+/* Trying a tighter frame: 56px page headers, so the shared header line sits 37px down and the padding is 23px top and bottom */
+.thread-head { height: 56px; }
+.list-head { padding-top: 14px; }
+.nav { padding-top: 23px; padding-bottom: 23px; }
+.ai-panel { padding-top: 23px; padding-bottom: 11px; }
+.composer-wrap { padding-bottom: 14px; }
+.brief-compose { padding-bottom: 14px; }
