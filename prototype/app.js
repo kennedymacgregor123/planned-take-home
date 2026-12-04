@@ -398,7 +398,7 @@ const visible = () => (state.view === "needs" ? needs() : state.view === "progre
 
 // ------------------------------------------------------------------ views
 function nav() {
-  const item = (ic, label) => `<button class="nav-item">${icon(ic)}<span>${label}</span></button>`;
+  const item = (ic, label) => `<button class="nav-item ${ic === "chat" && state.aiBar === "guide" ? "on" : ""}" ${ic === "chat" ? 'data-navchat="1"' : ""}>${icon(ic)}<span>${label}</span></button>`;
   return `
   <nav class="nav">
     <div class="nav-top">
@@ -976,9 +976,11 @@ function aiPanel() {
       <div class="ai-msg">${esc(md.intro())}</div>
       ${state.aiChat[state.aiBar].map((m) => `<div class="ai-msg ${m.you ? "you" : ""}">${esc(m.text)}</div>`).join("")}
     </div>
-    <div class="ai-compose">
-      <div class="ai-ideas">${md.ideas.map((q) => `<button class="resp" data-aiidea="${esc(q)}">${esc(q)}</button>`).join("")}</div>
-    </div>
+    <div class="guide-replies">${md.ideas.map((q) => `<button class="test-idea" data-aiidea="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+    <div class="guide-compose"><div class="composer">
+      <textarea data-ai="1" rows="1" placeholder="${esc(md.ph || "Edit how the agent works")}"></textarea>
+      <div class="composer-foot" style="justify-content:flex-end"><button class="send-up" data-aiapply="1" title="Send">${icon("arrowUp")}</button></div>
+    </div></div>
   </aside>`;
 }
 
@@ -1202,7 +1204,7 @@ function settingsDetail() {
         </div>
       </div>`}
     </div>
-    ${state.setup ? "" : `<div class="brief-compose">${state.testBanner && state.changes && !state.setup ? `<div class="test-banner"><span class="agent-orb small look-right"></span><span class="tb-text">You made ${state.changes === 1 ? "a change" : `${state.changes} changes`}. Try ${state.changes === 1 ? "it" : "them"} out?</span><button class="btn btn-outline" data-test="run">Test</button><button class="icon-btn" data-testbanner="hide" title="Dismiss">${icon("x")}</button></div>` : ""}<div class="composer slim"><span class="agent-orb small look-right"></span><textarea data-ai="1" rows="1" placeholder="${state.setup ? "Ask me anything about setup" : "Edit how the agent works"}"></textarea><button class="send-up" data-aiapply="1" title="Send">${icon("arrowUp")}</button></div></div>`}
+    ${state.setup ? "" : `<div class="brief-compose">${state.testBanner && state.changes && !state.setup ? `<div class="test-banner"><span class="agent-orb small look-right"></span><span class="tb-text">You made ${state.changes === 1 ? "a change" : `${state.changes} changes`}. Try ${state.changes === 1 ? "it" : "them"} out?</span><button class="btn btn-outline" data-test="run">Test</button><button class="icon-btn" data-testbanner="hide" title="Dismiss">${icon("x")}</button></div>` : ""}${state.aiBar && state.aiBar !== "guide" ? "" : `<div class="composer slim"><span class="agent-orb small look-right"></span><textarea data-ai="1" rows="1" placeholder="${state.setup ? "Ask me anything about setup" : "Edit how the agent works"}"></textarea><button class="send-up" data-aiapply="1" title="Send">${icon("arrowUp")}</button></div>`}</div>`}
   </section>`;
 }
 
@@ -1459,7 +1461,7 @@ function render() {
     if (state.lastSig && sig !== state.lastSig && !state.test && !state.setup) { state.changes++; state.testBanner = true; }
     state.lastSig = sig;
   }
-  const aiOpen = state.settings && state.aiBar;
+  const aiOpen = (state.settings && state.aiBar) || state.aiBar === "guide";
   // The chat sits beside the page, on the same ground as the nav, not inside it
   document.getElementById("root").innerHTML = `<div class="app ${aiOpen ? "ai-open" : ""}">${nav()}<main class="main ${aiOpen ? "ai-open" : ""}">${list()}${detail()}</main>${aiOpen ? aiPanel() : ""}</div>`;
   const m = document.querySelector(".messages");
@@ -1500,7 +1502,7 @@ function resolve(c, how) {
 
 // ------------------------------------------------------------------ events
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
+  const t = e.target.closest("[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
   if (!t) { if (state.menu || state.more || state.topicMenu) { state.menu = null; state.more = false; state.topicMenu = null; render(); } return; }
   if (!t.dataset.topic && !t.dataset.move) state.topicMenu = null;
   if (!t.dataset.move) state.flash = null;
@@ -1552,6 +1554,11 @@ document.addEventListener("click", (e) => {
     setTimeout(() => document.querySelector(".rule-row.flash")?.scrollIntoView({ block: "center" }));
   }
   if (d.renameopen) { state.renaming = d.renameopen; setTimeout(() => { const el = document.querySelector("[data-rename]"); if (el) { el.focus(); el.select(); } }); }
+  if (d.navchat) {
+    if (state.aiBar === "guide") state.aiBar = false;
+    else { state.aiBar = "guide"; if (!state.guideChat.length || !state.setup) { if (!state.newChat) { state.newChat = []; state.newSeen = 0; } state.chatView = state.setup ? "setup" : "new"; } setTimeout(() => document.querySelector("[data-guidemsg]")?.focus()); }
+    render(); return;
+  }
   if (d.aibar === "close") { state.aiBar = false; render(); return; }
   if (d.aibar) { const want = d.aibar === "prompt" ? "prompt" : aiModeFor(state.briefTab); state.aiBar = state.aiBar === want ? false : want; state.aiNote = ""; if (state.aiBar) setTimeout(() => document.querySelector("[data-ai]")?.focus()); }
   if (d.suggest) {
