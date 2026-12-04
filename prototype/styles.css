@@ -1484,3 +1484,8 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .ai-panel .ai-msg.you { background: rgba(17, 24, 39, .08); }
 .ai-panel .ai-msg.files { background: transparent; }
 .ai-panel .ai-msg.files .file { background: var(--bg-low); }
+
+/* Chat title: the same chat icon as the nav, so the panel reads as the chat */
+.ch-title { gap: 6px; }
+.ch-title .ch-ic { display: inline-flex; margin-right: 1px; }
+.ch-title .ch-ic svg { width: 16px; height: 16px; color: var(--text-secondary); }

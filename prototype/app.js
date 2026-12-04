@@ -935,7 +935,7 @@ function chatHead() {
   const chats = ["setup", ...(state.newChat ? ["new"] : [])];
   const menu = state.chatMenu ? `<div class="menu chat-menu"><div class="menu-label">Chats</div>${chats.map((k) => `<button class="menu-item" data-chatpick="${k}"><span>${CHAT_NAMES[k]}</span>${state.chatView === k ? icon("check") : '<span style="width:14px"></span>'}</button>`).join("")}</div>` : "";
   return `<div class="ai-head chat-head">
-    <span class="ch-wrap"><button class="ch-title" data-chatmenu="1">${CHAT_NAMES[state.chatView]}${icon("chevdown")}</button>${menu}</span>
+    <span class="ch-wrap"><button class="ch-title" data-chatmenu="1"><span class="ch-ic">${icon("chat")}</span>${CHAT_NAMES[state.chatView]}${icon("chevdown")}</button>${menu}</span>
     <button class="icon-btn" data-newchat="1" title="New chat">${icon("newChat")}</button>
     <button class="icon-btn" data-chatwide="1" title="${state.chatWide ? "Collapse" : "Expand"}">${icon(state.chatWide ? "collapse" : "expand")}</button>
     <button class="icon-btn" data-aibar="close" title="Close">${icon("x")}</button>
