@@ -618,7 +618,7 @@
     // Fit the 1600 × 900 stage to the window (?thumb fills it, for the cover page)
     const thumb = new URLSearchParams(location.search).has("thumb");
     document.body.classList.toggle("thumb", thumb);
-    const fit = () => { const w = innerWidth / 1600, h = innerHeight / 900; stage.style.transform = `translate(-50%, -50%) scale(${thumb ? Math.max(w, h) : Math.min(w, h) * 0.94})`; };
+    const fit = () => { const w = innerWidth / 1600, h = innerHeight / 900; stage.style.transform = `translate(-50%, -50%) scale(${thumb ? Math.max(w, h) : Math.min(Math.min(w, h) * 0.84, 1)})`; };
     addEventListener("resize", fit); fit();
 
     // Load a slide's live views only when it's near, so the deck opens quickly
