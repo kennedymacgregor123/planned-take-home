@@ -999,7 +999,7 @@ const SENDER_PHOTO = {
   "Tomás Ibarra": "tomas-ibarra", "Kai Moreno": "kai-moreno", "Mara Quinn": "mara-quinn", "Iris & Oak Photography": "mara-quinn",
   "Dr. Leila Haddad": "leila-haddad", "Noor Saleh": "noor-saleh", "Jordan Whitlock": "jordan-whitlock", "Ben Carver": "ben-carver",
   "Oskar Lind": "oskar-lind", "Amara Osei": "amara-osei", "Ines Duarte": "ines-duarte", "Petal & Stem": "ines-duarte",
-  "Jules Arden": "jules-arden", "Marta Novak": "marta-novak", "Saltbox Kitchen": "saltbox-kitchen",
+  "Jules Arden": "jules-arden", "Lena Brandt": "lena-brandt", "Marta Novak": "marta-novak", "Saltbox Kitchen": "saltbox-kitchen",
 };
 const senderPic = (name) => name === "You" ? portrait("me") : name === "Planned" ? `<span class="avatar">P</span>` : SENDER_PHOTO[name] ? photo(SENDER_PHOTO[name]) : personPic(name);
 const who = (k) => k === "agent" ? '<span class="pic agent-pic"><span class="agent-orb look-right"></span></span>' : portrait(k);
