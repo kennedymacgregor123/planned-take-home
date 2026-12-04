@@ -21,7 +21,7 @@
     .top nav svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .top a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    main { max-width: 1200px; margin: 0 auto; padding: 56px 32px 0; text-align: center; }
+    main { max-width: 1200px; margin: 0 auto; padding: var(--gap) 32px 0; text-align: center; --gap: clamp(56px, 6.5vw, 120px); }
 
     /* Hero: one big element, one medium, one small */
     h1 { margin: 0 auto; max-width: 720px; font-size: 56px; line-height: 1.04; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
@@ -38,7 +38,7 @@
     .btn:focus-visible, .or:focus-visible, .demo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     /* The prototype, playing through the walkthrough's scenes, fading into the page */
-    .steps { display: flex; justify-content: center; gap: 28px; margin-top: clamp(56px, 6.5vw, 120px); font-size: 13px; color: var(--text-subtle); }
+    .steps { display: flex; justify-content: center; gap: 28px; margin-top: var(--gap); font-size: 13px; color: var(--text-subtle); }
     .steps span { position: relative; padding-bottom: 10px; transition: color .3s; }
     .steps span::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: var(--border-subtle); }
     .steps span.on { color: var(--text-primary); }
@@ -50,13 +50,13 @@
 
     @media (max-width: 860px) {
       .top { height: 52px; padding: 0 16px; }
-      main { padding: 32px 16px 0; }
+      main { --gap: 40px; padding: var(--gap) 16px 0; }
       .steps span:not(.on) { display: none; }
       h1 { font-size: 40px; }
       .sub { font-size: 16px; margin-top: 16px; }
       .ctas { flex-direction: column; align-items: stretch; margin-top: 32px; }
       .btn { justify-content: center; }
-      .steps { gap: 14px; margin-top: 40px; font-size: 12px; }
+      .steps { gap: 14px; font-size: 12px; }
       .demo { margin-top: 14px; }
     }
     @media (prefers-reduced-motion: reduce) { .steps span.on::after { animation: none; background: var(--text-primary); } }
