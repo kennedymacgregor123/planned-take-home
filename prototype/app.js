@@ -880,7 +880,7 @@ function guideConnect() {
 }
 function newChatAnswer(v) {
   state.newChat.push({ you: true, text: v.trim() }); state.guideTyping = true;
-  setTimeout(() => { state.guideTyping = false; state.newChat.push({ text: guideReply(v) }); render(); }, 900);
+  setTimeout(() => { state.guideTyping = false; state.newChat.push({ text: askAgent(v) }); render(); }, 900);
 }
 function guideAnswer(v) {
   if (state.chatView === "new") return newChatAnswer(v);
@@ -922,13 +922,52 @@ function guideAnswer(v) {
     return guideSay(["Take your time. Say the word when you're ready."], ["Start handling emails"]);
   }
 }
+// Answers about how the agent works, read from its current brief, so they stay true after you change a rule
+const CHAT_IDEAS = ["What do you send to me?", "What can you change?", "What don't you know yet?", "Who else gets emails?"];
+function listOf(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]; }
+function askAgent(v) {
+  const t = v.toLowerCase();
+  const low = (n) => (/^[A-Z]\w* [A-Z]/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1)).replace(", ", " or ");
+  const names = (xs, k) => xs.filter((x) => x.where === k).map((x) => low(x.name));
+  const to = (k) => [...names(state.limits, k), ...names(state.topics, k)];
+  const limitFor = (re) => state.limits.find((l) => re.test(l.name.toLowerCase()));
+  const topicFor = (re) => state.topics.find((x) => re.test(x.name.toLowerCase()));
+  const say = (x) => x.where === "agent" ? "I handle those on my own" : `I draft a reply and send it to ${x.where === "me" ? "you" : OWNER_NAME[x.where]}`;
+  const k = KNOW.fw, docs = k.docs.map(([, n]) => n), gaps = k.gaps.map(([, n]) => n.toLowerCase());
+  if (state.holdAll && /send|own|handle|rule/.test(t)) return "Right now nothing goes out on its own. All emails is set to Send everything to Sam, so every reply waits for you.";
+  if (/refund/.test(t)) { const l = limitFor(/refund/); return `${l ? say(l).replace("those", "refunds") : "I handle refunds on my own"}. I can make the refund in Payments, but only once it's approved. Your Refund policy is where my answers about who qualifies come from.`; }
+  if (/pay|invoice|deposit|\$/.test(t)) { const l = limitFor(/payment/); return `I can pay approved invoices. ${l ? `${l.name} go to ${OWNER_NAME[l.where] || "Sam"} first` : "There's no limit set right now"}, so a $2,150 deposit waits for a person.`; }
+  if (/contract/.test(t)) return "I can read your signed supplier agreements but not change them. Any change to a contract comes to you with the new terms side by side.";
+  if (/agenda|speaker|session|talk/.test(t)) return "I can read the agenda to answer questions, but I can't move sessions. Agenda changes come to you.";
+  if (/hotel|room/.test(t)) return "I can read the hotel block and rooming lists, but not change them. If a hotel needs a decision, like moving guests, I bring it to you with the options.";
+  if (/health|safety|allerg|medical|diet/.test(t)) { const x = topicFor(/health/); return `${x ? say(x) : "I bring those to you"} for anything about health or safety. Dietary needs I can record in Registrations, but a medical question always gets a person.`; }
+  if (/noa|theo|team|colleague|who else/.test(t)) {
+    const one = (who) => { const r = to(who), boxes = state.inboxes.filter((i) => i.owners.includes(who)).map((i) => i.addr + (i.owners.includes("me") ? " (shared with you)" : ""));
+      const rest = boxes.length ? `anything that needs a person and has no rule from ${listOf(boxes)}` : "";
+      return r.length ? `${who} gets ${listOf(r)}${rest ? `, plus ${rest}` : ""}.` : `No rule sends anything to ${who} yet.${rest ? ` ${who} gets ${rest}.` : ""}`; };
+    const asked = ["Noa", "Theo"].filter((w) => t.includes(w.toLowerCase()));
+    return (asked.length ? asked : ["Noa", "Theo"]).map(one).join(" ");
+  }
+  if (/send.*(me|you)|come to me|ask (me|first)|bring|need me|what do i/.test(t)) return `I always check with you on ${listOf(names(state.limits, "me"))}. I also send you anything about ${listOf(names(state.topics, "me"))}. Each one comes with a draft, so you can approve it, change it or answer yourself.`;
+  if (/change|touch|access|tool|act|allowed|can you do|what can you/.test(t)) {
+    const act = state.access.filter((a) => a.can === "act").map((a) => a.name.toLowerCase()), read = state.access.filter((a) => a.can !== "act").map((a) => ({ hotel: "the hotel block", agenda: "the agenda" }[a.id] || a.name.toLowerCase()));
+    return `I can make changes in ${listOf(act)}. I can only read ${listOf(read)}. You can change any of these under Tools in How the agent works.`;
+  }
+  if (/don.?t (you )?know|know yet|gap|unsure|missing|not sure|can.?t answer/.test(t)) return gaps.length ? `For ${evName("fw")}, people keep asking about ${listOf(gaps)}, and nothing in your docs answers that. I'm bringing those to you until you add an answer under Gaps.` : "There's nothing I've been unable to answer this week.";
+  if (/doc|know|source|where.*(answer|from)|learn/.test(t)) return `For ${evName("fw")} I answer from ${listOf(docs)}. Each reply I send names the doc it came from, so you can check it.`;
+  if (/own|without|alone|automatic|decide|how do you/.test(t)) return `I only reply on my own when the answer is in your docs and no rule says to ask first. ${listOf(to("agent")).replace(/^./, (c) => c.toUpperCase())} I handle myself. Anything new or unclear comes to you as a draft.`;
+  if (/wrong|mistake|bad|error|correct/.test(t)) return "If I'm not sure, I bring it to you instead of guessing. If I get something wrong, correct my reply and I'll answer that way from then on.";
+  if (/today|how many|handled|busy/.test(t)) return "Today I've handled 42 emails, and 7 need you. The oldest is due today.";
+  if (/stop|pause|hold|turn off/.test(t)) return "You can hold everything in one step: in Instructions, set All emails to Send everything to Sam. I'll draft but not send until you switch it back.";
+  return "I can tell you what I send to you, what I handle alone, what I can change, and where my answers come from. Try asking about one of those.";
+}
 function guideReply(v) {
   const t = v.toLowerCase();
   if (/wrong|mistake|bad|error/.test(t)) return "If I'm not sure, I bring it to you instead of guessing. And if I get something wrong, correct my reply and I'll answer that way from then on.";
   if (/send|without|approve|own/.test(t)) return "I only reply on my own when the answer is in your docs and nothing under Always ask first applies. Everything else comes to you as a draft.";
   if (/change|later|edit|undo/.test(t)) return "Yes. Everything here stays editable. Open How the agent works from the inbox any time.";
   if (/team|noa|theo/.test(t)) return "Your rules can send things to Noa or Theo instead of you. You'll see who has what in the In progress tab.";
-  return "Good question. You can change all of this later from How the agent works.";
+  return askAgent(v);
 }
 const CHAT_NAMES = { setup: "Set up your agent", new: "New chat" };
 function chatHead() {
@@ -959,7 +998,7 @@ function guidePanel() {
   return `<aside class="ai-panel guide ${state.chatWide ? "wide" : ""}">
     ${chatHead()}
     <div class="ai-msgs">${body}${state.guideTyping ? `<div class="ai-msg typing-msg"><span></span><span></span><span></span></div>` : ""}</div>
-    ${!isNew && state.guideReplies.length ? `<div class="guide-replies">${state.guideReplies.map((r) => `<button class="test-idea" data-guidereply="${esc(r)}">${esc(r)}</button>`).join("")}</div>` : ""}
+    ${!isNew && state.guideReplies.length ? `<div class="guide-replies">${state.guideReplies.map((r) => `<button class="test-idea" data-guidereply="${esc(r)}">${esc(r)}</button>`).join("")}</div>` : ""}${isNew && !state.guideTyping ? `<div class="guide-replies">${CHAT_IDEAS.filter((q) => !chat.some((m) => m.text === q)).slice(0, chat.length ? 2 : 4).map((q) => `<button class="test-idea" data-askidea="${esc(q)}">${esc(q)}</button>`).join("")}</div>` : ""}
     <div class="guide-compose"><div class="composer">
       ${stagedHere() ? `<div class="staged">${state.staged.map((f) => `<span class="file">${icon("file")}${esc(f)}<button class="unstage" data-unstage="${esc(f)}" title="Remove">${icon("x")}</button></span>`).join("")}</div>` : ""}
       <textarea data-guidemsg="1" rows="1" placeholder="${isNew ? "Ask a question" : "Reply or ask a question"}">${esc(state.guideMsg)}</textarea>
@@ -1502,7 +1541,7 @@ function resolve(c, how) {
 
 // ------------------------------------------------------------------ events
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
+  const t = e.target.closest("[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
   if (!t) { if (state.menu || state.more || state.topicMenu) { state.menu = null; state.more = false; state.topicMenu = null; render(); } return; }
   if (!t.dataset.topic && !t.dataset.move) state.topicMenu = null;
   if (!t.dataset.move) state.flash = null;
@@ -1554,6 +1593,7 @@ document.addEventListener("click", (e) => {
     setTimeout(() => document.querySelector(".rule-row.flash")?.scrollIntoView({ block: "center" }));
   }
   if (d.renameopen) { state.renaming = d.renameopen; setTimeout(() => { const el = document.querySelector("[data-rename]"); if (el) { el.focus(); el.select(); } }); }
+  if (d.askidea) { newChatAnswer(d.askidea); render(); return; }
   if (d.navchat) {
     if (state.aiBar === "guide") state.aiBar = false;
     else { state.aiBar = "guide"; if (!state.guideChat.length || !state.setup) { if (!state.newChat) { state.newChat = []; state.newSeen = 0; } state.chatView = state.setup ? "setup" : "new"; } setTimeout(() => document.querySelector("[data-guidemsg]")?.focus()); }
