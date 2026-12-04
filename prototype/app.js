@@ -1010,11 +1010,12 @@ function actionBtn(id, where, locked) {
 }
 
 const RULES_SHOWN = 5;
-// The evidence behind each rule: drafts you approved or edited, or replies the agent sent and you corrected
+// The evidence behind each rule, once it has been working: drafts you sent or changed, or replies it sent that you corrected.
+// Hidden during setup, when nothing has been handled yet.
 const RECORD = {
-  health: "6 drafts approved, 4 edited", money: "9 drafts approved, 2 edited", unsure: "7 drafts approved, 5 edited", new: "3 drafts approved, 3 edited",
-  docs: "212 sent, 3 corrected", parking: "9 sent, 2 corrected", badges: "14 sent, none corrected", wifi: "No emails in 30 days",
-  sg1: "12 drafts approved, none edited",
+  health: "6 of its drafts sent as is, 4 changed", money: "9 of its drafts sent as is, 2 changed", unsure: "7 of its drafts sent as is, 5 changed", new: "3 of its drafts sent as is, 3 changed",
+  docs: "212 replies sent, 3 you corrected", parking: "9 replies sent, 2 you corrected", badges: "14 replies sent, none corrected", wifi: "No emails in 30 days",
+  sg1: "12 of its drafts sent as is, none changed",
 };
 // One switch over all the rules: follow them, or send everything to you for now
 function holdRow() {
@@ -1028,7 +1029,7 @@ function holdRow() {
 }
 function ruleRow(t) {
   return `<div class="rule-row ${state.flash === t.id ? "flash" : ""}">
-    <span class="rr-text"><span class="rr-title">${esc(t.name)}</span>${RECORD[t.id] ? `<span class="rr-sub">${RECORD[t.id]}</span>` : ""}</span>
+    <span class="rr-text"><span class="rr-title">${esc(t.name)}</span>${!state.setup && RECORD[t.id] ? `<span class="rr-sub">${RECORD[t.id]}</span>` : ""}</span>
     ${actionBtn(t.id, t.where, t.locked)}
   </div>`;
 }
