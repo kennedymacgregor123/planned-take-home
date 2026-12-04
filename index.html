@@ -11,17 +11,17 @@
   <link rel="stylesheet" href="site.css">
   <style>
     body { overflow-x: hidden; }
-    /* Site header, as on kennedymacgregor.pages.dev: a floating bar that stays at the top */
-    .top-wrap { position: sticky; top: 0; z-index: 10; padding: 20px 16px 12px; }
-    .top { max-width: 1024px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 24px; border-radius: 16px; border: 1px solid #fff; background: rgba(246,247,249,.6); -webkit-backdrop-filter: blur(10px) saturate(1.8); backdrop-filter: blur(10px) saturate(1.8); box-shadow: 0 1px 2px rgba(15,15,15,.04), 0 8px 24px -8px rgba(15,15,15,.1); }
+    /* Site header: a full-width bar with a hairline underneath, as on attio.com */
+    .top-wrap { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border-subtle); background: rgba(246,247,249,.8); -webkit-backdrop-filter: blur(10px) saturate(1.8); backdrop-filter: blur(10px) saturate(1.8); }
+    .top { max-width: 1200px; height: 56px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; }
     .top .name { font-size: 14px; font-weight: 500; letter-spacing: .3px; text-decoration: none; }
-    .top nav { display: flex; gap: 2px; }
+    .top nav { display: flex; gap: 2px; margin-right: -10px; }
     .top nav a { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; font-size: 14px; letter-spacing: .2px; color: var(--text-secondary); text-decoration: none; transition: background-color .3s, color .3s; }
     .top nav a:hover { background: rgba(17,24,39,.05); color: var(--text-primary); }
     .top nav svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .top a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    main { max-width: 1200px; margin: 0 auto; padding: 44px 32px 0; text-align: center; }
+    main { max-width: 1200px; margin: 0 auto; padding: 56px 32px 0; text-align: center; }
 
     /* Hero: one big element, one medium, one small */
     h1 { margin: 0 auto; max-width: 720px; font-size: 56px; line-height: 1.04; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
@@ -49,8 +49,7 @@
     .demo iframe { width: 1440px; height: 900px; }
 
     @media (max-width: 860px) {
-      .top-wrap { padding: 12px 12px 8px; }
-      .top { padding: 10px 8px 10px 18px; }
+      .top { height: 52px; padding: 0 16px; }
       main { padding: 32px 16px 0; }
       .steps span:not(.on) { display: none; }
       h1 { font-size: 40px; }
