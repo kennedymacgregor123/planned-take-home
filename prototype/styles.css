@@ -1502,3 +1502,7 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 /* Chat open and close: JS slides the panel by its margin, so its content keeps its width and never squashes */
 .app { overflow: hidden; }
 .ai-panel { animation: none; transition: width .32s cubic-bezier(.32,.72,0,1); }
+
+/* Composers follow the email column: same 700px max as the messages, centred, so they never outgrow the thread */
+.composer-wrap > .composer { max-width: 700px; margin-left: auto; margin-right: auto; }
+.idea-row { width: calc(100% - 48px); max-width: 700px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
