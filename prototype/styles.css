@@ -1511,3 +1511,8 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .add-line2 .add-via { flex: 1; align-self: center; font-size: 12.5px; color: var(--text-subtle); }
 .add-err { font-size: 12.5px; color: #b42318; padding-left: 28px; }
 .rule-row.adding .doc-name { flex: none; color: var(--text-secondary); }
+
+/* Mirror the header line at the bottom: nav footer, chat composer and thread composer all end 27px up, as the header rows start 27px down */
+.nav { padding-bottom: 27px; }
+.ai-panel { padding-bottom: 15px; } /* + the composer's own 12px */
+.composer-wrap { padding-bottom: 18px; } /* + the card's 8px margin and 1px border */
