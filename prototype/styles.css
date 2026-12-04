@@ -1542,3 +1542,8 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 /* Today so far: Dismiss in its header */
 .thread-head .head-btn { height: 32px; padding: 0 12px 0 10px; gap: 6px; font-size: 13px; display: inline-flex; align-items: center; }
 .thread-head .head-btn svg { width: 14px; height: 14px; }
+
+/* How the agent works: content keeps to the email column (700px), centred like a thread */
+.thread { --col-pad: max(32px, calc((100% - 700px) / 2)); }
+.settings, .brief-tabs, .brief-compose { padding-left: var(--col-pad); padding-right: var(--col-pad); }
+.brief-compose .test-banner { left: var(--col-pad); right: var(--col-pad); }
