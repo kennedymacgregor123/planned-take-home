@@ -860,7 +860,7 @@ function guideAddDocs() {
   if (!state.inboxConnected) { state.guideChat.push({ you: true, files: ["Venue guide.pdf"] }); return guideSay(["Thanks. I'll hold on to that. Connect your events inbox above first, then we'll go through your docs."]); }
   if (state.docsAdded) { state.guideChat.push({ you: true, files: ["Speaker pack.pdf"] }); return guideSay(["Got it, I've added that to Context too."], state.guideReplies); }
   if (state.reading) return;
-  state.guideChat.push({ you: true, files: ["Venue guide.pdf", "Catering plan.pdf", "Travel guide.pdf", "Refund policy.pdf"] });
+  state.guideChat.push({ you: true, files: state.staged && state.staged.length ? state.staged : ["Venue guide.pdf", "Catering plan.pdf", "Travel guide.pdf", "Refund policy.pdf"] }); state.staged = [];
   state.reading = true; state.guideReplies = []; state.guideTyping = true; state.briefTab = "know";
   setTimeout(() => {
     state.reading = false; state.docsAdded = true; state.guideTyping = false; render();
@@ -874,9 +874,9 @@ function guideStart() {
 }
 function guideConnect() {
   if (state.inboxConnected) return;
-  state.inboxConnected = true; state.guideStage = "docs";
+  state.inboxConnected = true; state.guideStage = "docs"; state.staged = ["Venue guide.pdf", "Catering plan.pdf", "Travel guide.pdf", "Refund policy.pdf"];
   const em = state.access.find((a) => a.id === "email"); if (em) em.sub = "Replies from your inboxes";
-  guideSay(["Connected. I can see 214 emails from the last 30 days. I'll learn from how your team answered them, but I'll only reply to new ones.", "Next, what do you usually send attendees before an event? Venue guides, travel info, FAQs. Add them with the + below."]);
+  guideSay(["Connected. I can see 214 emails from the last 30 days. I'll learn from how your team answered them, but I'll only reply to new ones.", "Next, what do you usually send attendees before an event? I found these four in your sent emails. Send them over, or add others with the +."]);
 }
 function newChatAnswer(v) {
   state.newChat.push({ you: true, text: v.trim() }); state.guideTyping = true;
@@ -949,6 +949,8 @@ function chatMsg(m, fresh) {
     : `<div class="ai-msg ${m.you ? "you" : ""}">${esc(m.text)}</div>`;
   return `<div class="${fresh ? "in" : ""}">${inner}</div>`;
 }
+// Docs waiting in the setup composer, ready to send
+function stagedHere() { return state.chatView === "setup" && state.guideStage === "docs" && !state.docsAdded && !state.reading && (state.staged || []).length > 0; }
 function guidePanel() {
   const isNew = state.chatView === "new", chat = isNew ? state.newChat : state.guideChat, seen = isNew ? state.newSeen : (state.guideSeen || 0);
   const body = isNew && !chat.length
@@ -959,6 +961,7 @@ function guidePanel() {
     <div class="ai-msgs">${body}${state.guideTyping ? `<div class="ai-msg typing-msg"><span></span><span></span><span></span></div>` : ""}</div>
     ${!isNew && state.guideReplies.length ? `<div class="guide-replies">${state.guideReplies.map((r) => `<button class="test-idea" data-guidereply="${esc(r)}">${esc(r)}</button>`).join("")}</div>` : ""}
     <div class="guide-compose"><div class="composer">
+      ${stagedHere() ? `<div class="staged">${state.staged.map((f) => `<span class="file">${icon("file")}${esc(f)}<button class="unstage" data-unstage="${esc(f)}" title="Remove">${icon("x")}</button></span>`).join("")}</div>` : ""}
       <textarea data-guidemsg="1" rows="1" placeholder="${isNew ? "Ask a question" : "Reply or ask a question"}">${esc(state.guideMsg)}</textarea>
       <div class="composer-foot"><button class="plus-btn" data-guide="docs" title="Add docs">${icon("plus")}</button><button class="send-up" data-guidesend="1" title="Send">${icon("arrowUp")}</button></div>
     </div></div>
@@ -1592,11 +1595,13 @@ document.addEventListener("click", (e) => {
   if (d.newchat) { state.newChat = []; state.newSeen = 0; state.chatView = "new"; state.guideMsg = ""; setTimeout(() => document.querySelector("[data-guidemsg]")?.focus()); }
   if (d.chatwide) state.chatWide = !state.chatWide;
   if (d.guide === "connect") guideConnect();
-  if (d.guide === "docs") guideAddDocs();
+  if (d.guide === "docs") { if (state.chatView === "setup" && state.guideStage === "docs" && !state.docsAdded && !state.reading && !(state.staged || []).length) { state.staged = ["Venue guide.pdf", "Catering plan.pdf", "Travel guide.pdf", "Refund policy.pdf"]; } else guideAddDocs(); }
   if (d.guide === "test") openSetupTest();
   if (d.guide === "live") goLive();
   if (d.guidereply) guideAnswer(d.guidereply);
-  if (d.guidesend && state.guideMsg.trim()) { const v = state.guideMsg; state.guideMsg = ""; guideAnswer(v); setTimeout(() => document.querySelector("[data-guidemsg]")?.focus()); }
+  if (d.unstage) { state.staged = (state.staged || []).filter((f) => f !== d.unstage); }
+  if (d.guidesend && stagedHere()) { guideAddDocs(); }
+  else if (d.guidesend && state.guideMsg.trim()) { const v = state.guideMsg; state.guideMsg = ""; guideAnswer(v); setTimeout(() => document.querySelector("[data-guidemsg]")?.focus()); }
   if (d.testidea) { if (!ASK_IDEAS.includes(d.testidea)) state.testMode = "email"; state.testMsg = d.testidea; testSendFrom("play"); }
   if (d.testrate) {
     const [id, i, how] = d.testrate.split(":"), r = testFind(id), m = testChat(r)[+i];
@@ -1770,7 +1775,7 @@ function gazeStep() {
 // Enter sends a setup reply
 document.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey && e.target.dataset && e.target.dataset.guidemsg) {
-    e.preventDefault(); const v = state.guideMsg; if (!v.trim()) return;
+    e.preventDefault(); if (stagedHere()) { guideAddDocs(); render(); return; } const v = state.guideMsg; if (!v.trim()) return;
     state.guideMsg = ""; guideAnswer(v); render(); document.querySelector("[data-guidemsg]")?.focus();
   }
 });

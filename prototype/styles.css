@@ -1462,3 +1462,11 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 /* Inbox views span the column: edges line up with the row cards (8px in), three equal tabs */
 .list-head .views { margin-right: -8px; }
 .list-head .views .pill { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 8px; white-space: nowrap; }
+
+/* Setup: the usual docs wait in the composer, ready to send */
+.guide-compose .staged { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 10px 0; }
+.guide-compose .staged .file { height: 28px; padding: 0 4px 0 9px; gap: 6px; background: var(--bg-base); }
+.guide-compose .staged .file > svg { width: 14px; height: 14px; color: var(--text-secondary); }
+.guide-compose .unstage { width: 20px; height: 20px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-subtle); }
+.guide-compose .unstage:hover { background: var(--bg-medium); color: var(--text-primary); }
+.guide-compose .unstage svg { width: 12px; height: 12px; }

@@ -39,7 +39,7 @@
     {
       text: "Setup is a conversation. The agent asks for what it needs: the inbox, the docs, and what it's allowed to touch.",
       go() { state.setup = "guide"; state.settings = true; state.aiBar = "guide"; state.briefEv = "fw"; guideStart(); },
-      clicks: [$('[data-guide="connect"]'), $(".plus-btn"), $('[data-guidereply="Yes, only read them"]'), $('[data-guidereply="That\'s everything"]'), $('.ai-msgs [data-guide="test"]')],
+      clicks: [$('[data-guide="connect"]'), $("[data-guidesend]"), $('[data-guidereply="Yes, only read them"]'), $('[data-guidereply="That\'s everything"]'), $('.ai-msgs [data-guide="test"]')],
     },
     {
       text: "Before anything goes out, Sam tries it. Nothing is sent, and Good or Not good teaches it.",
