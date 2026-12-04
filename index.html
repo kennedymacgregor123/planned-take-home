@@ -10,12 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <style>
-    main { max-width: 1120px; margin: 0 auto; padding: 88px 32px 64px; }
-    /* One statement in two tones: the problem, then the answer, quieter */
-    h1 { margin: 0; max-width: 780px; font-size: 36px; line-height: 1.25; font-weight: 500; letter-spacing: -0.015em; text-wrap: pretty; }
-    h1 span { color: var(--text-subtle); }
+    main { max-width: 1120px; margin: 0 auto; padding: 120px 32px 64px; }
+    /* Hero: one big element, one medium, one small */
+    h1 { margin: 0; max-width: 900px; font-size: 76px; line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; }
+    .sub-row { display: flex; align-items: baseline; justify-content: space-between; gap: 32px; margin-top: 32px; }
+    .sub { margin: 0; max-width: 600px; font-size: 20px; line-height: 1.45; color: var(--text-secondary); }
+    .start { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; text-decoration: none; color: var(--text-primary); }
+    .start svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+    .start:hover svg { transform: translateX(2px); }
 
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 72px; }
     .card { display: flex; flex-direction: column; text-decoration: none; background: var(--bg-low); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 10px; transition: box-shadow .2s, transform .2s; }
     .card:hover { box-shadow: 0 12px 32px rgba(17,24,39,.08); transform: translateY(-2px); }
     .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -30,7 +34,9 @@
 
     @media (max-width: 860px) {
       main { padding: 56px 16px 40px; }
-      h1 { font-size: 26px; }
+      h1 { font-size: 44px; }
+      .sub-row { flex-direction: column; gap: 16px; margin-top: 20px; }
+      .sub { font-size: 17px; }
       .cards { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
     }
     @media (prefers-reduced-motion: reduce) { .card, .card b svg { transition: none; } .card:hover { transform: none; } }
@@ -38,7 +44,11 @@
 </head>
 <body>
   <main>
-    <h1>You can't trust an agent you never briefed. <span>An inbox that shows planners what their agent knows, can do, and how it decides.</span></h1>
+    <h1>You can't trust an agent you never briefed.</h1>
+    <div class="sub-row">
+      <p class="sub">A design take-home for Planned. An inbox that shows planners what their agent knows, what it can do, and how it decides.</p>
+      <a class="start" href="deck/">Start with the presentation<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
 
     <div class="cards">
       <a class="card" href="deck/">
