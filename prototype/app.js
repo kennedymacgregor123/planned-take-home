@@ -1494,7 +1494,8 @@ function detail() {
 function render() {
   const oldSet = document.querySelector(".settings"), oldSetTop = oldSet ? oldSet.scrollTop : 0, oldSetY = oldSet ? oldSet.getBoundingClientRect().top : 0, oldTab = state.briefTab + (state.test || "");
   const hadBanner = !!document.querySelector(".test-banner");
-  const oldMsgs = document.querySelector(".ai-msgs"), hadPanel = !!document.querySelector(".ai-panel"), oldTop = oldMsgs ? oldMsgs.scrollTop : 0;
+  const oldMsgs = document.querySelector(".ai-msgs"), oldPanel = document.querySelector(".ai-panel"), hadPanel = !!oldPanel, oldTop = oldMsgs ? oldMsgs.scrollTop : 0;
+  const oldList = document.querySelector(".list"), listShown = !!oldList && getComputedStyle(oldList).display !== "none";
   if (state.settings) {
     const sig = briefSig();
     if (state.lastSig && sig !== state.lastSig && !state.test && !state.setup) { state.changes++; state.testBanner = true; }
@@ -1503,6 +1504,7 @@ function render() {
   const aiOpen = (state.settings && state.aiBar) || state.aiBar === "guide";
   // The chat sits beside the page, on the same ground as the nav, not inside it
   document.getElementById("root").innerHTML = `<div class="app ${aiOpen ? "ai-open" : ""}">${nav()}<main class="main ${aiOpen ? "ai-open" : ""}">${list()}${detail()}</main>${aiOpen ? aiPanel() : ""}</div>`;
+  slideChat(oldPanel, oldList, listShown);
   const m = document.querySelector(".messages");
   if (m && document.querySelector(".msg")) m.scrollTop = m.scrollHeight;
   const ta = document.querySelector("textarea[data-draft]");
@@ -1516,6 +1518,31 @@ function render() {
   if (!hadBanner) document.querySelector(".test-banner")?.classList.add("enter");
   state.guideSeen = state.guideChat.length; if (state.newChat) state.newSeen = state.newChat.length;
   const ns = document.querySelector(".settings"); if (ns && oldSet && oldTab === state.briefTab + (state.test || "")) ns.scrollTop = oldSetTop + (ns.getBoundingClientRect().top - oldSetY); // a banner appearing above does not move the content
+}
+// The chat slides in from the right and back out; the inbox list slides aside to make room (and back)
+const SLIDE_MS = 320, calm = matchMedia("(prefers-reduced-motion: reduce)");
+function slide(el, prop, from, to, done) {
+  el.style.transition = "none"; el.style[prop] = from; el.style.opacity = from === "0px" ? "1" : "0"; void el.offsetWidth;
+  el.style.transition = `${prop.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())} ${SLIDE_MS}ms cubic-bezier(.32,.72,0,1), opacity ${SLIDE_MS * 0.8}ms ease`;
+  el.style[prop] = to; el.style.opacity = to === "0px" ? "1" : "0";
+  setTimeout(() => { el.style.transition = el.style[prop] = el.style.opacity = ""; done && done(); }, SLIDE_MS + 30);
+}
+function slideChat(oldPanel, oldList, listShown) {
+  if (calm.matches) return;
+  const app = document.querySelector(".app"), panel = document.querySelector(".ai-panel"), list = document.querySelector(".list");
+  const listNow = !!list && getComputedStyle(list).display !== "none";
+  if (panel && !oldPanel) { // opening
+    panel.classList.add("steady"); slide(panel, "marginRight", `-${panel.offsetWidth}px`, "0px");
+    if (listShown && !listNow && oldList) { // the list steps aside
+      const ghost = oldList; ghost.style.display = "flex"; ghost.style.pointerEvents = "none";
+      document.querySelector(".main").prepend(ghost); slide(ghost, "marginLeft", "0px", `-${ghost.offsetWidth}px`, () => ghost.remove());
+    }
+  } else if (oldPanel && !panel) { // closing
+    const w = oldPanel.offsetWidth || oldPanel.getBoundingClientRect().width;
+    oldPanel.classList.add("steady"); oldPanel.style.pointerEvents = "none"; app.append(oldPanel);
+    slide(oldPanel, "marginRight", "0px", `-${oldPanel.offsetWidth || w}px`, () => oldPanel.remove());
+    if (!listShown && listNow) slide(list, "marginLeft", `-${list.offsetWidth}px`, "0px");
+  }
 }
 function fit(ta) {
   if (!ta.clientWidth) { refitLater(ta); return; } // not laid out yet (e.g. a hidden deck slide)

@@ -1498,3 +1498,7 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 /* One header line across the app: nav top row, page header and chat header share the page header's centre (41px down) */
 .nav { padding-top: 27px; }
 .ai-panel { padding-top: 27px; }
+
+/* Chat open and close: JS slides the panel by its margin, so its content keeps its width and never squashes */
+.app { overflow: hidden; }
+.ai-panel { animation: none; transition: width .32s cubic-bezier(.32,.72,0,1); }
