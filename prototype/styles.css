@@ -1613,6 +1613,6 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .docs-ghost .g-file { flex: none; width: 14px; height: 16px; border-radius: 3px; background: rgba(17,24,39,.07); }
 .docs-ghost .g-name { height: 7px; border-radius: 4px; background: rgba(17,24,39,.07); }
 .docs-ghost .g-side { margin-left: auto; width: 32px; height: 7px; border-radius: 4px; background: rgba(17,24,39,.045); }
-.docs-ghost .ghost-list { -webkit-mask-image: linear-gradient(#000, rgba(0,0,0,.35)); mask-image: linear-gradient(#000, rgba(0,0,0,.35)); }
+.docs-ghost .ghost-list { -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.18) 55%, #000 100%); mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.18) 55%, #000 100%); } /* fully white at the bottom, fading up so the note stays legible */
 .docs-ghost .ghost-note { top: 50%; translate: 0 -50%; padding: 16px 32px; }
-.docs-ghost .ghost-note::before { background: radial-gradient(closest-side, var(--bg-low, #fff) 62%, transparent); }
+.docs-ghost .ghost-note::before { display: none; }
