@@ -160,7 +160,11 @@
     .fc-arrow { position: relative; width: 64px; height: 2px; background: #cfd3d9; flex: none; }
     .fc-arrow::after { content: ""; position: absolute; right: -1px; top: -5px; width: 10px; height: 10px; border-top: 2px solid #cfd3d9; border-right: 2px solid #cfd3d9; transform: rotate(45deg); }
     .fc-agent { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 40px 32px 28px; border: 2px dashed #cfd3d9; border-radius: 24px; }
-    .fc-agent > .orb { width: 72px; height: 72px; margin-bottom: -8px; }
+    .fc-agent:has(.fc-hidden) { flex: none; width: 360px; }
+    .fc-blur { display: flex; flex-direction: column; align-items: center; gap: 20px; filter: blur(7px); opacity: .55; user-select: none; }
+    .fc-blur > .orb { width: 72px; height: 72px; margin-bottom: -8px; }
+    .fc-hidden { position: absolute; top: 50%; left: 50%; width: max-content; translate: -50% -50%; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--bg-low); border: 1px solid var(--border-subtle); box-shadow: 0 1px 2px rgba(17,24,39,.05), 0 6px 16px rgba(17,24,39,.06); font-size: 19px; font-weight: 500; white-space: nowrap; }
+    .fc-hidden svg.i { width: 20px; height: 20px; color: var(--text-secondary); }
     .fc-name { font-size: 21px; font-weight: 500; }
     /* the agent's face, looking right toward what it does next */
     .orb.face { position: relative; background: linear-gradient(150deg, #36b9b4 0%, #2f95cf 55%, #2b66c4 100%); }
@@ -340,14 +344,16 @@
         <div class="fc-card"><svg class="i"><use href="#i-mail"/></svg>An attendee emails</div>
         <span class="fc-arrow"></span>
         <div class="fc-agent">
-          <span class="orb face"><i></i><i></i></span>
-          <span class="fc-name">The agent</span>
-          <span class="fc-tag">Out of sight</span>
-          <div class="fc-asks">
-            <span><svg class="i"><use href="#i-know"/></svg>What it knows</span>
-            <span><svg class="i"><use href="#i-can"/></svg>What it can do</span>
-            <span><svg class="i"><use href="#i-decide"/></svg>How it decides</span>
+          <div class="fc-blur" aria-hidden="true">
+            <span class="orb face"><i></i><i></i></span>
+            <span class="fc-name">The agent</span>
+            <div class="fc-asks">
+              <span><svg class="i"><use href="#i-know"/></svg>What it knows</span>
+              <span><svg class="i"><use href="#i-can"/></svg>What it can do</span>
+              <span><svg class="i"><use href="#i-decide"/></svg>How it decides</span>
+            </div>
           </div>
+          <span class="fc-hidden"><svg class="i"><use href="#i-eyeoff"/></svg>The planner can't see this</span>
         </div>
         <span class="fc-arrow"></span>
         <div class="fc-out">
