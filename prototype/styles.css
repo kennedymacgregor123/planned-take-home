@@ -1564,11 +1564,22 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .title-ic svg { width: 18px; height: 18px; }
 .thread-title .title-ic svg { width: 16px; height: 16px; }
 
-/* Escape hatch back to the website: a dark pill outside the product UI, like the walkthrough caption */
-.exit-pill { position: fixed; z-index: 98; left: 50%; bottom: 12px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px 0 11px; border-radius: 999px; background: #1d1d1b; color: #fff; font-size: 13px; font-weight: 500; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.16); cursor: grab; user-select: none; touch-action: none; transition: background-color .15s, box-shadow .15s; }
-.exit-pill svg { width: 14px; height: 14px; }
-.exit-pill:hover { background: #000; }
-.exit-pill.dragging { cursor: grabbing; box-shadow: 0 10px 28px rgba(0,0,0,.22); }
+/* Escape hatch back to the website: a dark pill outside the product UI, like the walkthrough caption.
+   A soft top light and layered shadow give it some depth; the arrow nudges back on hover. */
+.exit-pill { position: fixed; z-index: 98; left: 50%; bottom: 12px; translate: -50% 0; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px 0 5px; border-radius: 999px;
+  background: linear-gradient(180deg, #2c2c29 0%, #191917 100%); color: rgba(255,255,255,.92); font-size: 13px; font-weight: 500; letter-spacing: .1px; text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.05), 0 1px 2px rgba(0,0,0,.18), 0 6px 16px rgba(0,0,0,.14), 0 16px 40px rgba(0,0,0,.10);
+  cursor: grab; user-select: none; touch-action: none; animation: exit-pill-in .5s cubic-bezier(.2,.8,.2,1) .4s both;
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, color .2s; }
+.exit-pill .ep-ic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); transition: background-color .2s; }
+.exit-pill .ep-ic svg { width: 14px; height: 14px; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.exit-pill:hover { color: #fff; transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.06), 0 2px 4px rgba(0,0,0,.18), 0 10px 24px rgba(0,0,0,.16), 0 20px 48px rgba(0,0,0,.12); }
+.exit-pill:hover .ep-ic { background: rgba(255,255,255,.16); }
+.exit-pill:hover .ep-ic svg { transform: translateX(-2px); }
+.exit-pill:active { transform: translateY(0); }
+.exit-pill.dragging { cursor: grabbing; transform: scale(1.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 4px 8px rgba(0,0,0,.18), 0 18px 44px rgba(0,0,0,.22); }
+@keyframes exit-pill-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .exit-pill { animation: none; transition: none; } .exit-pill .ep-ic svg { transition: none; } }
 
 /* Walkthrough caption: step arrows, Restart step, and a way back when a click went somewhere else */
 .tour-tip .tt-foot button { padding: 2px 6px; margin: -2px 0; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }

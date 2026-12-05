@@ -1954,9 +1954,9 @@ document.addEventListener("focusout", (e) => {
 if (window.self === window.top) {
   const pill = document.createElement("a");
   pill.className = "exit-pill"; pill.href = "../"; pill.title = "Back to the website";
-  pill.innerHTML = `${icon("arrowLeft")}Exit prototype`;
+  pill.innerHTML = `<span class="ep-ic">${icon("arrowLeft")}</span><span class="ep-text">Exit prototype</span>`;
   document.body.append(pill);
-  try { const p = JSON.parse(localStorage.getItem("exitPill") || "null"); if (p) Object.assign(pill.style, { left: p.x + "px", top: p.y + "px", bottom: "auto", transform: "none" }); } catch (e) {}
+  try { const p = JSON.parse(localStorage.getItem("exitPill") || "null"); if (p) Object.assign(pill.style, { left: p.x + "px", top: p.y + "px", bottom: "auto", translate: "none" }); } catch (e) {}
   const keepOn = () => {
     if (!pill.style.top) return;
     pill.style.left = Math.max(8, Math.min(innerWidth - pill.offsetWidth - 8, parseFloat(pill.style.left))) + "px";
@@ -1970,7 +1970,7 @@ if (window.self === window.top) {
     const move = (ev) => {
       if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return;
       moved = true; pill.classList.add("dragging");
-      Object.assign(pill.style, { left: Math.max(8, Math.min(innerWidth - r.width - 8, ev.clientX - dx)) + "px", top: Math.max(8, Math.min(innerHeight - r.height - 8, ev.clientY - dy)) + "px", bottom: "auto", transform: "none" });
+      Object.assign(pill.style, { left: Math.max(8, Math.min(innerWidth - r.width - 8, ev.clientX - dx)) + "px", top: Math.max(8, Math.min(innerHeight - r.height - 8, ev.clientY - dy)) + "px", bottom: "auto", translate: "none" });
     };
     const up = () => {
       pill.removeEventListener("pointermove", move); pill.classList.remove("dragging");
