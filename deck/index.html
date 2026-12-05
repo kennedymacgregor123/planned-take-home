@@ -167,7 +167,7 @@
     .orb.face i { position: absolute; border-radius: 999px; background: #fffaf5; transform: rotate(-27deg); animation: blink 4.6s infinite; }
     .orb.face i:first-child { left: 51.3%; top: 19.5%; width: 8.5%; height: 19.9%; }
     .orb.face i:last-child { left: 75.8%; top: 14.6%; width: 5.8%; height: 19.7%; }
-    .fc-tag { position: absolute; top: -15px; padding: 2px 12px; background: var(--bg-base); font-size: 18px; color: var(--text-subtle); }
+    .fc-tag { position: absolute; top: -15px; padding: 2px 12px; white-space: nowrap; background: var(--bg-base); font-size: 18px; color: var(--text-subtle); }
     .fc-asks { display: flex; flex-direction: column; gap: 10px; }
     .fc-asks span { display: flex; align-items: center; gap: 10px; font-size: 19px; color: var(--text-subtle); }
 
@@ -312,7 +312,7 @@
     <section class="slide">
       <div class="split">
         <div>
-          <div class="kicker">The brief</div>
+          <div class="kicker">The ask</div>
           <h2>The agent answers attendees now. The planner has lost the pulse.</h2>
           <p class="lead">Hundreds of threads a day, handled out of sight. The planner can't see any of it.</p>
         </div>
@@ -334,15 +334,15 @@
 
     <!-- the gap in the brief -->
     <section class="slide s-fill">
-      <div class="kicker">What the brief leaves out</div>
-      <h2>It says what the agent does. Never how it decides.</h2>
+      <div class="kicker">The hidden part</div>
+      <h2>The agent makes a call on every email. The planner can't see how.</h2>
       <div class="flowchart">
         <div class="fc-card"><svg class="i"><use href="#i-mail"/></svg>An attendee emails</div>
         <span class="fc-arrow"></span>
         <div class="fc-agent">
           <span class="orb face"><i></i><i></i></span>
           <span class="fc-name">The agent</span>
-          <span class="fc-tag">Not in the brief</span>
+          <span class="fc-tag">Out of sight</span>
           <div class="fc-asks">
             <span><svg class="i"><use href="#i-know"/></svg>What it knows</span>
             <span><svg class="i"><use href="#i-can"/></svg>What it can do</span>
@@ -362,8 +362,8 @@
       <div class="split">
         <div>
           <div class="kicker">The real problem</div>
-          <h2>Seeing what it did isn't enough to trust it.</h2>
-          <p class="lead">To answer these questions, I first had to understand how the agent works. Only then could I decide what the planner should see.</p>
+          <h2>Seeing what it sent isn't enough to trust it.</h2>
+          <p class="lead">This reply is right. But the planner can't tell if it was right on purpose, or got lucky.</p>
         </div>
       <div class="lone">
         <div class="mail">
@@ -381,9 +381,9 @@
 
     <!-- 4: the reframe -->
     <section class="slide center">
-      <div class="kicker">Trust is a context problem</div>
-      <h1>Planners never briefed the agent.</h1>
-      <p class="lead">So they can't see what it knows, what it's allowed to do, or how it decides. Without that context, any report of its work is a black box with a nicer screen.</p>
+      <div class="kicker">The thesis</div>
+      <h1>You can't trust an agent<br>you never briefed.</h1>
+      <p class="lead">Planners didn't set the agent up, so they don't know what it was told. Trust comes from that briefing, not from a log of what it did.</p>
       <div class="three">
         <span><svg class="i"><use href="#i-know"/></svg>What it knows</span>
         <span><svg class="i"><use href="#i-can"/></svg>What it can do</span>
@@ -394,7 +394,7 @@
     <!-- 5: the mental model -->
     <section class="slide s-fill">
       <div class="kicker">The mental model</div>
-      <h2>So the product shows its context, in three parts.</h2>
+      <h2>So the product gives planners the briefing, in three parts.</h2>
       <div class="parts">
         <div class="part"><span class="big-ic"><svg class="i"><use href="#i-know"/></svg></span><b>What it knows</b><p>Your docs for each event, and the gaps in them.</p></div>
         <div class="part"><span class="big-ic"><svg class="i"><use href="#i-can"/></svg></span><b>What it can do</b><p>Each connected system, and whether it can act or only read.</p></div>
@@ -421,7 +421,7 @@
     <!-- what I ruled out -->
     <section class="slide s-fill">
       <div class="kicker">What I ruled out</div>
-      <h2>Each one pulls the decision away from the email.</h2>
+      <h2>Each one splits the decision from its context.</h2>
       <div class="tiles t3">
         <div class="tile ruled"><span class="tile-ic"><svg class="i"><use href="#i-chart"/></svg></span><b>A dashboard</b><p>Shows totals, not threads. You watch numbers instead of answering people.</p></div>
         <div class="tile ruled"><span class="tile-ic"><svg class="i"><use href="#i-cards"/></svg></span><b>Decision cards</b><p>Approve or reject, with the email stripped out. You can't check what the guest actually said.</p></div>
@@ -443,7 +443,7 @@
       <div>
         <div class="pill"><svg class="i"><use href="#i-decide"/></svg>Checking its judgment</div>
         <h2>Then rehearse with it.</h2>
-        <p class="lead">Test emails, nothing sent. Good or Not good teaches it.</p>
+        <p class="lead">Test emails, nothing sent. You see how it decides before it decides for real.</p>
       </div>
       <div class="window"><iframe data-src="../prototype/?shot=test&v=2026-12-06h" title="Testing the agent" tabindex="-1"></iframe></div>
     </section>
@@ -487,7 +487,7 @@
     <!-- 12: outside Planned -->
     <section class="slide s-fill s-mid">
       <div class="kicker">Outside Planned</div>
-      <h2>One message a day, not a ping per email.</h2>
+      <h2>Once you trust it, one message a day is enough.</h2>
       <div class="vs">
         <div class="chat">
           <div class="ch-side">
@@ -525,7 +525,7 @@
       <h2>Nine scopes. Each one ships value on its own.</h2>
       <div class="scopes">
         <div class="sc-col must">
-          <div class="sc-h">Must<span>Solves the core problem</span></div>
+          <div class="sc-h">Must<span>Gives planners the briefing</span></div>
           <div class="sc"><i>1</i><div><b>Says why it needs you</b><p>Each request it brings you shows the reason, the email and a reply ready to send</p></div></div>
           <div class="sc"><i>2</i><div><b>Shows where its answers came from</b><p>Every reply it sent on its own links to the doc it got the answer from</p></div></div>
           <div class="sc"><i>3</i><div><b>The brief, read-only</b><p>What it knows, can do, and its rules</p></div></div>
@@ -548,7 +548,7 @@
     <!-- 13: trade-offs -->
     <section class="slide s-fill">
       <div class="kicker">Trade-offs</div>
-      <h2>Kept simple on purpose.</h2>
+      <h2>Kept simple, so the reasoning stays readable.</h2>
       <div class="inout">
         <div class="col"><div class="ch">In</div><ul><li>Rules in plain words, suggested by the agent</li><li>One short summary a day</li><li>Deadlines from events and suppliers</li><li>Freedom earned rule by rule</li></ul></div>
         <div class="col out"><div class="ch">Out</div><ul><li>A rule builder</li><li>Dashboards and charts</li><li>SLA timers and assignment</li><li>Bulk sending health, money or contracts</li></ul></div>
@@ -571,7 +571,7 @@
     <!-- 15: questions -->
     <section class="slide s-fill">
       <div class="kicker">Open questions</div>
-      <h2>What I'd ask Planned.</h2>
+      <h2>What I'd ask Planned about the agent.</h2>
       <div class="tiles">
         <div class="tile"><span class="tile-ic"><svg class="i"><use href="#i-volume"/></svg></span><b>Volume</b><p>How many emails per event per day at peak?</p></div>
         <div class="tile"><span class="tile-ic"><svg class="i"><use href="#i-team"/></svg></span><b>The team</b><p>One planner per event, or a team sharing inboxes?</p></div>
@@ -583,7 +583,7 @@
     <!-- 16: close on the core problem -->
     <section class="slide center">
       <div class="kicker">In short</div>
-      <h1>Show the context,<br>and planners can let go.</h1>
+      <h1>Show planners the briefing,<br>and they can let go.</h1>
       <div class="three">
         <span><svg class="i"><use href="#i-know"/></svg>What it knows</span>
         <span><svg class="i"><use href="#i-can"/></svg>What it can do</span>
