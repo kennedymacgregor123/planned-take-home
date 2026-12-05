@@ -42,10 +42,13 @@
 
     /* The prototype, playing through the walkthrough's scenes, fading into the page */
     .steps { display: flex; justify-content: center; gap: 28px; margin-top: var(--gap); font-size: 13px; color: var(--text-subtle); }
-    .steps span { position: relative; padding-bottom: 10px; transition: color .3s; }
-    .steps span::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: var(--border-subtle); }
-    .steps span.on { color: var(--text-primary); }
-    .steps span.on::after { background: linear-gradient(90deg, var(--text-primary) 50%, var(--border-subtle) 50%) 100% 0 / 200% 100%; animation: fill var(--dur, 8s) linear forwards; }
+    .steps button { position: relative; padding: 0 0 10px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; transition: color .3s; }
+    .steps button:hover { color: var(--text-secondary); }
+    .steps button.on { color: var(--text-primary); }
+    .steps button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+    .steps button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: var(--border-subtle); }
+    .steps button.on { color: var(--text-primary); }
+    .steps button.on::after { background: linear-gradient(90deg, var(--text-primary) 50%, var(--border-subtle) 50%) 100% 0 / 200% 100%; animation: fill var(--dur, 8s) linear forwards; }
     @keyframes fill { to { background-position: 0 0; } }
     /* The mask would clip the window's shadow, so the demo leaves room around the window for it */
     .demo { display: block; position: relative; margin: -4px -48px 0; padding: 24px 48px 0; -webkit-mask-image: linear-gradient(#000 40%, transparent 92%); mask-image: linear-gradient(#000 40%, transparent 92%); }
@@ -55,7 +58,7 @@
     @media (max-width: 860px) {
       .top { height: 52px; padding: 0 16px; }
       main { --gap: 40px; padding: var(--gap) 16px 0; }
-      .steps span:not(.on) { display: none; }
+      .steps button:not(.on) { display: none; }
       h1 { font-size: 40px; }
       .sub { font-size: 16px; margin-top: 16px; }
       .ctas { flex-direction: column; align-items: stretch; margin-top: 32px; }
@@ -63,7 +66,7 @@
       .steps { gap: 14px; font-size: 12px; }
       .demo { margin: -2px -16px 0; padding: 16px 16px 0; }
     }
-    @media (prefers-reduced-motion: reduce) { .steps span.on::after { animation: none; background: var(--text-primary); } }
+    @media (prefers-reduced-motion: reduce) { .steps button.on::after { animation: none; background: var(--text-primary); } }
   </style>
 </head>
 <body>
@@ -82,9 +85,9 @@
     </div>
     <a class="or" href="prototype/?present">or take the guided walkthrough<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 
-    <div class="steps" aria-hidden="true"><span>Emails arrive and get sorted</span><span>It says why it needs you</span><span>You correct it once</span><span>It writes the handover</span><span>It earns more freedom</span></div>
+    <div class="steps"><button type="button">Emails arrive and get sorted</button><button type="button">It says why it needs you</button><button type="button">You correct it once</button><button type="button">It writes the handover</button><button type="button">It earns more freedom</button></div>
     <a class="demo" href="prototype/?present" aria-label="Take the guided walkthrough">
-      <div class="window"><iframe data-src="prototype/?demo&v=2026-12-05c" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="window"><iframe data-src="prototype/?demo&v=2026-12-05d" title="" tabindex="-1" aria-hidden="true"></iframe></div>
     </a>
   </main>
 
@@ -96,12 +99,14 @@
     addEventListener("resize", fit); fit();
 
     // The prototype plays its highlights by itself and says which one it's on; the labels follow along
-    const steps = [...document.querySelectorAll(".steps span")], DUR = [9, 7, 10, 8, 8];
+    const steps = [...document.querySelectorAll(".steps button")], DUR = [9, 7, 10, 8, 8];
     addEventListener("message", (e) => {
       if (e.source !== frames[0].contentWindow || typeof e.data?.demo !== "number") return;
       steps.forEach((s) => s.classList.remove("on"));
       const on = steps[e.data.demo]; if (on) { on.style.setProperty("--dur", DUR[e.data.demo] + "s"); on.offsetWidth; on.classList.add("on"); }
     });
+    // Clicking a label skips the prototype to that part
+    steps.forEach((s, i) => s.addEventListener("click", () => frames[0].contentWindow?.postMessage({ demoGo: i }, "*")));
   </script>
 </body>
 </html>

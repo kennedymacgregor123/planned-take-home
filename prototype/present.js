@@ -93,7 +93,19 @@
     Element.prototype.scrollIntoView = function () { within(this); };
     const focus = HTMLElement.prototype.focus;
     HTMLElement.prototype.focus = function (o) { focus.call(this, { ...o, preventScroll: true }); within(this); };
-    const sleep = (ms) => new Promise((r) => nativeTimeout(r, ms));
+    // The page around can jump to a step: every pending wait is cut short, and that step starts from its own state
+    const SKIP = Symbol("skip"), waits = new Set();
+    let jumpTo = null;
+    const sleep = (ms) => new Promise((r, j) => {
+      if (jumpTo !== null) return j(SKIP);
+      const w = { cut: () => { clearTimeout(t); waits.delete(w); j(SKIP); } };
+      const t = nativeTimeout(() => { waits.delete(w); r(); }, ms);
+      waits.add(w);
+    });
+    addEventListener("message", (e) => {
+      if (e.source !== parent || typeof e.data?.demoGo !== "number") return;
+      jumpTo = e.data.demoGo; [...waits].forEach((w) => w.cut());
+    });
     const until = async (fn, max = 8000) => { const t0 = performance.now(); while (performance.now() - t0 < max) { const v = fn(); if (v) return v; await sleep(80); } return null; };
     const cur = document.createElement("div");
     cur.className = "demo-cursor";
@@ -143,7 +155,26 @@
         await tap('[data-suggest="sg1:yes"]', 3000);
       },
     ];
-    (async () => { for (;;) for (let i = 0; i < STEPS.length; i++) { say(i); await STEPS[i](); } })();
+    // Steps after the first pick up from a sorted inbox
+    const prep = (i) => {
+      restore();
+      if (i === 0) return;
+      Object.assign(state, { setup: null, settings: false, test: null, aiBar: false, live: true, inboxConnected: true, docsAdded: true, guideStage: "live", revealing: false, reveal: ITEMS.length, view: "needs", sel: null });
+      render();
+    };
+    (async () => {
+      let i = 0;
+      for (;;) {
+        let jumped = false;
+        if (jumpTo !== null) { i = jumpTo; jumpTo = null; jumped = true; }
+        say(i);
+        try {
+          if (jumped) { prep(i); await sleep(500); }
+          await STEPS[i]();
+          i = (i + 1) % STEPS.length;
+        } catch (err) { if (err !== SKIP) throw err; }
+      }
+    })();
     return;
   }
 
