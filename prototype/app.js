@@ -868,9 +868,23 @@ function guideAddDocs() {
   state.reading = true; state.guideReplies = []; state.guideTyping = true; state.briefTab = "know";
   setTimeout(() => {
     state.reading = false; state.docsAdded = true; state.guideTyping = false; render();
-    state.guideStage = "tools";
-    guideSay(["Thanks, I've read all four. Between them they cover the venue, food, travel and refunds.", "When someone asks something they don't cover, I'll bring it to you rather than guess. Those questions will build up under Gaps, so you can answer each one once.", "Next, what I can touch. I can make changes in email, registrations and payments, and only read the hotel block, contracts and agenda.", "Should I only read payments until you've seen how I work?"], ["Yes, only read them", "No, I can act"]);
-    setTimeout(() => { if (state.guideStage === "tools" && state.briefTab === "know") { state.briefTab = "can"; render(); } }, 500 + 2 * 800);
+    askTools("Thanks, I've read all four.");
+  }, 1600);
+}
+// After the docs: what they cover, then the next question, about what the agent can touch
+function askTools(first, before = []) {
+  state.guideStage = "tools";
+  guideSay([...before, `${first} Between them they cover the venue, food, travel and refunds.`, "When someone asks something they don't cover, I'll bring it to you rather than guess. Those questions will build up under Gaps, so you can answer each one once.", "Next, what I can touch. I can make changes in email, registrations and payments, and only read the hotel block, contracts and agenda.", "Should I only read payments until you've seen how I work?"], ["Yes, only read them", "No, I can act"]);
+  setTimeout(() => { if (state.guideStage === "tools" && state.briefTab === "know") { state.briefTab = "can"; render(); } }, 500 + 2 * 800);
+}
+// Uploading from the Docs card puts the files straight into Docs, without going through the chat
+function uploadDocs() {
+  if (state.reading || state.docsAdded) return;
+  state.reading = true; state.staged = []; state.briefTab = "know";
+  setTimeout(() => {
+    state.reading = false; state.docsAdded = true; render();
+    if (state.inboxConnected) askTools("I've read the four docs you uploaded.");
+    else guideSay(["I've read the four docs you uploaded. Connect your events inbox above and we'll keep going."]);
   }, 1600);
 }
 function guideStart() {
@@ -880,6 +894,7 @@ function guideConnect() {
   if (state.inboxConnected) return;
   state.inboxConnected = true; state.guideStage = "docs"; state.staged = ["Venue guide.pdf", "Catering plan.pdf", "Travel guide.pdf", "Refund policy.pdf"];
   const em = state.access.find((a) => a.id === "email"); if (em) em.sub = "Replies from your inboxes";
+  if (state.docsAdded) { state.staged = []; return askTools("And I have your docs.", ["Connected. I can see 214 emails from the last 30 days. I'll learn from how your team answered them, but I'll only reply to new ones."]); }
   guideSay(["Connected. I can see 214 emails from the last 30 days. I'll learn from how your team answered them, but I'll only reply to new ones.", "Next, what do you usually send attendees before an event? I found these four in your sent emails. Send them over, or add others with the +."]);
 }
 function newChatAnswer(v) {
@@ -1699,7 +1714,7 @@ document.addEventListener("click", (e) => {
   if (d.chatpick) { state.chatView = d.chatpick; state.guideMsg = ""; }
   if (d.newchat) { state.newChat = []; state.newSeen = 0; state.chatView = "new"; state.guideMsg = ""; setTimeout(() => document.querySelector("[data-guidemsg]")?.focus()); }
   if (d.chatwide) state.chatWide = !state.chatWide;
-  if (d.docadd) { state.chatView = "setup"; state.aiBar = "guide"; guideAddDocs(); } // same as sending them in the chat
+  if (d.docadd) uploadDocs();
   if (d.guide === "connect") guideConnect();
   if (d.guide === "docs") { if (state.chatView === "setup" && state.guideStage === "docs" && !state.docsAdded && !state.reading && !(state.staged || []).length) { state.staged = ["Venue guide.pdf", "Catering plan.pdf", "Travel guide.pdf", "Refund policy.pdf"]; } else guideAddDocs(); }
   if (d.guide === "test") openSetupTest();
