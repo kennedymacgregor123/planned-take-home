@@ -53,7 +53,7 @@
     /* The mask would clip the window's shadow, so the demo leaves room around the window for it */
     .demo { display: block; position: relative; margin: -4px -48px 0; padding: 24px 48px 0; -webkit-mask-image: linear-gradient(#000 40%, transparent 92%); mask-image: linear-gradient(#000 40%, transparent 92%); }
     .demo .window { aspect-ratio: 16 / 10; box-shadow: 0 1px 2px rgba(17,24,39,.05), 0 8px 24px rgba(17,24,39,.07), 0 24px 56px rgba(17,24,39,.08); }
-    .demo iframe { width: 1440px; height: 900px; }
+    .demo iframe { width: 1376px; height: 860px; } /* narrow enough that the thread column fills its pane, so header and messages line up */
 
     @media (max-width: 860px) {
       .top { height: 52px; padding: 0 16px; }
@@ -94,7 +94,7 @@
   <script>
     // Scale the live views to the window's width
     const win = document.querySelector(".demo .window"), frames = [...win.querySelectorAll("iframe")];
-    const fit = () => frames.forEach((f) => { f.style.transform = `scale(${win.clientWidth / 1440})`; });
+    const fit = () => frames.forEach((f) => { f.style.transform = `scale(${win.clientWidth / 1376})`; });
     frames.forEach((f) => { f.src = f.dataset.src; });
     addEventListener("resize", fit); fit();
 
