@@ -1046,7 +1046,7 @@ const SENDER_PHOTO = {
   "Oskar Lind": "oskar-lind", "Amara Osei": "amara-osei", "Ines Duarte": "ines-duarte", "Petal & Stem": "ines-duarte",
   "Jules Arden": "jules-arden", "Lena Brandt": "lena-brandt", "Marta Novak": "marta-novak", "Saltbox Kitchen": "saltbox-kitchen",
 };
-const senderPic = (name) => name === "You" ? portrait("me") : name === "Planned" ? `<span class="avatar">P</span>` : SENDER_PHOTO[name] ? photo(SENDER_PHOTO[name]) : personPic(name);
+const senderPic = (name) => name === "You" ? portrait("me") : name === "Planned" ? `<span class="avatar planned-av"><svg viewBox="44 42 104 114" aria-hidden="true"><path d="M55 100 C 66 88, 76 72, 82 60 C 86 52, 96 51, 99 57 C 101 62, 98 70, 95 76 L 66 131 C 62 140, 66 146, 73 145 C 80 144, 86 135, 89 128 L 103 92 C 108 80, 120 76, 128 79 C 140 84, 140 108, 130 118 C 122 126, 112 129, 106 130" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : SENDER_PHOTO[name] ? photo(SENDER_PHOTO[name]) : personPic(name);
 const who = (k) => k === "agent" ? '<span class="pic agent-pic"><span class="agent-orb look-right"></span></span>' : portrait(k);
 function actionBtn(id, where, locked) {
   const opts = id.startsWith("L-") || id === "newL" ? WHERE.filter(([k]) => k !== "agent") : WHERE;

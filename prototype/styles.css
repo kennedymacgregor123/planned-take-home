@@ -1590,3 +1590,7 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .tour-tip .tt-nav { display: inline-flex; align-items: center; gap: 2px; margin-right: -6px; }
 .tour-tip .tt-lost { margin-top: 10px; font-size: 12.5px; color: rgba(255,255,255,.7); }
 .tour-tip .tt-lost + .tt-next { margin-top: 8px; }
+
+/* Emails from Planned itself carry the Planned mark, not an initial */
+.avatar.planned-av { display: flex; align-items: center; justify-content: center; background: var(--bg-low); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.avatar.planned-av svg { width: 50%; height: 50%; flex: none; }
