@@ -1563,3 +1563,8 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .title-ic { display: inline-flex; flex: none; color: var(--text-secondary); }
 .title-ic svg { width: 18px; height: 18px; }
 .thread-title .title-ic svg { width: 16px; height: 16px; }
+
+/* Escape hatch back to the website, only when the prototype is opened on its own (not inside the deck or landing page) */
+.back-site { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px 0 6px; margin-right: -6px; border-radius: 8px; font-size: 12.5px; font-weight: 500; color: var(--text-secondary); text-decoration: none; }
+.back-site svg { width: 14px; height: 14px; }
+.back-site:hover { background: var(--bg-medium); color: var(--text-primary); }

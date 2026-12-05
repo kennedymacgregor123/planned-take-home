@@ -14,6 +14,7 @@ const ICON = {
   pencil: '<path d="M21.2 6.8a2.6 2.6 0 0 0-3.7-3.7L4 16.6V20h3.4Z"/><path d="m15 5 4 4"/>',
   eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  arrowLeft: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
   arrowUp: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
   lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
@@ -403,7 +404,7 @@ function nav() {
   <nav class="nav">
     <div class="nav-top">
       <svg viewBox="44 42 104 114" width="20" height="22" aria-label="Planned" role="img"><path d="M55 100 C 66 88, 76 72, 82 60 C 86 52, 96 51, 99 57 C 101 62, 98 70, 95 76 L 66 131 C 62 140, 66 146, 73 145 C 80 144, 86 135, 89 128 L 103 92 C 108 80, 120 76, 128 79 C 140 84, 140 108, 130 118 C 122 126, 112 129, 106 130" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="tools">${icon("grid").replace("<svg", '<svg width="16" height="16"')}${icon("panel").replace("<svg", '<svg width="16" height="16"')}</div>
+      ${window.self === window.top ? `<a class="back-site" href="../" title="Back to the website">${icon("arrowLeft")}Back to site</a>` : `<div class="tools">${icon("grid").replace("<svg", '<svg width="16" height="16"')}${icon("panel").replace("<svg", '<svg width="16" height="16"')}</div>`}
     </div>
     <button class="ws"><span class="ws-swatch"></span><span style="flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Fernway Forum</span>${icon("chevdown").replace("<svg", '<svg width="14" height="14" style="color:var(--text-subtle)"')}</button>
     <div class="nav-scroll">
