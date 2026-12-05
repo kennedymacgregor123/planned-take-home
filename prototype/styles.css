@@ -1564,10 +1564,11 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .title-ic svg { width: 18px; height: 18px; }
 .thread-title .title-ic svg { width: 16px; height: 16px; }
 
-/* Escape hatch back to the website, only when the prototype is opened on its own (not inside the deck or landing page) */
-.back-site { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px 0 6px; margin-right: -6px; border-radius: 8px; font-size: 12.5px; font-weight: 500; color: var(--text-secondary); text-decoration: none; }
-.back-site svg { width: 14px; height: 14px; }
-.back-site:hover { background: var(--bg-medium); color: var(--text-primary); }
+/* Escape hatch back to the website: a dark pill outside the product UI, like the walkthrough caption */
+.exit-pill { position: fixed; z-index: 98; left: 50%; bottom: 12px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px 0 11px; border-radius: 999px; background: #1d1d1b; color: #fff; font-size: 13px; font-weight: 500; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.16); cursor: grab; user-select: none; touch-action: none; transition: background-color .15s, box-shadow .15s; }
+.exit-pill svg { width: 14px; height: 14px; }
+.exit-pill:hover { background: #000; }
+.exit-pill.dragging { cursor: grabbing; box-shadow: 0 10px 28px rgba(0,0,0,.22); }
 
 /* Walkthrough caption: step arrows, Restart step, and a way back when a click went somewhere else */
 .tour-tip .tt-foot button { padding: 2px 6px; margin: -2px 0; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }

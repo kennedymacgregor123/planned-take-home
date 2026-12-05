@@ -404,7 +404,7 @@ function nav() {
   <nav class="nav">
     <div class="nav-top">
       <svg viewBox="44 42 104 114" width="20" height="22" aria-label="Planned" role="img"><path d="M55 100 C 66 88, 76 72, 82 60 C 86 52, 96 51, 99 57 C 101 62, 98 70, 95 76 L 66 131 C 62 140, 66 146, 73 145 C 80 144, 86 135, 89 128 L 103 92 C 108 80, 120 76, 128 79 C 140 84, 140 108, 130 118 C 122 126, 112 129, 106 130" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      ${window.self === window.top ? `<a class="back-site" href="../" title="Back to the website">${icon("arrowLeft")}Back to site</a>` : `<div class="tools">${icon("grid").replace("<svg", '<svg width="16" height="16"')}${icon("panel").replace("<svg", '<svg width="16" height="16"')}</div>`}
+      <div class="tools">${icon("grid").replace("<svg", '<svg width="16" height="16"')}${icon("panel").replace("<svg", '<svg width="16" height="16"')}</div>
     </div>
     <button class="ws"><span class="ws-swatch"></span><span style="flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Fernway Forum</span>${icon("chevdown").replace("<svg", '<svg width="14" height="14" style="color:var(--text-subtle)"')}</button>
     <div class="nav-scroll">
@@ -1948,3 +1948,36 @@ document.addEventListener("focusout", (e) => {
   }
 });
 
+
+// Escape hatch back to the website: a small pill outside the product UI, bottom centre.
+// Drag it anywhere; it stays where you leave it. Only when the prototype is opened on its own.
+if (window.self === window.top) {
+  const pill = document.createElement("a");
+  pill.className = "exit-pill"; pill.href = "../"; pill.title = "Back to the website";
+  pill.innerHTML = `${icon("arrowLeft")}Exit prototype`;
+  document.body.append(pill);
+  try { const p = JSON.parse(localStorage.getItem("exitPill") || "null"); if (p) Object.assign(pill.style, { left: p.x + "px", top: p.y + "px", bottom: "auto", transform: "none" }); } catch (e) {}
+  const keepOn = () => {
+    if (!pill.style.top) return;
+    pill.style.left = Math.max(8, Math.min(innerWidth - pill.offsetWidth - 8, parseFloat(pill.style.left))) + "px";
+    pill.style.top = Math.max(8, Math.min(innerHeight - pill.offsetHeight - 8, parseFloat(pill.style.top))) + "px";
+  };
+  addEventListener("resize", keepOn); keepOn();
+  let moved = false;
+  pill.addEventListener("pointerdown", (e) => {
+    const r = pill.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top, x0 = e.clientX, y0 = e.clientY;
+    moved = false; pill.setPointerCapture(e.pointerId);
+    const move = (ev) => {
+      if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return;
+      moved = true; pill.classList.add("dragging");
+      Object.assign(pill.style, { left: Math.max(8, Math.min(innerWidth - r.width - 8, ev.clientX - dx)) + "px", top: Math.max(8, Math.min(innerHeight - r.height - 8, ev.clientY - dy)) + "px", bottom: "auto", transform: "none" });
+    };
+    const up = () => {
+      pill.removeEventListener("pointermove", move); pill.classList.remove("dragging");
+      if (moved) try { localStorage.setItem("exitPill", JSON.stringify({ x: parseFloat(pill.style.left), y: parseFloat(pill.style.top) })); } catch (err) {}
+    };
+    pill.addEventListener("pointermove", move); pill.addEventListener("pointerup", up, { once: true });
+    e.preventDefault();
+  });
+  pill.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } }); // a drag is not a click
+}
