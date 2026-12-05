@@ -1566,7 +1566,7 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 
 /* Escape hatch back to the website: a dark pill outside the product UI, like the walkthrough caption.
    A soft top light and layered shadow give it some depth; the arrow nudges back on hover. */
-.exit-pill { position: fixed; z-index: 98; left: 50%; bottom: 12px; translate: -50% 0; display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 14px 0 5px; border-radius: 999px;
+.exit-pill { position: fixed; z-index: 98; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 14px 0 5px; border-radius: 999px;
   background: linear-gradient(180deg, #2c2c29 0%, #191917 100%); color: rgba(255,255,255,.92); font-size: 13px; font-weight: 500; letter-spacing: .1px; text-decoration: none;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.05), 0 1px 2px rgba(0,0,0,.18), 0 6px 16px rgba(0,0,0,.14), 0 16px 40px rgba(0,0,0,.10);
   cursor: grab; user-select: none; touch-action: none; animation: exit-pill-in .5s cubic-bezier(.2,.8,.2,1) .4s both;
