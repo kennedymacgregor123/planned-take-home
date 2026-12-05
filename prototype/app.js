@@ -535,7 +535,7 @@ function head(c) {
   return `
     <div class="thread-head">
       ${face(c)}
-      <div style="flex:1;min-width:0"><div class="thread-title">${esc(c.title)}</div><div class="thread-sub"><span>${esc(evName(c.ev))}</span>${dueTag(c)}</div></div>
+      <div style="flex:1;min-width:0"><div class="thread-title">${esc(c.title)}</div><div class="thread-sub"><span>${esc(evName(c.ev))}</span>${c.due && c.needs ? `<span class="due">${icon("clock")}${esc(c.due)}</span>` : ""}</div></div>
       <span class="more-wrap"><button class="icon-btn ${state.more ? "on" : ""}" data-more="1" title="More">${icon("more")}</button>${moreMenu(c)}</span>
     </div>`;
 }

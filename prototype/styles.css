@@ -1599,3 +1599,7 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .handled-bar.wait > .note { flex: 1; min-width: 0; }
 .handled-bar.wait > .note > b, .handled-bar.wait > .note > span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; }
 .handled-bar.plan > .note .pic { grid-row: 1 / -1; width: 22px; height: 22px; }
+
+/* Thread subtitle: a small clock sets the due time apart from the event name, no separator dot */
+.thread-sub .due { display: inline-flex; align-items: center; gap: 4px; color: var(--text-subtle); }
+.thread-sub .due svg { width: 12px; height: 12px; flex: none; }
