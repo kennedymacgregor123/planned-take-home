@@ -182,7 +182,7 @@ const ITEMS = [
   {
     id: "w1", type: "suppliers", ev: "fw", needs: false, kind: "chat", obj: "food", title: "Final dietary counts",
     from: "Saltbox Kitchen", fromRole: "Supplier",
-    waiting: { on: "Saltbox Kitchen", since: "yesterday 16:00", next: "09:00 tomorrow", stuck: "Thursday 12:00, their cutoff" },
+    waiting: { on: "Saltbox Kitchen", since: "yesterday 16:00", next: "tomorrow 09:00", stuck: "their Thursday cutoff" },
     messages: [
       { from: "Agent", out: true, time: "Yesterday 16:00",
         body: "Hi Jo,\n\nHere are the final dietary needs for Fernway Forum: 26 in total, including one coeliac guest who needs a separately prepared meal. Could you confirm you can cover them all by your Thursday cutoff?\n\nThanks,\nFernway Forum team" },
@@ -200,7 +200,7 @@ const ITEMS = [
   {
     id: "w3", type: "attendees", ev: "cs", needs: false, kind: "chat", obj: "car", title: "Flight details for pickup",
     from: "Oskar Lind", fromRole: "Attendee",
-    waiting: { on: "Oskar Lind", since: "Monday", next: "09:00 tomorrow", stuck: "a week before the retreat" },
+    waiting: { on: "Oskar Lind", since: "Monday", next: "tomorrow 09:00", stuck: "Friday 12:00" },
     messages: [
       { from: "Oskar Lind", to: "Cascade Retreat team", time: "Monday 09:58", body: "Hi, I'd like a pickup from the airport please.\n\nOskar" },
       { from: "Agent", out: true, time: "Monday 10:12", body: "Hi Oskar,\n\nHappy to arrange that. Could you send your flight number and arrival time? We'll book the transfer as soon as we have them." },
@@ -1470,11 +1470,11 @@ function detail() {
     </div></div>`;
   else if (c.needs) foot = composer(c);
   else if (c.delegated) foot = `<div class="handled-foot"><div class="handled-bar plan">
-      <span class="row-owner">${who(c.delegated)}</span><span class="plan-text">${OWNER_NAME[c.delegated]} has this now. I won't reply here.</span>
+      <span class="note">${who(c.delegated)}<b>${OWNER_NAME[c.delegated]} has this now</b><span>I won't reply here.</span></span>
       <button class="btn btn-ghost" data-delegate="${c.id}:me">Take back</button>
     </div></div>`;
-  else if (c.waiting) foot = `<div class="handled-foot"><div class="handled-bar plan">
-      <span class="plan-text">Waiting on ${esc(c.waiting.on)} since ${esc(c.waiting.since)}. I'll follow up at ${esc(c.waiting.next)}, and bring it to you if there's no reply by ${esc(c.waiting.stuck)}.</span>
+  else if (c.waiting) foot = `<div class="handled-foot"><div class="handled-bar plan wait">
+      <span class="note">${icon("hourglass")}<b>Waiting on ${esc(c.waiting.on)} since ${esc(c.waiting.since)}</b><span>Following up ${esc(c.waiting.next)}. Yours if no reply by ${esc(c.waiting.stuck)}.</span></span>
       <button class="btn btn-ghost" data-takeover="${c.id}">Take over</button>
       <button class="btn btn-primary" data-followup="${c.id}">Follow up now</button>
     </div></div>`;
@@ -1820,7 +1820,7 @@ document.addEventListener("click", (e) => {
   if (d.followup) {
     const c = ITEMS.find((x) => x.id === d.followup);
     c.messages.push({ from: "Agent", out: true, time: "Just now", body: `Hi ${c.waiting.on.split(" ")[0]},\n\nJust following up on my note above. Could you get back to us when you have a moment?` });
-    c.waiting.since = "just now";
+    c.waiting.since = "just now"; c.waiting.followed = true;
   }
   if (d.takeover) {
     const c = ITEMS.find((x) => x.id === d.takeover);

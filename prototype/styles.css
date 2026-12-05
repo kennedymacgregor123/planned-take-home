@@ -1594,3 +1594,8 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 /* Emails from Planned itself carry the Planned mark, not an initial */
 .avatar.planned-av { display: flex; align-items: center; justify-content: center; background: var(--bg-low); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-subtle); }
 .avatar.planned-av svg { width: 50%; height: 50%; flex: none; }
+
+/* Waiting on someone: the same two-line note as the other bars, who on top and the plan underneath */
+.handled-bar.wait > .note { flex: 1; min-width: 0; }
+.handled-bar.wait > .note > b, .handled-bar.wait > .note > span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; }
+.handled-bar.plan > .note .pic { grid-row: 1 / -1; width: 22px; height: 22px; }
