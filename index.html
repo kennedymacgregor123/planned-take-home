@@ -21,6 +21,7 @@
     .top nav a { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; font-size: 14px; letter-spacing: .2px; color: var(--text-secondary); text-decoration: none; transition: background-color .3s, color .3s; }
     .top nav a:hover { background: rgba(17,24,39,.05); color: var(--text-primary); }
     .top nav svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .top nav svg.globe { width: 14px; height: 14px; stroke-width: 1.75; margin-right: 2px; }
     .top a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     main { max-width: 1200px; margin: 0 auto; padding: var(--gap) 32px 0; text-align: center; --gap: clamp(56px, 6.5vw, 120px); }
@@ -69,7 +70,7 @@
   <div class="top-wrap">
     <header class="top">
       <a class="name" href="https://kennedymacgregor.pages.dev">Kennedy MacGregor</a>
-      <nav><a href="https://kennedymacgregor.pages.dev">My website<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      <nav><a href="https://kennedymacgregor.pages.dev"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>My website<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
     </header>
   </div>
   <main>
