@@ -152,7 +152,7 @@
     @media (prefers-reduced-motion: reduce) { .flow-track, .big-orb, .eyes i { animation: none; } }
 
     /* the gap in the brief: email in, an agent nobody briefed, two outcomes */
-    .flowchart { display: flex; align-items: center; justify-content: center; gap: 0; margin: auto 0; zoom: 1.4; }
+    .flowchart { display: flex; align-items: center; justify-content: center; gap: 0; margin: auto 0; zoom: 1.25; }
     .fc-card { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 22px; border-radius: 14px; background: var(--bg-low); border: 1px solid var(--border-subtle); font-size: 21px; white-space: nowrap; }
     .fc-card .orb { width: 22px; height: 22px; }
     .fc-card img.me { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
@@ -160,12 +160,24 @@
     .fc-arrow { position: relative; width: 64px; height: 2px; background: #cfd3d9; flex: none; }
     .fc-arrow::after { content: ""; position: absolute; right: -1px; top: -5px; width: 10px; height: 10px; border-top: 2px solid #cfd3d9; border-right: 2px solid #cfd3d9; transform: rotate(45deg); }
     .fc-agent { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 40px 32px 28px; border: 2px dashed #cfd3d9; border-radius: 24px; }
-    .fc-agent:has(.fc-hidden) { flex: none; width: 360px; }
-    .fc-blur { display: flex; flex-direction: column; align-items: center; gap: 20px; filter: blur(7px); opacity: .55; user-select: none; }
-    .fc-blur > .orb { width: 72px; height: 72px; margin-bottom: -8px; }
-    .fc-hidden { position: absolute; top: 50%; left: 50%; width: max-content; translate: -50% -50%; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--bg-low); border: 1px solid var(--border-subtle); box-shadow: 0 1px 2px rgba(17,24,39,.05), 0 6px 16px rgba(17,24,39,.06); font-size: 19px; font-weight: 500; white-space: nowrap; }
-    .fc-hidden svg.i { width: 20px; height: 20px; color: var(--text-secondary); }
     .fc-name { font-size: 21px; font-weight: 500; }
+    /* the hidden middle: readable for the audience, muted and dashed because the planner never gets it */
+    .fc-agent { align-items: stretch; gap: 16px; padding: 34px 28px 26px; background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(17,24,39,.025) 10px 20px); }
+    .fc-tag { left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; color: var(--text-secondary); }
+    .fc-tag svg.i { width: 18px; height: 18px; color: var(--text-secondary); }
+    .fc-who { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 500; color: var(--text-secondary); }
+    .fc-who .orb { width: 26px; height: 26px; }
+    .fc-think { display: flex; flex-direction: column; gap: 10px; }
+    .fc-think span { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--text-subtle); white-space: nowrap; }
+    .fc-think b { width: 76px; font-weight: 500; color: var(--text-secondary); }
+    .fc-draft { max-width: 340px; padding: 12px 14px; border-radius: 12px; background: var(--bg-low); border: 1px solid var(--border-subtle); font-size: 17px; line-height: 1.4; color: var(--text-subtle); }
+    .fc-out:has(.fc-seen) { position: relative; }
+    .fc-seen { position: absolute; bottom: calc(100% + 8px); left: 2px; font-size: 16px; color: var(--text-subtle); white-space: nowrap; }
+    .fc-row { gap: 28px; height: 72px; }
+    .fc-ln { display: flex; flex-direction: column; gap: 2px; font-size: 18px; }
+    .fc-ln span { font-size: 16px; color: var(--text-subtle); }
+    .fc-done { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(17,24,39,.04); font-size: 16px; color: var(--text-secondary); }
+    .fc-done .orb { width: 16px; height: 16px; }
     /* the agent's face, looking right toward what it does next */
     .orb.face { position: relative; background: linear-gradient(150deg, #36b9b4 0%, #2f95cf 55%, #2b66c4 100%); }
     .orb.face i { position: absolute; border-radius: 999px; background: #fffaf5; transform: rotate(-27deg); animation: blink 4.6s infinite; }
@@ -344,21 +356,19 @@
         <div class="fc-card"><svg class="i"><use href="#i-mail"/></svg>An attendee emails</div>
         <span class="fc-arrow"></span>
         <div class="fc-agent">
-          <div class="fc-blur" aria-hidden="true">
-            <span class="orb face"><i></i><i></i></span>
-            <span class="fc-name">The agent</span>
-            <div class="fc-asks">
-              <span><svg class="i"><use href="#i-know"/></svg>What it knows</span>
-              <span><svg class="i"><use href="#i-can"/></svg>What it can do</span>
-              <span><svg class="i"><use href="#i-decide"/></svg>How it decides</span>
-            </div>
+          <span class="fc-tag"><svg class="i"><use href="#i-eyeoff"/></svg>The planner never sees this</span>
+          <div class="fc-who"><span class="orb face"><i></i><i></i></span>The agent</div>
+          <div class="fc-think">
+            <span><svg class="i"><use href="#i-know"/></svg><b>Knows</b>Coaches park on P2, free</span>
+            <span><svg class="i"><use href="#i-can"/></svg><b>Can</b>Send email</span>
+            <span><svg class="i"><use href="#i-decide"/></svg><b>Decides</b>No rule says ask first</span>
           </div>
-          <span class="fc-hidden"><svg class="i"><use href="#i-eyeoff"/></svg>The planner can't see this</span>
+          <div class="fc-draft">Hi Jordan, coaches can park on level P2. There's no charge.</div>
         </div>
         <span class="fc-arrow"></span>
         <div class="fc-out">
-          <div class="fc-card"><span class="orb"></span>Handles it</div>
-          <div class="fc-card"><img class="me" src="../prototype/avatars/sam.jpg" alt="">Brings it to the planner</div>
+          <div class="fc-seen">What the planner sees</div>
+          <div class="fc-card fc-row"><span class="fc-ln"><b>Jordan Whitlock</b><span>Coach parking</span></span><span class="fc-done"><span class="orb"></span>Handled</span></div>
         </div>
       </div>
     </section>
