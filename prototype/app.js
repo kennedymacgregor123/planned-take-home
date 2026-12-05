@@ -472,7 +472,7 @@ function setupStatus() {
 function list() {
   if (state.setup) return `
   <section class="list">
-    <div class="list-head"><div class="list-title-row"><div class="list-title">Inbox</div><span class="grow-sp"></span></div></div>
+    <div class="list-head"><div class="list-title-row"><div class="list-title"><span class="title-ic">${icon("inbox")}</span>Inbox</div><span class="grow-sp"></span></div></div>
     <div class="rows">${setupStatus()}</div>
   </section>`;
   const filtered = state.ev !== "all" || state.type !== "all" || state.urg !== "all" || state.by !== "all" || state.inbox !== "all";
@@ -498,7 +498,7 @@ function list() {
   <section class="list">
     <div class="list-head">
       <div class="list-title-row">
-        <div class="list-title">Inbox</div>
+        <div class="list-title"><span class="title-ic">${icon("inbox")}</span>Inbox</div>
         ${state.q === null
           ? `<span class="grow-sp"></span><button class="filter-btn" data-search="open" title="Search">${icon("search")}</button>`
           : `<label class="search ${state.searchOpening ? "opening" : ""}">${icon("search")}<input data-q value="${esc(state.q)}" placeholder="Search"><button data-search="close" title="Close search">${icon("x")}</button></label>`}
@@ -1228,7 +1228,7 @@ function settingsDetail() {
   return `
   <section class="thread">
     <div class="thread-head">
-      <div class="head-text" style="flex:1;min-width:0"><div class="thread-title">${state.setup ? "Set up your inbox agent" : "How the agent works"}</div><div class="thread-sub">What it knows, what it can do, and how it decides</div></div>
+      <div class="head-text" style="flex:1;min-width:0"><div class="thread-title"><span class="title-ic">${icon("settings")}</span>${state.setup ? "Set up your inbox agent" : "How the agent works"}</div><div class="thread-sub">What it knows, what it can do, and how it decides</div></div>
       <button class="btn btn-outline test-btn" data-test="run">${icon("flask")}Test</button>
       <button class="icon-btn" data-settings="close" title="Close">${icon("x")}</button>
     </div>
@@ -1393,7 +1393,7 @@ function testDetail() {
   <section class="thread">
     <div class="thread-head">
       ${state.setup ? "" : `<button class="icon-btn" data-test="close" title="Back">${icon("chevron")}</button>`}
-      <div class="head-text" style="flex:1;min-width:0"><div class="thread-title">Test the agent</div></div>
+      <div class="head-text" style="flex:1;min-width:0"><div class="thread-title"><span class="title-ic">${icon("flask")}</span>Test the agent</div></div>
       ${state.setup ? `<button class="icon-btn" data-test="close" title="Close">${icon("x")}</button>` : ""}
     </div>
     <div class="messages">${chat.length ? chat.map((m, i) => testMessage(r, m, i)).join("") : empty}</div>
