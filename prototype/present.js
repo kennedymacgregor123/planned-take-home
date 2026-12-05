@@ -207,7 +207,7 @@
   // Drag the caption anywhere, so it never blocks what you are showing. It stays where you leave it.
   try { const p = JSON.parse(localStorage.getItem("tourTip") || "null"); if (p) Object.assign(tip.style, { left: p.x + "px", top: p.y + "px", bottom: "auto" }); } catch (e) {}
   tip.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".tt-next")) return;
+    if (e.target.closest("button")) return;
     const r = tip.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
     tip.setPointerCapture(e.pointerId); tip.classList.add("dragging");
     const move = (ev) => {
@@ -223,21 +223,25 @@
   });
   tip.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (e.target.closest(".tt-next.on")) show(at === SCENES.length - 1 ? 0 : at + 1, at === SCENES.length - 1);
+    if (e.target.closest(".tt-redo")) show(at); // start this step over from its own clean state
+    else if (e.target.closest(".tt-next.on")) show(at === SCENES.length - 1 ? 0 : at + 1, at === SCENES.length - 1);
+    else if (e.target.closest(".tt-prev") && at > 0) show(at - 1);
+    else if (e.target.closest(".tt-fwd") && at < SCENES.length - 1) show(at + 1, !isDone());
   }); // dragging the caption never counts as a click in the app
 
   let at = Math.max(0, Math.min(SCENES.length - 1, (parseInt(params.get("present"), 10) || 1) - 1));
   let step = 0, hidden = false, lastTarget = null;
 
   const isDone = () => step >= SCENES[at].clicks.length && (!SCENES[at].ready || SCENES[at].ready());
-  let shownDone = null;
+  let shownDone = null, lost = false, shownLost = false, lostSince = null;
   const caption = () => {
-    const done = isDone(), clicked = step >= SCENES[at].clicks.length, last = at === SCENES.length - 1; shownDone = done;
-    const next = clicked ? `<button class="tt-next ${done ? "on" : ""}" ${done ? "" : "disabled"}>${done ? (last ? "Start again" : "Next") : "One moment"}</button>` : "";
-    tip.innerHTML = `<div class="tt-text">${SCENES[at].text}</div>${next}<div class="tt-foot"><span>${at + 1} / ${SCENES.length}</span><span>← →</span></div>`;
+    const done = isDone(), clicked = step >= SCENES[at].clicks.length, last = at === SCENES.length - 1; shownDone = done; shownLost = lost;
+    const next = clicked ? `<button class="tt-next ${done ? "on" : ""}" ${done ? "" : "disabled"}>${done ? (last ? "Start again" : "Next") : "One moment"}</button>`
+      : lost ? `<div class="tt-lost">Clicked somewhere else? Pick up where you were.</div><button class="tt-next on tt-redo">Restart this step</button>` : "";
+    tip.innerHTML = `<div class="tt-text">${SCENES[at].text}</div>${next}<div class="tt-foot">${lost ? "<span></span>" : `<button class="tt-redo tt-link" title="Start this step over">Restart step</button>`}<span class="tt-nav"><button class="tt-prev" ${at === 0 ? "disabled" : ""} title="Previous step">←</button><span>${at + 1} / ${SCENES.length}</span><button class="tt-fwd" ${last ? "disabled" : ""} title="Next step">→</button></span></div>`;
   };
   function show(i, fresh = true) {
-    at = i; step = 0; lastTarget = null;
+    at = i; step = 0; lastTarget = null; lost = false; lostSince = null;
     if (fresh) { restore(); SCENES[at].go(); render(); }
     caption();
     history.replaceState(null, "", "?present=" + (at + 1));
@@ -251,8 +255,11 @@
 
   // Follow the next click as the page renders, scrolls and animates
   function place() {
-    if (isDone() !== shownDone) caption();
     const t = hidden ? null : SCENES[at].clicks[step]?.() ?? (step >= SCENES[at].clicks.length ? tip : null);
+    // No outline to follow for a while means a click went somewhere else: offer to restart the step
+    if (!hidden && !t && step < SCENES[at].clicks.length) { lostSince ??= performance.now(); lost = performance.now() - lostSince > 2500; }
+    else { lostSince = null; lost = false; }
+    if (isDone() !== shownDone || lost !== shownLost) caption();
     tip.style.display = hidden ? "none" : "block";
     if (tip.style.left && !tip.classList.contains("dragging")) { // keep a moved caption on screen if the window shrinks
       const w = tip.offsetWidth, h = tip.offsetHeight;
