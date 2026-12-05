@@ -152,7 +152,7 @@
     @media (prefers-reduced-motion: reduce) { .flow-track, .big-orb, .eyes i { animation: none; } }
 
     /* the gap in the brief: email in, an agent nobody briefed, two outcomes */
-    .flowchart { display: flex; align-items: center; justify-content: center; gap: 0; margin: auto 0; zoom: 1.4; }
+    .flowchart { display: flex; align-items: center; justify-content: center; gap: 0; margin: auto 0; zoom: 1.3; }
     .fc-card { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 22px; border-radius: 14px; background: var(--bg-low); border: 1px solid var(--border-subtle); font-size: 21px; white-space: nowrap; }
     .fc-card .orb { width: 22px; height: 22px; }
     .fc-card img.me { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
@@ -173,7 +173,9 @@
     .fc-draft { max-width: 340px; padding: 12px 14px; border-radius: 12px; background: var(--bg-low); border: 1px solid var(--border-subtle); font-size: 17px; line-height: 1.4; color: var(--text-subtle); }
     .fc-out:has(.fc-seen) { position: relative; }
     .fc-seen { position: absolute; bottom: calc(100% + 8px); left: 2px; font-size: 16px; color: var(--text-subtle); white-space: nowrap; }
-    .fc-row { gap: 28px; height: 72px; }
+    .fc-row { gap: 14px; height: 72px; }
+    .fc-out .fc-row { gap: 28px; }
+    .fc-ln b { font-weight: 500; }
     .fc-ln { display: flex; flex-direction: column; gap: 2px; font-size: 18px; }
     .fc-ln span { font-size: 16px; color: var(--text-subtle); }
     .fc-done { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(17,24,39,.04); font-size: 16px; color: var(--text-secondary); }
@@ -353,14 +355,15 @@
       <div class="kicker">The hidden part</div>
       <h2>The agent makes a call on every email. The planner can't see how.</h2>
       <div class="flowchart">
-        <div class="fc-card"><svg class="i"><use href="#i-mail"/></svg>An attendee emails</div>
+        <div class="fc-card fc-row"><svg class="i"><use href="#i-mail"/></svg><span class="fc-ln"><b>An attendee emails</b><span>"Where do coaches park?"</span></span></div>
         <span class="fc-arrow"></span>
         <div class="fc-agent">
           <span class="fc-tag"><svg class="i"><use href="#i-eyeoff"/></svg>The planner never sees this</span>
+          <div class="fc-who"><span class="orb face"><i></i><i></i></span>The agent</div>
           <div class="fc-think">
-            <span><svg class="i"><use href="#i-know"/></svg>What it knew</span>
-            <span><svg class="i"><use href="#i-can"/></svg>What it could do</span>
-            <span><svg class="i"><use href="#i-decide"/></svg>Why it sent it</span>
+            <span><svg class="i"><use href="#i-know"/></svg>Finds it in the venue guide</span>
+            <span><svg class="i"><use href="#i-can"/></svg>Is allowed to reply</span>
+            <span><svg class="i"><use href="#i-decide"/></svg>Doesn't need to ask anyone</span>
           </div>
         </div>
         <span class="fc-arrow"></span>
