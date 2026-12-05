@@ -46,8 +46,9 @@
     .steps span.on { color: var(--text-primary); }
     .steps span.on::after { background: linear-gradient(90deg, var(--text-primary) 50%, var(--border-subtle) 50%) 100% 0 / 200% 100%; animation: fill var(--dur, 8s) linear forwards; }
     @keyframes fill { to { background-position: 0 0; } }
-    .demo { display: block; position: relative; margin-top: 20px; aspect-ratio: 16 / 10; -webkit-mask-image: linear-gradient(#000 40%, transparent 92%); mask-image: linear-gradient(#000 40%, transparent 92%); }
-    .demo .window { position: absolute; inset: 0; }
+    /* The mask would clip the window's shadow, so the demo leaves room around the window for it */
+    .demo { display: block; position: relative; margin: -4px -48px 0; padding: 24px 48px 0; -webkit-mask-image: linear-gradient(#000 40%, transparent 92%); mask-image: linear-gradient(#000 40%, transparent 92%); }
+    .demo .window { aspect-ratio: 16 / 10; box-shadow: 0 1px 2px rgba(17,24,39,.05), 0 8px 24px rgba(17,24,39,.07), 0 24px 56px rgba(17,24,39,.08); }
     .demo iframe { width: 1440px; height: 900px; }
 
     @media (max-width: 860px) {
@@ -59,7 +60,7 @@
       .ctas { flex-direction: column; align-items: stretch; margin-top: 32px; }
       .btn { justify-content: center; }
       .steps { gap: 14px; font-size: 12px; }
-      .demo { margin-top: 14px; }
+      .demo { margin: -2px -16px 0; padding: 16px 16px 0; }
     }
     @media (prefers-reduced-motion: reduce) { .steps span.on::after { animation: none; background: var(--text-primary); } }
   </style>
