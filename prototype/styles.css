@@ -1622,3 +1622,15 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 
 /* Reading your docs: same card as "No docs yet", the orb takes the icon tile's place */
 .docs-ghost .ghost-orb { width: 28px; height: 28px; margin: 4px 0 16px; }
+
+/* Reading your docs: the placeholder rows pulse one after another, top to bottom */
+.docs-ghost.is-reading .g-file, .docs-ghost.is-reading .g-name, .docs-ghost.is-reading .g-side { background: rgba(17,24,39,.11); }
+.docs-ghost.is-reading .ghost-row > span { animation: ghost-read 1.4s ease-in-out infinite; }
+.docs-ghost.is-reading .ghost-row:nth-child(2) > span { animation-delay: .12s; }
+.docs-ghost.is-reading .ghost-row:nth-child(3) > span { animation-delay: .24s; }
+.docs-ghost.is-reading .ghost-row:nth-child(4) > span { animation-delay: .36s; }
+.docs-ghost.is-reading .ghost-row:nth-child(5) > span { animation-delay: .48s; }
+.docs-ghost.is-reading .ghost-row:nth-child(6) > span { animation-delay: .60s; }
+.docs-ghost.is-reading .ghost-row:nth-child(7) > span { animation-delay: .72s; }
+@keyframes ghost-read { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .docs-ghost.is-reading .ghost-row > span { animation: none; } }

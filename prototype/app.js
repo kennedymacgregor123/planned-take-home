@@ -1224,7 +1224,7 @@ function briefInboxes() {
 const STAGES = ["inbox", "docs", "tools", "rules", "test", "live"];
 function reached(st) { return !state.setup || STAGES.indexOf(state.guideStage) >= STAGES.indexOf(st); }
 function ghostCard(ic, title, sub, after = "", mark = "") {
-  return `<div class="ghost-wrap docs-ghost"><div class="ghost-list">${[46, 34, 40, 30, 38, 32, 36].map((w) => `<div class="ghost-row"><span class="g-file"></span><span class="g-name" style="width:${w}%"></span><span class="g-side"></span></div>`).join("")}</div><div class="ghost-note">${mark || `<span class="g-icon">${icon(ic)}</span>`}<b>${title}</b><span>${sub}</span>${after}</div></div>`;
+  return `<div class="ghost-wrap docs-ghost${mark ? " is-reading" : ""}"><div class="ghost-list">${[46, 34, 40, 30, 38, 32, 36].map((w) => `<div class="ghost-row"><span class="g-file"></span><span class="g-name" style="width:${w}%"></span><span class="g-side"></span></div>`).join("")}</div><div class="ghost-note">${mark || `<span class="g-icon">${icon(ic)}</span>`}<b>${title}</b><span>${sub}</span>${after}</div></div>`;
 }
 function briefCan() {
   if (!reached("tools")) return `${briefInboxes()}
