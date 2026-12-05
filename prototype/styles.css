@@ -1606,9 +1606,10 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .empty-mark > svg { width: 16px; height: 16px; color: var(--text-secondary); }
 
 /* No docs yet: the same quiet ghost-and-note empty state as the empty inbox, shaped like doc rows */
-.docs-ghost .ghost-list { border: 1px solid var(--border-subtle); border-radius: 12px; padding: 4px 8px; }
+.docs-ghost { margin-top: 12px; border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; } /* like a real docs card: same gap and a solid border */
+.docs-ghost .ghost-list { padding: 4px 8px; }
 .docs-ghost .ghost-row { height: 44px; gap: 10px; }
-.docs-ghost .ghost-row + .ghost-row { border-top: 1px solid var(--border-subtle); }
+.docs-ghost .ghost-row + .ghost-row { border-top: 1px solid rgba(17,24,39,.045); }
 .docs-ghost .g-file { flex: none; width: 14px; height: 16px; border-radius: 3px; background: rgba(17,24,39,.07); }
 .docs-ghost .g-name { height: 7px; border-radius: 4px; background: rgba(17,24,39,.07); }
 .docs-ghost .g-side { margin-left: auto; width: 32px; height: 7px; border-radius: 4px; background: rgba(17,24,39,.045); }
