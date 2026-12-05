@@ -15,6 +15,7 @@ const ICON = {
   eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   arrowLeft: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  arrowRight: '<path d="m12 5 7 7-7 7"/><path d="M5 12h14"/>',
   exit: '<path d="M15 21h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"/><path class="exit-arrow" d="M3 12h11M8 7l-5 5 5 5"/>',
   arrowUp: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
   lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
@@ -396,7 +397,7 @@ const recency = (c) => {
 };
 const inProgress = () => live().filter((c) => (c.waiting || c.delegated) && !c.needs);
 const byDeadline = (a, b) => (a.dueRank || 99) - (b.dueRank || 99) || recency(b) - recency(a);
-const visible = () => (state.view === "needs" ? needs() : state.view === "progress" ? inProgress() : live()).filter(inFilters).sort(state.view === "needs" ? byDeadline : (a, b) => recency(b) - recency(a));
+const visible = () => (state.view === "needs" ? live().filter((c) => c.needs || c.id === state.settled) : state.view === "progress" ? inProgress() : live()).filter(inFilters).sort(state.view === "needs" ? byDeadline : (a, b) => recency(b) - recency(a));
 
 // ------------------------------------------------------------------ views
 function nav() {
@@ -452,11 +453,11 @@ const ownerTag = (c) => { const k = owner(c); return `<span class="row-owner">${
 
 function row(c) {
   return `
-    <button class="row ${state.sel === c.id && !state.settings ? "on" : ""} ${state.revealing && revealOrder()[state.reveal - 1] === c ? "row-in" : ""}" data-sel="${c.id}">
+    <button class="row ${state.sel === c.id && !state.settings ? "on" : ""} ${state.settled === c.id && state.view === "needs" ? "settled" : ""} ${state.revealing && revealOrder()[state.reveal - 1] === c ? "row-in" : ""}" data-sel="${c.id}">
       ${face(c)}
       <span class="row-body">
         <span class="row-top"><span class="row-name">${esc(c.title)}</span>${state.view === "needs" && c.needs && c.dueShort ? `<span class="row-time due ${c.dueSoon ? "soon" : ""}">${esc(c.dueShort)}</span>` : `<span class="row-time">${esc(rowTime(c))}</span>`}</span>
-        <span class="row-line2">${c.waiting && !c.needs ? `<span class="row-text row-waiting">Waiting on ${esc(c.waiting.on)}</span>` : `<span class="row-text">${esc(c.needs && c.why ? c.why : preview(c))}</span>`}${state.checked[c.id] ? `<span class="row-meta">${state.checked[c.id] === "corrected" ? "Corrected" : "Checked"}</span>` : ""}${state.view !== "needs" ? ownerTag(c) : ""}</span>
+        <span class="row-line2">${c.waiting && !c.needs ? `<span class="row-text row-waiting">Waiting on ${esc(c.waiting.on)}</span>` : `<span class="row-text">${esc(c.needs && c.why ? c.why : preview(c))}</span>`}${state.settled === c.id && state.view === "needs" ? `<span class="row-meta">${icon("check")}${c.sentByYou ? "Sent" : "Done"}</span>` : ""}${state.checked[c.id] && state.settled !== c.id ? `<span class="row-meta">${state.checked[c.id] === "corrected" ? "Corrected" : "Checked"}</span>` : ""}${state.view !== "needs" ? ownerTag(c) : ""}</span>
       </span>
     </button>`;
 }
@@ -1532,12 +1533,12 @@ function detail() {
     </div></div>`;
   else if (c.sentByYou) foot = `<div class="handled-foot"><div class="handled-bar">
       <span class="note">${icon("check")}<b>${state.checked[c.id] === "corrected" ? "Corrected by you" : "Sent by you"}</b><span>${esc(c.how)}</span></span>
-      <button class="btn btn-ghost" data-reply="${c.id}">Reply</button>
+      <button class="btn btn-ghost" data-reply="${c.id}">Reply</button>${nextBtn(c)}
     </div></div>`;
   else foot = `<div class="handled-foot"><div class="handled-bar">
       <span class="note">${icon("check")}<b>${state.checked[c.id] ? "Checked by you" : "Handled by the agent"}</b><span>${howHtml(c)}</span></span>
       ${CORRECTIONS[c.id] ? `<button class="btn btn-ghost" data-correct="${c.id}">Correct this</button>` : ""}
-      ${state.checked[c.id] ? "" : `<button class="btn btn-primary" data-check="${c.id}">Looks right</button>`}
+      ${state.checked[c.id] || state.settled === c.id ? "" : `<button class="btn btn-primary" data-check="${c.id}">Looks right</button>`}${nextBtn(c)}
     </div></div>`;
   return `
   <section class="thread">
@@ -1617,9 +1618,15 @@ function resolve(c, how) {
   c.how = how;
   if (c.doneTitle) c.title = c.doneTitle;
   c.time = "now";
-  const next = visible().find((x) => x.needs);
-  state.sel = next ? next.id : c.id;
-  if (!next) state.view = "all";
+  // Stay on the thread so you see your reply land; it leaves Needs you once you move on
+  state.sel = c.id;
+  state.settled = state.view === "needs" ? c.id : null;
+}
+// Where "Next" goes after you finish a thread in Needs you
+function nextBtn(c) {
+  if (state.settled !== c.id) return "";
+  const next = needs().filter(inFilters).sort(byDeadline)[0];
+  return next ? `<button class="btn btn-primary" data-sel="${next.id}">Next${icon("arrowRight")}</button>` : `<button class="btn btn-primary" data-view="all">All caught up</button>`;
 }
 
 // ------------------------------------------------------------------ events
@@ -1627,6 +1634,7 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-docadd],[data-reply],[data-unreply],[data-sendmore],[data-todaydismiss],[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
   if (!t) { if (state.menu || state.more || state.topicMenu) { state.menu = null; state.more = false; state.topicMenu = null; render(); } return; }
   if (!t.dataset.topic && !t.dataset.move) state.topicMenu = null;
+  { const d = t.dataset; if ((d.sel && d.sel !== state.settled) || d.view || d.go || d.find || d.pulse) state.settled = null; } // moving on lets a finished thread leave Needs you
   if (!t.dataset.move) state.flash = null;
   if (!t.dataset.more) state.more = false;
   const d = t.dataset;
