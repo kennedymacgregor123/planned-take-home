@@ -1619,3 +1619,6 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .docs-ghost .doc-add { margin-top: 12px; height: 32px; gap: 6px; }
 .docs-ghost .doc-add svg { width: 14px; height: 14px; }
 .docs-ghost .ghost-note { pointer-events: none; } .docs-ghost .ghost-note .doc-add { pointer-events: auto; }
+
+/* Reading your docs: same card as "No docs yet", the orb takes the icon tile's place */
+.docs-ghost .ghost-orb { width: 28px; height: 28px; margin: 4px 0 16px; }

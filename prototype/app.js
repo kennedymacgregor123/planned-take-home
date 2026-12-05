@@ -1136,8 +1136,8 @@ function briefKnow() {
         <div class="set-title">Docs</div>
         <div class="set-help">What I answer from for this event.</div>
         ${state.reading
-          ? `<div class="empty-card"><span class="agent-orb look-right thinking setup-read"></span><div class="empty-title">Reading your docs</div><div class="empty-sub">Venue guide, catering plan, travel guide, refund policy</div></div>`
-          : `<div class="ghost-wrap docs-ghost"><div class="ghost-list">${[46, 34, 40, 30, 38, 32, 36].map((w) => `<div class="ghost-row"><span class="g-file"></span><span class="g-name" style="width:${w}%"></span><span class="g-side"></span></div>`).join("")}</div><div class="ghost-note"><span class="g-icon">${icon("file")}</span><b>No docs yet</b><span>Upload your event docs, or send them in the chat. I'll only answer from these.</span><button class="btn btn-outline doc-add" data-docadd="1">${icon("plus")}Upload docs</button></div></div>`}
+          ? ghostCard("", "Reading your docs", "Venue guide, catering plan, travel guide, refund policy", "", '<span class="agent-orb look-right thinking ghost-orb"></span>')
+          : ghostCard("file", "No docs yet", "Upload your event docs, or send them in the chat. I'll only answer from these.", `<button class="btn btn-outline doc-add" data-docadd="1">${icon("plus")}Upload docs</button>`)}
       </div>` };
   return { picker: `<span class="tok-wrap brief-ev"><button class="act-btn" data-briefev="menu"><span class="mi-swatch" style="background:${evNow.swatch}"></span>${esc(evNow.name)}${icon("chevdown")}</button>${menu}</span>`, body: `
       <div class="set-group">
@@ -1223,8 +1223,8 @@ function briefInboxes() {
 // Setup stages in order; a tab fills in once the guide reaches it
 const STAGES = ["inbox", "docs", "tools", "rules", "test", "live"];
 function reached(st) { return !state.setup || STAGES.indexOf(state.guideStage) >= STAGES.indexOf(st); }
-function ghostCard(ic, title, sub) {
-  return `<div class="ghost-wrap docs-ghost"><div class="ghost-list">${[46, 34, 40, 30, 38, 32, 36].map((w) => `<div class="ghost-row"><span class="g-file"></span><span class="g-name" style="width:${w}%"></span><span class="g-side"></span></div>`).join("")}</div><div class="ghost-note"><span class="g-icon">${icon(ic)}</span><b>${title}</b><span>${sub}</span></div></div>`;
+function ghostCard(ic, title, sub, after = "", mark = "") {
+  return `<div class="ghost-wrap docs-ghost"><div class="ghost-list">${[46, 34, 40, 30, 38, 32, 36].map((w) => `<div class="ghost-row"><span class="g-file"></span><span class="g-name" style="width:${w}%"></span><span class="g-side"></span></div>`).join("")}</div><div class="ghost-note">${mark || `<span class="g-icon">${icon(ic)}</span>`}<b>${title}</b><span>${sub}</span>${after}</div></div>`;
 }
 function briefCan() {
   if (!reached("tools")) return `${briefInboxes()}
