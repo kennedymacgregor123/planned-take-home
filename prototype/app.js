@@ -1192,9 +1192,11 @@ function accessRow(a) {
 }
 const evList = (ids) => ids.length === EVENTS.length ? "All events" : ids.map(evName).join(", ");
 function inboxRow(b, canRemove) {
-  const key = "inb:" + b.id;
+  const key = "inb:" + b.id, evKey = "inbev:" + b.id;
+  // The events this inbox's emails can belong to; the agent picks one per email
+  const evMenu = state.topicMenu === evKey ? `<div class="menu topic-menu"><div class="menu-label">Events for this inbox</div>${EVENTS.map((e) => `<button class="menu-item" data-inbev="${b.id}:${e.id}"><span class="mi-ic"><span class="mi-swatch" style="background:${e.swatch}"></span></span><span>${esc(e.name)}</span>${b.ev.includes(e.id) ? icon("check") : '<span style="width:14px"></span>'}</button>`).join("")}<div class="menu-note">I work out which of these each email is for. If I can't tell, I'll ask you.</div></div>` : "";
   const menu = state.topicMenu === key ? `<div class="menu topic-menu"><div class="menu-label">People on this inbox</div>${["me", "Noa", "Theo"].map((k) => `<button class="menu-item" data-inbowner="${b.id}:${k}"><span class="mi-ic">${who(k)}</span><span>${OWNER_NAME[k]}</span>${b.owners.includes(k) ? icon("check") : '<span style="width:14px"></span>'}</button>`).join("")}${canRemove ? `<div class="menu-sep"></div><button class="menu-item" data-inbremove="${b.id}"><span class="mi-ic">${icon("trash")}</span><span>Disconnect</span><span style="width:14px"></span></button>` : ""}</div>` : "";
-  return `<div class="rule-row inbox-row ${state.flash === key ? "flash" : ""}"><span class="doc-name">${icon("mail")}<span class="rr-text"><span class="rr-title">${esc(b.addr)}</span><span class="rr-sub">${esc(evList(b.ev))}</span></span></span><span class="tok-wrap"><button class="act-btn people-btn" data-topic="${key}"><span class="pics">${b.owners.map(who).join("")}</span>${b.owners.length === 1 ? OWNER_NAME[b.owners[0]] : b.owners.length === 2 ? b.owners.map((k) => OWNER_NAME[k]).join(" and ") : "Everyone"}${icon("chevdown")}</button>${menu}</span></div>`;
+  return `<div class="rule-row inbox-row ${state.flash === key ? "flash" : ""}"><span class="doc-name">${icon("mail")}<span class="rr-text"><span class="rr-title">${esc(b.addr)}</span><span class="tok-wrap ev-wrap"><button class="ev-btn" data-topic="${evKey}">${esc(evList(b.ev))}${icon("chevdown")}</button>${evMenu}</span></span></span><span class="tok-wrap"><button class="act-btn people-btn" data-topic="${key}"><span class="pics">${b.owners.map(who).join("")}</span>${b.owners.length === 1 ? OWNER_NAME[b.owners[0]] : b.owners.length === 2 ? b.owners.map((k) => OWNER_NAME[k]).join(" and ") : "Everyone"}${icon("chevdown")}</button>${menu}</span></div>`;
 }
 // Add an inbox by hand: pick a provider, type the address
 function focusEnd(el) { if (!el) return; el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) {} }
@@ -1214,7 +1216,7 @@ function briefInboxes() {
   return `
       <div class="set-group">
         <div class="set-title">Inboxes</div>
-        <div class="set-help">Where emails arrive. What needs a person goes to the people on it.</div>
+        <div class="set-help">Where emails arrive, and which events they're for. What needs a person goes to the people on it.</div>
         <div class="tool-wrap">
           <div class="set-card rules-card">${list.map((b) => inboxRow(b, list.length > 1)).join("")}${adding || `<button class="rule-row add" data-topic="addinbox">${icon("plus")}<span>Add an inbox</span></button>`}</div>
           ${state.topicMenu === "addinbox" ? `<div class="menu tool-menu"><div class="menu-label">Sign in to connect</div>${[["Google Workspace", "mail"], ["Microsoft 365", "mails"], ["Other email provider", "globe"]].map(([n, ic]) => `<button class="menu-item" data-newinbox="${n}"><span class="mi-ic">${icon(ic)}</span><span>${n}</span></button>`).join("")}</div>` : ""}
@@ -1631,7 +1633,7 @@ function nextBtn(c) {
 
 // ------------------------------------------------------------------ events
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-docadd],[data-reply],[data-unreply],[data-sendmore],[data-todaydismiss],[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
+  const t = e.target.closest("[data-inbev],[data-docadd],[data-reply],[data-unreply],[data-sendmore],[data-todaydismiss],[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
   if (!t) { if (state.menu || state.more || state.topicMenu) { state.menu = null; state.more = false; state.topicMenu = null; render(); } return; }
   if (!t.dataset.topic && !t.dataset.move) state.topicMenu = null;
   { const d = t.dataset; if ((d.sel && d.sel !== state.settled) || d.view || d.go || d.find || d.pulse) state.settled = null; } // moving on lets a finished thread leave Needs you
@@ -1657,6 +1659,12 @@ document.addEventListener("click", (e) => {
     state.more = false;
     if (k === "me") { c.delegated = null; c.handover = null; c.owner = c.wasNeeds ? null : "me"; c.needs = c.wasNeeds; c.time = "now"; }
     else if (k !== c.delegated) { state.handover = { id, to: k, text: handoverDraft(c) }; setTimeout(() => { const el = document.querySelector("[data-handover]"); if (el) { fit(el); el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }); }
+  }
+  if (d.inbev) {
+    const [id, ev] = d.inbev.split(":"), b = state.inboxes.find((x) => x.id === id);
+    if (b.ev.includes(ev)) { if (b.ev.length > 1) b.ev = b.ev.filter((x) => x !== ev); }
+    else b.ev = EVENTS.map((e) => e.id).filter((x) => x === ev || b.ev.includes(x));
+    state.topicMenu = "inbev:" + id; state.flash = "inb:" + id;
   }
   if (d.inbowner) {
     const [id, k] = d.inbowner.split(":"), b = state.inboxes.find((x) => x.id === id);
