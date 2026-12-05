@@ -1220,7 +1220,19 @@ function briefInboxes() {
         </div>
       </div>`;
 }
+// Setup stages in order; a tab fills in once the guide reaches it
+const STAGES = ["inbox", "docs", "tools", "rules", "test", "live"];
+function reached(st) { return !state.setup || STAGES.indexOf(state.guideStage) >= STAGES.indexOf(st); }
+function ghostCard(ic, title, sub) {
+  return `<div class="ghost-wrap docs-ghost"><div class="ghost-list">${[46, 34, 40, 30, 38, 32, 36].map((w) => `<div class="ghost-row"><span class="g-file"></span><span class="g-name" style="width:${w}%"></span><span class="g-side"></span></div>`).join("")}</div><div class="ghost-note"><span class="g-icon">${icon(ic)}</span><b>${title}</b><span>${sub}</span></div></div>`;
+}
 function briefCan() {
+  if (!reached("tools")) return `${briefInboxes()}
+      <div class="set-group">
+        <div class="set-title">Connected</div>
+        <div class="set-help">What I can reach, and whether I can change it.</div>
+        ${ghostCard("wrench", "No tools yet", "Once your inbox and docs are in, we'll choose what I can reach in the chat.")}
+      </div>`;
   const addable = MORE_TOOLS.filter((t) => !state.access.find((a) => a.id === t.id));
   return `${briefInboxes()}
       <div class="set-group">
@@ -1251,7 +1263,12 @@ function settingsDetail() {
     </div>
     <div class="brief-tabs views">${BRIEF_TABS.map(([k, l, ic]) => `<button class="pill ${state.briefTab === k ? "on" : ""}" data-brief="${k}">${icon(ic)}${l}</button>`).join("")}${state.briefTab === "know" ? briefKnow().picker : ""}</div>
     <div class="settings sorted">
-      ${state.briefTab === "know" ? briefKnow().body : state.briefTab === "can" ? briefCan() : `
+      ${state.briefTab === "know" ? briefKnow().body : state.briefTab === "can" ? briefCan() : !reached("rules") ? `
+      <div class="set-group">
+        <div class="set-title">Always ask first</div>
+        <div class="set-help">I draft these and send them to a person, whatever the rules say.</div>
+        ${ghostCard("list", "No instructions yet", "After tools, we'll agree in the chat on what always comes to you first.")}
+      </div>` : `
       ${state.suggestions.length && !state.setup ? `<div class="set-group"><div class="set-title">Suggested</div><div class="set-help">Based on how you've handled things so far.</div><div class="sg-list">${state.suggestions.map(suggestionCard).join("")}</div></div>` : ""}
       ${limitGroup("Always ask first", "I draft these and send them to a person, whatever the rules say.", state.limits, "person")}
       <div class="set-group">
