@@ -1120,9 +1120,9 @@ function briefKnow() {
       <div class="set-group">
         <div class="set-title">Docs</div>
         <div class="set-help">What I answer from for this event.</div>
-        <div class="empty-card">${state.reading
-          ? `<span class="agent-orb look-right thinking setup-read"></span><div class="empty-title">Reading your docs</div><div class="empty-sub">Venue guide, catering plan, travel guide, refund policy</div>`
-          : `<span class="empty-mark"><span class="agent-orb look-right"></span></span><div class="empty-title">No docs yet</div><div class="empty-sub">Add them with + in the chat. I'll only answer from these.</div>`}</div>
+        ${state.reading
+          ? `<div class="empty-card"><span class="agent-orb look-right thinking setup-read"></span><div class="empty-title">Reading your docs</div><div class="empty-sub">Venue guide, catering plan, travel guide, refund policy</div></div>`
+          : `<div class="ghost-wrap docs-ghost"><div class="ghost-list">${[46, 34, 40, 30, 38].map((w) => `<div class="ghost-row"><span class="g-file"></span><span class="g-name" style="width:${w}%"></span><span class="g-side"></span></div>`).join("")}</div><div class="ghost-note"><span class="g-icon">${icon("file")}</span><b>No docs yet</b><span>Add them with + in the chat. I'll only answer from these.</span></div></div>`}
       </div>` };
   return { picker: `<span class="tok-wrap brief-ev"><button class="act-btn" data-briefev="menu"><span class="mi-swatch" style="background:${evNow.swatch}"></span>${esc(evNow.name)}${icon("chevdown")}</button>${menu}</span>`, body: `
       <div class="set-group">

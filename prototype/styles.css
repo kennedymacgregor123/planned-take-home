@@ -1603,3 +1603,15 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 /* Thread subtitle: a small clock sets the due time apart from the event name, no separator dot */
 .thread-sub .due { display: inline-flex; align-items: center; gap: 4px; color: var(--text-subtle); }
 .thread-sub .due svg { width: 12px; height: 12px; flex: none; }
+.empty-mark > svg { width: 16px; height: 16px; color: var(--text-secondary); }
+
+/* No docs yet: the same quiet ghost-and-note empty state as the empty inbox, shaped like doc rows */
+.docs-ghost .ghost-list { border: 1px solid var(--border-subtle); border-radius: 12px; padding: 4px 8px; }
+.docs-ghost .ghost-row { height: 44px; gap: 10px; }
+.docs-ghost .ghost-row + .ghost-row { border-top: 1px solid var(--border-subtle); }
+.docs-ghost .g-file { flex: none; width: 14px; height: 16px; border-radius: 3px; background: rgba(17,24,39,.07); }
+.docs-ghost .g-name { height: 7px; border-radius: 4px; background: rgba(17,24,39,.07); }
+.docs-ghost .g-side { margin-left: auto; width: 32px; height: 7px; border-radius: 4px; background: rgba(17,24,39,.045); }
+.docs-ghost .ghost-list { -webkit-mask-image: linear-gradient(#000, rgba(0,0,0,.35)); mask-image: linear-gradient(#000, rgba(0,0,0,.35)); }
+.docs-ghost .ghost-note { top: 50%; translate: 0 -50%; padding: 16px 32px; }
+.docs-ghost .ghost-note::before { background: radial-gradient(closest-side, var(--bg-low, #fff) 62%, transparent); }
