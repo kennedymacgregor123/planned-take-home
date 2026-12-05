@@ -1607,14 +1607,14 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 
 /* No docs yet: the same quiet ghost-and-note empty state as the empty inbox, shaped like doc rows */
 .docs-ghost { margin-top: 12px; border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; } /* like a real docs card: same gap and a solid border */
-.docs-ghost .ghost-list { padding: 4px 8px; }
+.docs-ghost .ghost-list { padding: 4px 8px 30px; } /* extra white at the bottom keeps the note centred with its icon tile inside one row, clear of the dividers */
 .docs-ghost .ghost-row { height: 44px; gap: 10px; }
 .docs-ghost .ghost-row + .ghost-row { border-top: 1px solid rgba(17,24,39,.045); }
 .docs-ghost .g-file { flex: none; width: 14px; height: 16px; border-radius: 3px; background: rgba(17,24,39,.07); }
 .docs-ghost .g-name { height: 7px; border-radius: 4px; background: rgba(17,24,39,.07); }
 .docs-ghost .g-side { margin-left: auto; width: 32px; height: 7px; border-radius: 4px; background: rgba(17,24,39,.045); }
 .docs-ghost .ghost-list { -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.18) 55%, #000 100%); mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.18) 55%, #000 100%); } /* fully white at the bottom, fading up so the note stays legible */
-.docs-ghost .ghost-note { top: 50%; translate: 0 calc(-50% + 13px); padding: 16px 32px; } /* the icon tile sits wholly inside one ghost row, clear of the dividers */
+.docs-ghost .ghost-note { top: 50%; translate: 0 -50%; padding: 16px 32px; }
 .docs-ghost .ghost-note::before { display: none; }
 .docs-ghost .doc-add { margin-top: 12px; height: 32px; gap: 6px; }
 .docs-ghost .doc-add svg { width: 14px; height: 14px; }
