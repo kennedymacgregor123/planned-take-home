@@ -101,7 +101,7 @@ const ITEMS = [
   {
     id: "a1", dueShort: "Due tomorrow", dueRank: 3, due: "Due tomorrow 14:00", dueSoon: true, urg: "urgent", type: "attendees", ev: "fw", needs: true, kind: "chat", obj: "food",
     title: "Coeliac guest, safe meals", doneTitle: "Gluten-free meals confirmed",
-    from: "Tomás Ibarra", fromRole: "Attendee", time: "18 min", why: "Medical needs come to you",
+    from: "Tomás Ibarra", fromRole: "Attendee", time: "18 min", why: "Only a person can promise a meal is safe",
     messages: [
       { from: "Tomás Ibarra", to: "Fernway Forum team", time: "Yesterday 18:05",
         body: "Hello,\n\nI have coeliac disease, so even a small amount of gluten makes me unwell. Will there be something I can eat at the forum?\n\nThanks,\nTomás" },
@@ -311,7 +311,7 @@ const state = {
   settings: false, // "What comes to you" open in the right pane
   more: false, // thread More menu open
   topics: [
-    { id: "health", name: "Health or safety", where: "me" },
+    { id: "health", name: "Dietary notes and access facts", where: "me" },
     { id: "money", name: "Money or anything final", where: "me" },
     { id: "unsure", name: "Upset guests, close deadlines", where: "me" },
     { id: "new", name: "New kinds of request", where: "me" },
@@ -341,6 +341,7 @@ const state = {
     { id: "agenda", name: "Agenda", sub: "Sessions, rooms and speakers", icon: "calendar", can: "read" },
   ],
   limits: [
+    { id: "L-safety", name: "Promises about safety", sub: "Allergies, medical needs, emergencies. Only a person can promise someone is safe.", where: "me" },
     { id: "L-refund", name: "Refunds", where: "me" },
     { id: "L-pay", name: "Payments over $1,000", where: "me" },
     { id: "L-contracts", name: "Contract changes", where: "me" },
@@ -352,7 +353,7 @@ const state = {
   testBanner: false, changes: 0, lastSig: null,
   briefTab: "know", briefEv: "fw", briefEvMenu: false, gapOpen: null, gapDraft: "", gapAnswers: {}, payLimit: "1,000",
   suggestions: [
-    { id: "sg1", kind: "earn", name: "Dietary questions", where: "agent", why: "You approved my last 12 dietary drafts without changing them." },
+    { id: "sg1", kind: "earn", ids: ["health"], name: "Dietary questions", where: "agent", why: "You approved my last 12 dietary drafts without changing them. Allergies still come to you." },
     { id: "sg2", kind: "tighten", ids: ["parking"], name: "Parking and charging", why: "You corrected 2 of my last 9 parking replies this week." },
     { id: "sg3", kind: "merge", ids: ["cascade", "airport", "late"], name: "Travel and arrivals", where: "Theo", why: "Cascade Retreat attendees, Airport pickups and Late check-ins all go to Theo." },
     { id: "sg4", kind: "remove", ids: ["wifi"], why: "No message has matched it in 30 days." },
@@ -584,7 +585,7 @@ function todayRow() {
 }
 
 const NOTES = {
-  a1: "I brought this to you because medical needs always come to you.\n\nI've already checked with Saltbox Kitchen: they can make sealed meals in a separate prep area for $55 each. The replies below are drafted with that in mind.",
+  a1: "I brought this to you because only a person can promise a meal is safe for someone with coeliac disease.\n\nI've already checked with Saltbox Kitchen: they can make sealed meals in a separate prep area for $55 each. The replies below are drafted with that in mind.",
   a2: "I brought this to you because refunds need your approval.\n\nI checked Payments: our checkout did charge her in Canadian dollars, so she was overcharged by CA$115.",
   p1: "I brought this to you because Lena says my reply didn't work, and I've stopped replying here.\n\nShe's right. Transfers closed at midnight, 7 days before the event, and I didn't tell her the deadline was that night. I can reopen the transfer for Owen in Registrations if you'd like to make an exception.",
   n1: "I brought this to you because contract changes always need your approval.\n\nI compared it with the signed version. The only change is the second screen and projector for the breakout room, +$640.",
@@ -925,7 +926,7 @@ function guideAnswer(v) {
     const ok = !/^no|act|change/.test(t) || /read/.test(t);
     if (ok && p) { p.can = "read"; state.flash = "acc:payments"; }
     state.guideStage = "rules"; state.briefTab = "decide";
-    return guideSay([ok ? "Done. I'll only read payments for now." : "Okay, I'll keep making changes in payments.", "These always come to you first, whatever else I'd do: refunds, payments over $1,000, contract changes and agenda changes.", "Is there anything else you'd always want to see before I reply?"], ["Group bookings", "That's everything"]);
+    return guideSay([ok ? "Done. I'll only read payments for now." : "Okay, I'll keep making changes in payments.", "These always come to you first, whatever else I'd do: promises about safety, refunds, payments over $1,000, contract changes and agenda changes.", "Is there anything else you'd always want to see before I reply?"], ["Group bookings", "That's everything"]);
   }
   if (st === "rules") {
     const none = /that's|nothing|no\b|none|everything|all good/.test(t);
@@ -960,7 +961,7 @@ function askAgent(v) {
   if (/contract/.test(t)) return "I can read your signed supplier agreements but not change them. Any change to a contract comes to you with the new terms side by side.";
   if (/agenda|speaker|session|talk/.test(t)) return "I can read the agenda to answer questions, but I can't move sessions. Agenda changes come to you.";
   if (/hotel|room/.test(t)) return "I can read the hotel block and rooming lists, but not change them. If a hotel needs a decision, like moving guests, I bring it to you with the options.";
-  if (/health|safety|allerg|medical|diet/.test(t)) { const x = topicFor(/health/); return `${x ? say(x) : "I bring those to you"} for anything about health or safety. Dietary needs I can record in Registrations, but a medical question always gets a person.`; }
+  if (/health|safety|allerg|medical|diet/.test(t)) return "I can share facts from your docs, like step-free access, and note dietary needs in Registrations. But anything that promises someone's safety, like an allergy or a medical need, always goes to a person.";
   if (/noa|theo|team|colleague|who else/.test(t)) {
     const one = (who) => { const r = to(who), boxes = state.inboxes.filter((i) => i.owners.includes(who)).map((i) => i.addr + (i.owners.includes("me") ? " (shared with you)" : ""));
       const rest = boxes.length ? `anything that needs a person and has no rule from ${listOf(boxes)}` : "";
@@ -1066,7 +1067,7 @@ const senderPic = (name) => name === "You" ? portrait("me") : name === "Planned"
 const who = (k) => k === "agent" ? '<span class="pic agent-pic"><span class="agent-orb look-right"></span></span>' : portrait(k);
 function actionBtn(id, where, locked) {
   const opts = id.startsWith("L-") || id === "newL" ? WHERE.filter(([k]) => k !== "agent") : WHERE;
-  const menu = state.topicMenu === id ? `<div class="menu topic-menu">${opts.map(([k, l]) => `<button class="menu-item" data-move="${id}:${k}"><span class="mi-ic">${who(k)}</span><span>${l}</span>${where === k ? icon("check") : '<span style="width:14px"></span>'}</button>`).join("")}${id !== "new" && id !== "newL" ? `<div class="menu-sep"></div><button class="menu-item" data-removelimit="${id}"><span class="mi-ic">${icon("trash")}</span><span>Remove</span><span style="width:14px"></span></button>` : ""}</div>` : "";
+  const menu = state.topicMenu === id ? `<div class="menu topic-menu">${opts.map(([k, l]) => `<button class="menu-item" data-move="${id}:${k}"><span class="mi-ic">${who(k)}</span><span>${l}</span>${where === k ? icon("check") : '<span style="width:14px"></span>'}</button>`).join("")}${id !== "new" && id !== "newL" && id !== "L-safety" ? `<div class="menu-sep"></div><button class="menu-item" data-removelimit="${id}"><span class="mi-ic">${icon("trash")}</span><span>Remove</span><span style="width:14px"></span></button>` : ""}</div>` : "";
   return `<span class="tok-wrap"><button class="act-btn" ${locked ? "disabled" : `data-topic="${id}"`}>${who(where)}${actionOf(where)[1]}${locked ? icon("lock") : icon("chevdown")}</button>${menu}</span>`;
 }
 
@@ -1074,7 +1075,7 @@ const RULES_SHOWN = 5;
 // The evidence behind each rule, once it has been working: drafts you sent or changed, or replies it sent that you corrected.
 // Hidden during setup, when nothing has been handled yet.
 const RECORD = {
-  health: "6 of its drafts sent as is, 4 changed", money: "9 of its drafts sent as is, 2 changed", unsure: "7 of its drafts sent as is, 5 changed", new: "3 of its drafts sent as is, 3 changed",
+  health: "12 of its drafts sent as is, none changed", money: "9 of its drafts sent as is, 2 changed", unsure: "7 of its drafts sent as is, 5 changed", new: "3 of its drafts sent as is, 3 changed",
   docs: "212 replies sent, 3 you corrected", parking: "9 replies sent, 2 you corrected", badges: "14 replies sent, none corrected", wifi: "No emails in 30 days",
   sg1: "12 of its drafts sent as is, none changed",
 };
@@ -1125,7 +1126,7 @@ const LIMITS = {
   never: [["refund", "Give refunds"], ["contracts", "Sign or change contracts"], ["agenda", "Change the agenda"]],
 };
 // The thread notes' "because …" link to the limit behind them
-const NOTE_LIMIT = { a2: "refund", n1: "contracts", a3: "agenda", n2: "pay" };
+const NOTE_LIMIT = { a1: "safety", a2: "refund", n1: "contracts", a3: "agenda", n2: "pay" };
 
 function briefKnow() {
   const ev = state.briefEv, k = KNOW[ev], g = state.gapOpen;
@@ -1312,7 +1313,7 @@ const TESTS = {
     { from: "Hannah Okoye", title: "Refund for a cancelled ticket", why: "Refunds always ask first" },
     { from: "Kai Moreno", title: "Extra mic for the panel", why: "Contract changes always ask first" },
     { from: "Dr. Leila Haddad", title: "Swap my session time", why: "Agenda changes always ask first" },
-    { from: "Tomás Ibarra", title: "Nut allergy at the gala", why: "Health or safety goes to Sam" },
+    { from: "Tomás Ibarra", title: "Nut allergy at the gala", why: "Only a person can promise it's safe" },
   ],
 };
 const TEST_COUNTS = { diff: 2, same: 12, asked: 6 };
@@ -1351,7 +1352,7 @@ function testAnswer(text, r, mode) {
   const mail = (core, src) => ({ who: "agent", body: `${hi}\n\n${core}\n\nBest,\nFernway Forum team`, why: `Answered from the ${src}.`, src });
   const toSam = (why) => ({ who: "note", body: `I wouldn't reply to this one. I'd bring it to Sam, because ${why}` });
   if (/refund|charged|money back/.test(t)) return toSam("refunds always ask first.");
-  if (/gluten|allerg|coeliac|celiac|diet|vegan|medical|wheelchair/.test(t)) return toSam("health and safety questions go to a person.");
+  if (/gluten|allerg|coeliac|celiac|diet|vegan|medical|wheelchair/.test(t)) return toSam("only a person can promise someone's safety.");
   if (/dress|wear|attire|outfit/.test(t)) return state.learned.dress ? { who: "agent", body: state.learned.dress, why: "Answered from your answers.", src: "answers you gave me" } : state.suggestions.find((g) => g.id === "sg5") ? toSam("you asked me to send dress code questions to Sam.") : mail("There's no dress code, so come as you are and wear whatever you're comfortable in.", "event FAQ");
   if (/park|coach|car\b|drive|bus/.test(t)) return state.learned.park ? { who: "agent", body: state.learned.park, why: "Answered from your answers.", src: "answers you gave me" } : mail("The driver can park on level P1 of the venue car park, and it's a short walk to the main entrance from there.", "venue guide");
   if (state.learned[topicOf(t)]) return { who: "agent", body: state.learned[topicOf(t)], why: "Answered from your answers.", src: "answers you gave me" };
@@ -1713,6 +1714,8 @@ document.addEventListener("click", (e) => {
       const t = state.topics.find((x) => x.id === g.ids[0]); if (t) { t.where = "me"; state.flash = t.id; }
     } else if (yes === "yes" && g.kind === "remove") {
       state.topics = state.topics.filter((t) => !g.ids.includes(t.id));
+    } else if (yes === "yes" && g.ids && state.topics.find((x) => x.id === g.ids[0])) {
+      const t = state.topics.find((x) => x.id === g.ids[0]); t.where = g.where; state.flash = t.id;
     } else if (yes === "yes") { state.topics.push({ id: g.id, name: g.name, where: g.where }); state.flash = g.id; state.showAll = true; }
   }
   if (d.showall) state.showAll = !state.showAll;
