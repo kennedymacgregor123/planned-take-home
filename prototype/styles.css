@@ -1739,3 +1739,5 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .draft-empty { margin: auto; max-width: 300px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 13px; color: var(--text-secondary); }
 .draft-empty b { font-size: 14px; font-weight: 500; color: var(--text-primary); }
 .draft-empty > .ic, .draft-empty > svg { width: 18px; height: 18px; margin-bottom: 6px; color: var(--text-subtle); }
+.inline-link { display: inline; text-align: inherit; } /* wraps like text, not a centred button */
+.inline-link:focus-visible { outline: 2px solid var(--accent, #2f6fed); outline-offset: 2px; border-radius: 3px; }

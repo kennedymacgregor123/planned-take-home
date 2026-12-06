@@ -459,7 +459,7 @@ function row(c) {
       ${face(c)}
       <span class="row-body">
         <span class="row-top"><span class="row-name">${esc(c.title)}</span>${state.view === "needs" && c.needs && c.dueShort ? `<span class="row-time due ${c.dueSoon ? "soon" : ""}">${esc(c.dueShort)}</span>` : `<span class="row-time">${esc(rowTime(c))}</span>`}</span>
-        <span class="row-line2">${c.waiting && !c.needs && !drafting(c) ? `<span class="row-text row-waiting">Waiting on ${esc(c.waiting.on)}</span>` : `<span class="row-text">${esc(c.needs && c.why ? c.why : preview(c))}</span>`}${state.settled === c.id && state.view === "needs" ? `<span class="row-meta">${icon("check")}${c.sentByYou ? "Sent" : "Done"}</span>` : ""}${state.checked[c.id] && state.settled !== c.id ? `<span class="row-meta">${state.checked[c.id] === "corrected" ? "Corrected" : "Checked"}</span>` : ""}${drafting(c) ? `<span class="row-meta row-draft">Draft</span>` : state.view !== "needs" ? ownerTag(c) : ""}</span>
+        <span class="row-line2">${c.waiting && !c.needs && !drafting(c) ? `<span class="row-text row-waiting">Waiting on ${esc(c.waiting.on)}</span>` : `<span class="row-text">${esc(c.needs && c.why ? c.why : preview(c))}</span>`}${state.settled === c.id && state.view === "needs" ? `<span class="row-meta">${icon("check")}${c.sentByYou ? "Sent" : "Done"}</span>` : ""}${state.checked[c.id] && state.settled !== c.id ? `<span class="row-meta">${state.checked[c.id] === "corrected" ? "Corrected" : "Checked"}</span>` : ""}${drafting(c) ? `<span class="row-owner">${who("agent")}<span>${OWNER_NAME.agent}</span></span>` : state.view !== "needs" ? ownerTag(c) : ""}</span>
       </span>
     </button>`;
 }
@@ -640,14 +640,14 @@ const noteFor = (c) => {
   if (!NOTES[c.id] || !c.needs) return "";
   let html = message({ from: "Planned agent", body: NOTES[c.id], agent: true, private: true });
   const why = (NOTES[c.id].match(/because ([^.]+)\./) || [])[1];
-  if (why && NOTE_LIMIT[c.id]) html = html.replace(esc(why), `<button class="inline-link" data-limit="${NOTE_LIMIT[c.id]}">${esc(why)}</button>`);
+  if (why && NOTE_LIMIT[c.id]) html = html.replace(esc(why), `<span class="inline-link" role="button" tabindex="0" data-limit="${NOTE_LIMIT[c.id]}">${esc(why)}</span>`);
   return html;
 };
 // "Answered from the venue guide" links to that doc in the brief
 const howHtml = (c) => {
   const m = (c.how || "").match(/^(Answered from )the (.+)$/);
   const doc = m && (KNOW[c.ev]?.docs || []).find(([, name]) => name.toLowerCase() === m[2].toLowerCase());
-  return doc ? `${m[1]}<button class="inline-link" data-doc="${c.ev}:${doc[0]}">the ${esc(m[2])}</button>` : esc(c.how);
+  return doc ? `${m[1]}<span class="inline-link" role="button" tabindex="0" data-doc="${c.ev}:${doc[0]}">the ${esc(m[2])}</span>` : esc(c.how);
 };
 
 const QUICK = ["What's urgent?", "What's waiting?", "What needs me?"];
@@ -1963,6 +1963,7 @@ state.sel = (visible()[0] || {}).id || null; // open on the most pressing reques
 render();
 
 document.addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("inline-link")) { e.preventDefault(); e.target.click(); return; }
   if (e.key === "Escape" && state.q !== null) { state.q = null; render(); }
 });
 
