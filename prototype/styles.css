@@ -1703,3 +1703,4 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .draft-strip .ds-ic { width:32px; height:32px; border-radius:50%; background: rgba(17,24,39,.07); }
 .test-banner.draft-strip .btn { background: transparent; }
 .test-banner.draft-strip .btn:hover { background: rgba(17,24,39,.06); }
+.test-banner.draft-strip { border: 1px solid rgba(17,24,39,.07); padding: 8px 10px; }
