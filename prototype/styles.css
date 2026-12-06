@@ -1687,3 +1687,8 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .test-banner.draft-strip .btn { background: transparent; box-shadow: none; border: 1px solid #d9dce0; }
 .test-banner.draft-strip .btn:hover { background: rgba(17,24,39,.04); }
 .draft-strip .ds-ic { width: 32px; height: 32px; border-radius: 9px; background: rgba(17,24,39,.05); color: var(--text-secondary); } /* light grey tile, same height as the button */
+/* Line up with the list: the strip spans the same width as the rows, and the tile matches the 32px profile pictures */
+.test-banner.draft-strip { margin-left: 8px; margin-right: 8px; }
+.draft-strip .ds-ic { border-radius: 50%; }
+.test-banner.draft-strip .btn { border: 0; background: transparent; }
+.test-banner.draft-strip .btn:hover { background: rgba(17,24,39,.05); }

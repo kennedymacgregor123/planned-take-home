@@ -516,7 +516,7 @@ function list() {
       <div class="views">${Object.entries(VIEWS).map(([k, [l, n]]) => `<button class="pill ${state.view === k ? "on" : ""}" data-view="${k}">${l} <span class="n">${n}</span></button>`).join("")}</div>
       ${active.length ? `<div class="chips">${active.map(([k, o]) => `<button class="chip" data-remove="${k}" title="Remove ${esc(o.name)}"><span class="mi-ic">${mark(o)}</span><span class="chip-x">${icon("x")}</span><span class="chip-label">${esc(o.short || o.name)}</span></button>`).join("")}</div>` : ""}
     </div>
-    ${state.holdAll ? `<div class="test-banner draft-strip"><span class="ds-ic">${icon("pencil")}</span><span class="ds-text"><b>Draft mode</b><span>Nothing sends without you</span></span><button class="btn btn-outline" data-draftmode="1">Change</button></div>` : ""}
+    ${state.holdAll ? `<div class="test-banner draft-strip"><span class="ds-ic">${icon("pencil")}</span><span class="ds-text"><b>Draft mode</b><span>Nothing sends without you</span></span><button class="btn btn-ghost" data-draftmode="1">Change</button></div>` : ""}
     <div class="rows">${showToday() ? todayRow() : ""}${items.map(row).join("") || `<div class="list-empty">${state.view === "needs" ? (state.q ? "Nothing matches your search." : "Nothing needs you here.") : state.view === "progress" ? "Nothing in progress." : "Nothing here yet."}</div>`}</div>
   </section>`;
 }
