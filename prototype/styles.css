@@ -1686,3 +1686,4 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .draft-strip .ds-ic .ic { width: 16px; height: 16px; }
 .test-banner.draft-strip .btn { background: transparent; box-shadow: none; border: 1px solid #d9dce0; }
 .test-banner.draft-strip .btn:hover { background: rgba(17,24,39,.04); }
+.draft-strip .ds-ic { width: 32px; height: 32px; border-radius: 9px; background: rgba(17,24,39,.05); color: var(--text-secondary); } /* light grey tile, same height as the button */
