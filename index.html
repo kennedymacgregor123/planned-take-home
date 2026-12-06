@@ -87,7 +87,7 @@
 
     <div class="steps"><button type="button">Emails arrive and get sorted</button><button type="button">It says why it needs you</button><button type="button">You correct it once</button><button type="button">It writes the handover</button><button type="button">It earns more freedom</button></div>
     <a class="demo" href="prototype/?present" aria-label="Take the guided walkthrough">
-      <div class="window"><iframe data-src="prototype/?demo&v=2026-12-07s" title="" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="window"><iframe data-src="prototype/?demo&v=2026-12-07t" title="" tabindex="-1" aria-hidden="true"></iframe></div>
     </a>
   </main>
 
@@ -109,7 +109,7 @@
     steps.forEach((s, i) => s.addEventListener("click", () => frames[0].contentWindow?.postMessage({ demoGo: i }, "*")));
 
     // Psst. Type "brief" anywhere on this page (or tap the headline three times) for a game.
-    const play = () => { if (window.__needsYou) return window.__needsYou.open(); const g = document.createElement("script"); g.src = "game.js?v=2026-12-07s"; document.body.appendChild(g); };
+    const play = () => { if (window.__needsYou) return window.__needsYou.open(); const g = document.createElement("script"); g.src = "game.js?v=2026-12-07t"; document.body.appendChild(g); };
     let typed = "";
     addEventListener("keydown", (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return; typed = (typed + e.key.toLowerCase()).slice(-5); if (typed === "brief") { typed = ""; play(); } });
     let taps = 0, tapT; document.querySelector("h1").addEventListener("click", () => { taps++; clearTimeout(tapT); tapT = setTimeout(() => (taps = 0), 600); if (taps === 3) { taps = 0; play(); } });
