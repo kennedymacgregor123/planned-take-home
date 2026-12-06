@@ -341,7 +341,7 @@ const state = {
     { id: "agenda", name: "Agenda", sub: "Sessions, rooms and speakers", icon: "calendar", can: "read" },
   ],
   limits: [
-    { id: "L-safety", name: "Promises about safety", sub: "Anything where a wrong answer could hurt someone, like allergies, medical needs or emergencies.", where: "me" },
+    { id: "L-safety", name: "Promises about safety", sub: "Allergies, medical needs and emergencies", where: "me" },
     { id: "L-refund", name: "Refunds", where: "me" },
     { id: "L-pay", name: "Payments over $1,000", where: "me" },
     { id: "L-contracts", name: "Contract changes", where: "me" },
