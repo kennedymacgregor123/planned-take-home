@@ -1692,3 +1692,4 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .draft-strip .ds-ic { border-radius: 50%; }
 .test-banner.draft-strip .btn { border: 0; background: transparent; }
 .test-banner.draft-strip .btn:hover { background: rgba(17,24,39,.05); }
+.test-banner.draft-strip { background: #fff; } /* white, like a selected row */
