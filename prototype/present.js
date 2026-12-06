@@ -58,8 +58,9 @@
       clicks: [$('[data-sel="a1"]'), $('[data-send="a1"]')],
     },
     {
-      text: "When it gets something wrong, Sam corrects it once. Tick the box and emails like it come to Sam from now on.",
+      text: "Weeks later, Sam turns draft mode off. When it gets something wrong, Sam corrects it once, and can send emails like it to Sam from now on.",
       go() { live(); },
+      enter() { state.holdAll = false; }, // runs even when carried on from the scene before
       clicks: [$('[data-view="all"]'), $('[data-sel="h2"]'), $('[data-correct="h2"]'), $(".stop-like"), $('[data-send="h2"]')],
     },
     {
@@ -234,7 +235,7 @@
   let step = 0, hidden = false, lastTarget = null;
 
   const isDone = () => step >= SCENES[at].clicks.length && (!SCENES[at].ready || SCENES[at].ready());
-  let shownDone = null, lost = false, shownLost = false, lostSince = null;
+  let shownDone = null, lost = false, shownLost = false, lostSince = null, stray = false;
   const caption = () => {
     const done = isDone(), clicked = step >= SCENES[at].clicks.length, last = at === SCENES.length - 1; shownDone = done; shownLost = lost;
     const next = clicked ? `<button class="tt-next ${done ? "on" : ""}" ${done ? "" : "disabled"}>${done ? (last ? "Start again" : "Next") : "One moment"}</button>`
@@ -242,8 +243,9 @@
     tip.innerHTML = `<div class="tt-text">${SCENES[at].text}</div>${next}<div class="tt-foot">${lost ? "<span></span>" : `<button class="tt-redo tt-link" title="Start this step over">Restart step</button>`}<span class="tt-nav"><button class="tt-prev" ${at === 0 ? "disabled" : ""} title="Previous step">←</button><span>${at + 1} / ${SCENES.length}</span><button class="tt-fwd" ${last ? "disabled" : ""} title="Next step">→</button></span></div>`;
   };
   function show(i, fresh = true) {
-    at = i; step = 0; lastTarget = null; lost = false; lostSince = null;
+    at = i; step = 0; lastTarget = null; lost = false; lostSince = null; stray = false;
     if (fresh) { restore(); SCENES[at].go(); render(); }
+    else if (SCENES[at].enter) { SCENES[at].enter(); render(); }
     caption();
     history.replaceState(null, "", "?present=" + (at + 1));
   }
@@ -251,14 +253,15 @@
   // Clicking the outlined thing moves to the next click
   document.addEventListener("click", (e) => {
     const t = SCENES[at].clicks[step]?.();
-    if (t && t.contains(e.target)) { step++; lastTarget = null; caption(); }
+    if (t && t.contains(e.target)) { step++; lastTarget = null; stray = false; caption(); }
+    else if (!tip.contains(e.target)) stray = true; // a click somewhere other than the outlined thing
   }, true);
 
   // Follow the next click as the page renders, scrolls and animates
   function place() {
     const t = hidden ? null : SCENES[at].clicks[step]?.() ?? (step >= SCENES[at].clicks.length ? tip : null);
     // No outline to follow for a while means a click went somewhere else: offer to restart the step
-    if (!hidden && !t && step < SCENES[at].clicks.length) { lostSince ??= performance.now(); lost = performance.now() - lostSince > 2500; }
+    if (!hidden && !t && stray && step < SCENES[at].clicks.length) { lostSince ??= performance.now(); lost = performance.now() - lostSince > 2500; }
     else { lostSince = null; lost = false; }
     if (isDone() !== shownDone || lost !== shownLost) caption();
     tip.style.display = hidden ? "none" : "block";
