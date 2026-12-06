@@ -1672,3 +1672,7 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 
 /* Draft mode: the same card as "Try them out?", under the tabs */
 .test-banner.draft-strip { margin: 0 12px 8px; background: var(--bg-low, #fff); font-size: 13px; animation: none; }
+.draft-strip > .ic { width: 16px; height: 16px; flex: none; color: var(--text-secondary); }
+.draft-strip .ds-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.35; }
+.draft-strip .ds-text b { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.draft-strip .ds-text span { font-size: 12.5px; color: var(--text-subtle); }
