@@ -1728,3 +1728,14 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .row.on, .row.on:hover { background: var(--bg-medium); } /* same grey as the selected nav item */
 .row:not(.on):hover { background: rgba(17,24,39,.02); }
 .row:not(.on):hover { background: var(--bg-medium); } /* same as nav hover */
+
+/* Draft mode: the agent's reply waits in the composer, like a real draft */
+.composer.agent-draft .composer-label { gap: 8px; }
+.composer.agent-draft .draft-orb { width: 18px; height: 18px; flex: none; }
+.composer.agent-draft .composer-foot { justify-content: space-between; gap: 12px; }
+.composer.agent-draft .draft-note { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.composer.agent-draft .draft-note .ic, .composer.agent-draft .draft-note svg { width: 14px; height: 14px; color: var(--text-subtle); }
+.composer.agent-draft .draft-attach { padding: 0 14px 4px; }
+.draft-empty { margin: auto; max-width: 300px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 13px; color: var(--text-secondary); }
+.draft-empty b { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+.draft-empty > .ic, .draft-empty > svg { width: 18px; height: 18px; margin-bottom: 6px; color: var(--text-subtle); }

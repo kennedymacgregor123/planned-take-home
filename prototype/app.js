@@ -459,7 +459,7 @@ function row(c) {
       ${face(c)}
       <span class="row-body">
         <span class="row-top"><span class="row-name">${esc(c.title)}</span>${state.view === "needs" && c.needs && c.dueShort ? `<span class="row-time due ${c.dueSoon ? "soon" : ""}">${esc(c.dueShort)}</span>` : `<span class="row-time">${esc(rowTime(c))}</span>`}</span>
-        <span class="row-line2">${c.waiting && !c.needs ? `<span class="row-text row-waiting">Waiting on ${esc(c.waiting.on)}</span>` : `<span class="row-text">${esc(c.needs && c.why ? c.why : preview(c))}</span>`}${state.settled === c.id && state.view === "needs" ? `<span class="row-meta">${icon("check")}${c.sentByYou ? "Sent" : "Done"}</span>` : ""}${state.checked[c.id] && state.settled !== c.id ? `<span class="row-meta">${state.checked[c.id] === "corrected" ? "Corrected" : "Checked"}</span>` : ""}${drafting(c) ? `<span class="row-meta row-draft">Draft</span>` : state.view !== "needs" ? ownerTag(c) : ""}</span>
+        <span class="row-line2">${c.waiting && !c.needs && !drafting(c) ? `<span class="row-text row-waiting">Waiting on ${esc(c.waiting.on)}</span>` : `<span class="row-text">${esc(c.needs && c.why ? c.why : preview(c))}</span>`}${state.settled === c.id && state.view === "needs" ? `<span class="row-meta">${icon("check")}${c.sentByYou ? "Sent" : "Done"}</span>` : ""}${state.checked[c.id] && state.settled !== c.id ? `<span class="row-meta">${state.checked[c.id] === "corrected" ? "Corrected" : "Checked"}</span>` : ""}${drafting(c) ? `<span class="row-meta row-draft">Draft</span>` : state.view !== "needs" ? ownerTag(c) : ""}</span>
       </span>
     </button>`;
 }
@@ -522,7 +522,7 @@ function list() {
 }
 
 // Draft mode: a reply the agent would have sent waits for you instead
-const drafting = (c) => state.holdAll && !state.setup && !c.needs && !c.sentByYou && !c.waiting && !c.delegated && c.kind !== "notice" && c.messages.some((m) => m.out && m.from !== "You");
+const drafting = (c) => state.holdAll && !state.setup && !c.needs && !c.sentByYou && !c.delegated && c.kind !== "notice" && c.messages.some((m) => m.out && m.from !== "You");
 const lastAgentIdx = (c) => { for (let i = c.messages.length - 1; i >= 0; i--) if (c.messages[i].out && c.messages[i].from !== "You") return i; return -1; };
 function message(m, draft) {
   return `
@@ -533,7 +533,7 @@ function message(m, draft) {
       <div class="card-body">${esc(m.body)}</div>
       ${m.why ? `<div class="card-why">${esc(m.why)}</div>` : ""}
       ${m.attach ? `<div class="attach">${m.attach.map((f) => `<span class="file">${icon("file")}${esc(f)}</span>`).join("")}</div>` : ""}
-      ${m.private ? "" : m.meta ? `<div class="card-meta">${icon("flask")}<span>${esc(m.meta)}</span></div>` : `<div class="card-meta">${icon("mail")}${draft ? `<span>Draft, not sent</span>` : m.out ? `<span>${m.from === "You" ? "Sent by you" : m.approved ? "Drafted by the agent, sent by you" : "Sent by the agent"}</span>` : ""}${draft ? "" : `<span>${esc(m.time)}</span>`}</div>`}
+      ${m.private ? "" : m.meta ? `<div class="card-meta">${icon("flask")}<span>${esc(m.meta)}</span></div>` : `<div class="card-meta">${icon("mail")}${draft ? `<span>Draft, not sent</span>` : m.out ? `<span>${m.from === "You" ? "Sent by you" : m.approved ? (m.edited ? "Drafted by the agent, edited and sent by you" : "Drafted by the agent, sent by you") : "Sent by the agent"}</span>` : ""}${draft ? "" : `<span>${esc(m.time)}</span>`}</div>`}
     </div>
   </div>`;
 }
@@ -547,6 +547,19 @@ function head(c) {
     </div>`;
 }
 
+function draftComposer(c) {
+  const key = c.id + ":agent", m = c.messages[lastAgentIdx(c)];
+  const text = state.drafts[key] ?? m.body, fresh = c.messages.length === 1;
+  return `<div class="composer-wrap"><div class="composer agent-draft">
+      <div class="composer-top composer-label"><span class="agent-orb look-right draft-orb"></span>${fresh ? "New email" : "Draft reply"} to ${esc(contact(c))}</div>
+      <textarea data-draft="${key}">${esc(text)}</textarea>
+      ${m.attach ? `<div class="attach draft-attach">${m.attach.map((f) => `<span class="file">${icon("file")}${esc(f)}</span>`).join("")}</div>` : ""}
+      <div class="composer-foot">
+        <span class="draft-note">${icon("pencil")}Not sent. Edit it or send it as is.</span>
+        <button class="btn btn-primary" data-senddraft="${c.id}" ${text.trim() ? "" : "disabled"}>Send</button>
+      </div>
+    </div></div>`;
+}
 function composer(c) {
   const r = RESPONSES[c.id];
   if (!r) return `<div class="composer-wrap"><div class="composer">
@@ -1528,14 +1541,11 @@ function detail() {
       <span class="note">${who(c.delegated)}<b>${OWNER_NAME[c.delegated]} has this now</b><span>I won't reply here.</span></span>
       <button class="btn btn-ghost" data-delegate="${c.id}:me">Take back</button>
     </div></div>`;
+  else if (drafting(c)) foot = draftComposer(c);
   else if (c.waiting) foot = `<div class="handled-foot"><div class="handled-bar plan wait">
       <span class="note">${icon("hourglass")}<b>Waiting on ${esc(c.waiting.on)} since ${esc(c.waiting.since)}</b><span>Following up ${esc(c.waiting.next)}. Yours if no reply by ${esc(c.waiting.stuck)}.</span></span>
       <button class="btn btn-ghost" data-takeover="${c.id}">Take over</button>
       <button class="btn btn-primary" data-followup="${c.id}">Follow up now</button>
-    </div></div>`;
-  else if (drafting(c)) foot = `<div class="handled-foot"><div class="handled-bar plan">
-      <span class="note">${icon("pencil")}<b>Draft ready</b><span>Draft mode is on, so nothing has been sent.</span></span>
-      <button class="btn btn-primary" data-senddraft="${c.id}">Send</button>
     </div></div>`;
   else if (c.kind === "notice" && !c.sentByYou) foot = `<div class="handled-foot"><div class="handled-bar">
       <span class="note">${icon("check")}<b>For your information</b></span>
@@ -1569,7 +1579,7 @@ function detail() {
   return `
   <section class="thread">
     ${head(c)}
-    <div class="messages">${handoverNote(c)}${c.messages.map((m, i) => message(m, drafting(c) && i === lastAgentIdx(c))).join("")}${noteFor(c)}${learnFor(c)}</div>
+    <div class="messages">${drafting(c) && c.messages.length === 1 ? `<div class="draft-empty">${icon("pencil")}<b>Nothing sent yet</b><span>I drafted this email for you. Read it, edit it, and send it when it looks right.</span></div>` : ""}${handoverNote(c)}${c.messages.filter((m, i) => !(drafting(c) && i === lastAgentIdx(c))).map((m) => message(m)).join("")}${noteFor(c)}${learnFor(c)}</div>
     ${foot}
   </section>`;
 }
@@ -1705,6 +1715,9 @@ document.addEventListener("click", (e) => {
   }
   if (d.senddraft) {
     const c = ITEMS.find((x) => x.id === d.senddraft), m = c.messages[lastAgentIdx(c)];
+    const txt = state.drafts[c.id + ":agent"];
+    if (txt != null && txt.trim() && txt.trim() !== m.body.trim()) { m.body = txt.trim(); m.edited = true; }
+    if (c.waiting) c.waiting = { ...c.waiting, since: "just now" };
     m.approved = true; m.time = "Just now"; c.sentByYou = true; c.how = "Sent just now"; c.owner = "me"; c.time = "now";
   }
   if (d.draftmode) { state.settings = true; state.briefTab = "decide"; state.flash = "hold"; }
@@ -1940,6 +1953,8 @@ document.addEventListener("input", (e) => {
   fit(e.target);
   const btn = document.querySelector(`[data-send="${id.split(":")[0]}"]`);
   if (btn) btn.disabled = !e.target.value.trim();
+  const sd = id.endsWith(":agent") && document.querySelector(`[data-senddraft="${id.split(":")[0]}"]`);
+  if (sd) sd.disabled = !e.target.value.trim();
   const more = id.endsWith(":more") && document.querySelector(`[data-sendmore="${id.split(":")[0]}"]`);
   if (more) more.disabled = !e.target.value.trim();
 });
