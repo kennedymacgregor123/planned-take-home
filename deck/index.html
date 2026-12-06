@@ -202,6 +202,24 @@
     .tile.ruled { background: none; border-style: dashed; border-color: #cfd3d9; }
     .tile.ruled .tile-ic svg.i { color: var(--text-subtle); }
 
+    /* the strategy: trust as a dial */
+    .stairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: end; margin-top: auto; height: 380px; }
+    .stair { display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; padding: 28px 28px 0; border-radius: 16px 16px 0 0; background: var(--bg-low); border: 1px solid var(--border-subtle); border-bottom: 0; }
+    .stair:nth-child(1) { height: 46%; } .stair:nth-child(2) { height: 64%; } .stair:nth-child(3) { height: 82%; } .stair:nth-child(4) { height: 100%; }
+    .stair i { font-style: normal; font-size: 17px; color: var(--text-subtle); }
+    .stair b { font-size: 26px; font-weight: 500; }
+    .stair p { font-size: 19px; line-height: 1.4; color: var(--text-secondary); }
+    .stair-axis { display: flex; justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: 14px; font-size: 16px; color: var(--text-subtle); }
+    .evidence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; }
+    .evidence div { font-size: 17px; line-height: 1.45; color: var(--text-secondary); }
+    .evidence b { display: block; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+    .stairs { height: 300px; margin-top: 56px; }
+    .stair { padding: 24px 26px 0; }
+    .stair:nth-child(1) { height: 58%; } .stair:nth-child(2) { height: 72%; } .stair:nth-child(3) { height: 86%; } .stair:nth-child(4) { height: 100%; }
+    .evidence { margin-top: 44px; }
+    .stairs { height: 280px; margin-top: 48px; }
+    .evidence em { display: block; font-style: normal; color: var(--text-subtle); margin-top: 8px; font-size: 15px; }
+
     /* outside Planned: the daily summary, in team chat */
     .s-mid > .kicker, .s-mid > h2 { text-align: center; margin-left: auto; margin-right: auto; }
     .s-mid > .vs { padding-top: 24px; }
@@ -446,6 +464,25 @@
       </div>
     </section>
 
+    <!-- the strategy: trust as a dial -->
+    <section class="slide s-fill">
+      <div class="kicker">The strategy</div>
+      <h2>Trust is a dial, not a leap.</h2>
+      <p class="lead">Nobody trusts an agent on day one. Each step shows evidence before it asks for more freedom.</p>
+      <div class="stairs">
+        <div class="stair"><i>1</i><b>Brief it</b><p>Your docs and your rules. Nothing goes out.</p></div>
+        <div class="stair"><i>2</i><b>Rehearse</b><p>Test emails. You see every call it makes.</p></div>
+        <div class="stair"><i>3</i><b>Draft mode</b><p>Real emails. It drafts, you send.</p></div>
+        <div class="stair"><i>4</i><b>Earn freedom</b><p>Rules it keeps getting right start sending on their own.</p></div>
+      </div>
+      <div class="stair-axis"><span>You send everything</span><span>It sends what it's proven</span></div>
+      <div class="evidence">
+        <div><b>People forgive an algorithm's mistakes less than a person's.</b>So its first mistakes happen in rehearsal, not in front of guests.<em>Dietvorst, Simmons and Massey, 2015</em></div>
+        <div><b>People use an imperfect algorithm if they can adjust it, even slightly.</b>So every draft can be edited, and every rule changed.<em>Dietvorst, Simmons and Massey, 2018</em></div>
+        <div><b>Trust should match what the system can actually do.</b>So each rule shows its record before it gets more freedom.<em>Lee and See, 2004</em></div>
+      </div>
+    </section>
+
     <!-- 6-11: the story, on the live prototype -->
     <section class="slide s-fig">
       <div>
@@ -453,16 +490,16 @@
         <h2>Trust starts by briefing it.</h2>
         <p class="lead">Setup is a conversation. It asks for your docs, and says what they don't cover.</p>
       </div>
-      <div class="window"><iframe data-src="../prototype/?shot=guide&v=2026-12-07p" title="Setup chat" tabindex="-1"></iframe></div>
+      <div class="window"><iframe data-src="../prototype/?shot=guide&v=2026-12-07q" title="Setup chat" tabindex="-1"></iframe></div>
     </section>
 
     <section class="slide s-fig">
       <div>
         <div class="pill"><svg class="i"><use href="#i-decide"/></svg>Checking its judgment</div>
         <h2>Then rehearse with it.</h2>
-        <p class="lead">Test emails, nothing sent. You see how it decides before it decides for real.</p>
+        <p class="lead">Test emails first, then real ones in draft mode. You see how it decides before it decides for real.</p>
       </div>
-      <div class="window"><iframe data-src="../prototype/?shot=test&v=2026-12-07p" title="Testing the agent" tabindex="-1"></iframe></div>
+      <div class="window"><iframe data-src="../prototype/?shot=test&v=2026-12-07q" title="Testing the agent" tabindex="-1"></iframe></div>
     </section>
 
     <section class="slide s-fig">
@@ -471,25 +508,25 @@
         <h2>Every handoff says why.</h2>
         <p class="lead">And what it already checked, so the planner just decides.</p>
       </div>
-      <div class="window"><iframe data-src="../prototype/?shot=needs&v=2026-12-07p" title="A thread that needs you" tabindex="-1"></iframe></div>
+      <div class="window"><iframe data-src="../prototype/?shot=needs&v=2026-12-07q" title="A thread that needs you" tabindex="-1"></iframe></div>
     </section>
 
     <section class="slide s-fig">
       <div>
         <div class="pill"><svg class="i"><use href="#i-know"/></svg>Fixing its context</div>
         <h2>Correct it once.</h2>
-        <p class="lead">The fix goes into what it knows, and everyone who got the wrong answer hears.</p>
+        <p class="lead">The fix goes into its briefing, so it doesn't make the same mistake twice.</p>
       </div>
-      <div class="window"><iframe data-src="../prototype/?shot=correct&v=2026-12-07p" title="Correcting a reply" tabindex="-1"></iframe></div>
+      <div class="window"><iframe data-src="../prototype/?shot=correct&v=2026-12-07q" title="Correcting a reply" tabindex="-1"></iframe></div>
     </section>
 
     <section class="slide s-fig">
       <div>
         <div class="pill"><svg class="i"><use href="#i-know"/></svg>Passing context on</div>
-        <h2>Context travels with the thread.</h2>
-        <p class="lead">Hand it to Noa, and the agent writes the handover.</p>
+        <h2>Noa wasn't there for setup.</h2>
+        <p class="lead">So the handover briefs her: what was asked, what the agent knows, and what's still open.</p>
       </div>
-      <div class="window"><iframe data-src="../prototype/?shot=handover&v=2026-12-07p" title="Handing a thread to Noa" tabindex="-1"></iframe></div>
+      <div class="window"><iframe data-src="../prototype/?shot=handover&v=2026-12-07q" title="Handing a thread to Noa" tabindex="-1"></iframe></div>
     </section>
 
     <section class="slide s-fig">
@@ -498,7 +535,7 @@
         <h2>Freedom is earned, rule by rule.</h2>
         <p class="lead">Each rule shows its record. The agent asks for more, or less.</p>
       </div>
-      <div class="window"><iframe data-src="../prototype/?shot=rules&v=2026-12-07p" title="How the agent decides" tabindex="-1"></iframe></div>
+      <div class="window"><iframe data-src="../prototype/?shot=rules&v=2026-12-07q" title="How the agent decides" tabindex="-1"></iframe></div>
     </section>
 
     <!-- 12: outside Planned -->
