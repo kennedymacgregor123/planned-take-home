@@ -1669,3 +1669,9 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .draft-tag { display: inline-flex; align-items: center; gap: 5px; height: 22px; margin-left: 10px; padding: 0 8px; border: 0; border-radius: 11px; background: rgba(17,24,39,.05); font: inherit; font-size: 12px; font-weight: 500; color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
 .draft-tag .ic { width: 12px; height: 12px; }
 .draft-tag:hover { background: rgba(17,24,39,.08); color: var(--text-primary); }
+
+/* Draft mode: a soft strip under the tabs */
+.draft-strip { display: flex; align-items: center; gap: 8px; margin: 0 12px 6px; padding: 8px 12px; border-radius: 8px; background: rgba(17,24,39,.035); font-size: 12.5px; color: var(--text-subtle); }
+.draft-strip > .ic { width: 14px; height: 14px; flex: none; color: var(--text-secondary); }
+.draft-strip b { font-weight: 500; color: var(--text-primary); margin-right: 2px; }
+.draft-strip .link-btn { margin-left: auto; font-size: 12.5px; }
