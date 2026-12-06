@@ -1727,3 +1727,4 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .row.on, .row.on:hover { background: rgba(17,24,39,.06); }
 .row.on, .row.on:hover { background: var(--bg-medium); } /* same grey as the selected nav item */
 .row:not(.on):hover { background: rgba(17,24,39,.02); }
+.row:not(.on):hover { background: var(--bg-medium); } /* same as nav hover */
