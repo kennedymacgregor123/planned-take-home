@@ -504,6 +504,7 @@ function list() {
     <div class="list-head">
       <div class="list-title-row">
         <div class="list-title"><span class="title-ic">${icon("inbox")}</span>Inbox</div>
+        ${state.holdAll && state.q === null ? `<button class="draft-tag" data-draftmode="1" title="Nothing sends without you">${icon("pencil")}Draft mode</button>` : ""}
         ${state.q === null
           ? `<span class="grow-sp"></span><button class="filter-btn" data-search="open" title="Search">${icon("search")}</button>`
           : `<label class="search ${state.searchOpening ? "opening" : ""}">${icon("search")}<input data-q value="${esc(state.q)}" placeholder="Search"><button data-search="close" title="Close search">${icon("x")}</button></label>`}
@@ -513,7 +514,6 @@ function list() {
         </div>
         <button class="filter-btn ${state.settings ? "set" : ""}" data-settings="toggle" title="How the agent works">${icon("settings")}</button>
       </div>
-      ${state.holdAll ? `<button class="draft-banner" data-draftmode="1">${icon("pencil")}<b>Draft mode</b><span>Nothing sends without you</span>${icon("chevright")}</button>` : ""}
       <div class="views">${Object.entries(VIEWS).map(([k, [l, n]]) => `<button class="pill ${state.view === k ? "on" : ""}" data-view="${k}">${l} <span class="n">${n}</span></button>`).join("")}</div>
       ${active.length ? `<div class="chips">${active.map(([k, o]) => `<button class="chip" data-remove="${k}" title="Remove ${esc(o.name)}"><span class="mi-ic">${mark(o)}</span><span class="chip-x">${icon("x")}</span><span class="chip-label">${esc(o.short || o.name)}</span></button>`).join("")}</div>` : ""}
     </div>

@@ -1664,3 +1664,8 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .draft-banner:hover { border-color: #d9dce0; }
 .card.draft { background: transparent; border: 1px dashed #cfd3d9; box-shadow: none; }
 .row-draft { color: var(--text-secondary); }
+
+/* Draft mode: a quiet tag beside the Inbox title */
+.draft-tag { display: inline-flex; align-items: center; gap: 5px; height: 22px; margin-left: 10px; padding: 0 8px; border: 0; border-radius: 11px; background: rgba(17,24,39,.05); font: inherit; font-size: 12px; font-weight: 500; color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
+.draft-tag .ic { width: 12px; height: 12px; }
+.draft-tag:hover { background: rgba(17,24,39,.08); color: var(--text-primary); }
