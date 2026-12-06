@@ -1715,3 +1715,13 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 /* Draft mode banner: same colour as the list, white border, soft shadow */
 .test-banner.draft-strip { background: transparent; border: 2px solid #fff; padding: 7px 9px; border-radius: 12px; box-shadow: 0 4px 14px rgba(17,24,39,.05), 0 1px 3px rgba(17,24,39,.03); }
 .row.on { box-shadow: none; }
+.test-banner.draft-strip { border-width: 1px; padding: 8px 10px; }
+/* Glyph: a raised white disc with a top highlight, like the exit pill's icon */
+.draft-strip .ds-ic { width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--text-secondary);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(17,24,39,.05), 0 1px 2px rgba(17,24,39,.06); }
+.draft-strip .ds-ic .ic, .draft-strip .ds-ic svg { width: 14px; height: 14px; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.draft-strip:hover .ds-ic svg { transform: rotate(-12deg) translateY(-1px); } /* the pencil lifts, ready to write */
+@media (prefers-reduced-motion: reduce) { .draft-strip .ds-ic svg { transition: none; } }
+.row.on { background: rgba(17,24,39,.045); border-color: transparent; box-shadow: none; }
+.row:hover { background: rgba(17,24,39,.03); }
+.row.on, .row.on:hover { background: rgba(17,24,39,.06); }
