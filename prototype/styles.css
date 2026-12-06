@@ -1693,3 +1693,10 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .test-banner.draft-strip .btn { border: 0; background: transparent; }
 .test-banner.draft-strip .btn:hover { background: rgba(17,24,39,.05); }
 .test-banner.draft-strip { background: #fff; } /* white, like a selected row */
+
+/* Draft mode banner: soft tint, no border */
+.test-banner.draft-strip { background: rgba(17,24,39,.045); border: 0; box-shadow: none; }
+.draft-strip .ds-ic { background: transparent; }
+.test-banner.draft-strip .btn { background: #fff; border: 0; box-shadow: none; }
+.test-banner.draft-strip .btn:hover { background: #f4f5f7; }
+.test-banner.draft-strip { padding: 9px 11px; }
