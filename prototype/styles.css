@@ -1704,3 +1704,6 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .test-banner.draft-strip .btn { background: transparent; }
 .test-banner.draft-strip .btn:hover { background: rgba(17,24,39,.06); }
 .test-banner.draft-strip { border: 1px solid rgba(17,24,39,.07); padding: 8px 10px; }
+.test-banner.draft-strip { background: rgba(17,24,39,.04); }
+.test-banner.draft-strip .btn { background: #fff; border: 1px solid #d9dce0; box-shadow: none; }
+.test-banner.draft-strip .btn:hover { background: #f7f8f9; }
