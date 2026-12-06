@@ -26,7 +26,7 @@
     ITEMS.splice(0, ITEMS.length, ...s.ITEMS);
     Object.keys(KNOW).forEach((k) => (KNOW[k] = s.KNOW[k]));
   };
-  const live = () => { state.setup = null; state.settings = false; state.aiBar = false; state.view = "needs"; state.sel = "today"; };
+  const live = () => { state.holdAll = false; state.setup = null; state.settings = false; state.aiBar = false; state.view = "needs"; state.sel = "today"; };
   const $ = (sel) => () => document.querySelector(sel);
 
   // Each scene: the story line, the state it starts from when jumped to, and the clicks that tell it
@@ -47,7 +47,7 @@
       clicks: [$(".test-idea"), $('[data-testrate$=":good"]'), $('[data-test="close"]')],
     },
     {
-      text: "Switched on, it sorts new emails. Only the ones that need a person come to Sam.",
+      text: "Switched on, it starts in draft mode. It sorts new emails and drafts replies, but nothing goes out until Sam sends it.",
       go() { state.setup = "guide"; state.inboxConnected = true; state.docsAdded = true; state.guideStage = "live"; state.settings = true; },
       clicks: [$('.setup-empty [data-guide="live"]')],
       ready: () => !state.revealing, // let the inbox finish sorting before moving on
@@ -132,7 +132,8 @@
         await tap('.setup-empty [data-guide="live"]', 400);
         await until(() => !state.revealing, 20000); await sleep(1200);
       },
-      async () => { // a handoff says why
+      async () => { // a handoff says why (a few weeks in: draft mode is off)
+        if (state.holdAll) { state.holdAll = false; render(); await sleep(300); }
         await tap('[data-sel="a1"]', 3200);
         await tap('[data-send="a1"]', 1800);
       },
@@ -159,7 +160,7 @@
     const prep = (i) => {
       restore();
       if (i === 0) return;
-      Object.assign(state, { setup: null, settings: false, test: null, aiBar: false, live: true, inboxConnected: true, docsAdded: true, guideStage: "live", revealing: false, reveal: ITEMS.length, view: "needs", sel: null });
+      Object.assign(state, { holdAll: false, setup: null, settings: false, test: null, aiBar: false, live: true, inboxConnected: true, docsAdded: true, guideStage: "live", revealing: false, reveal: ITEMS.length, view: "needs", sel: null });
       render();
     };
     (async () => {

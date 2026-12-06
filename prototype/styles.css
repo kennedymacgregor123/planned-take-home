@@ -1652,3 +1652,15 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .ev-btn .ic { width: 12px; height: 12px; }
 .ev-wrap .topic-menu { top: 26px; min-width: 230px; }
 .menu-note { max-width: 230px; padding: 8px 10px 4px; margin-top: 4px; border-top: 1px solid var(--border-subtle); font-size: 12px; line-height: 1.4; color: var(--text-subtle); white-space: normal; }
+
+/* Draft mode */
+.draft-row { width: 100%; text-align: left; cursor: pointer; }
+.draft-row .switch { margin-left: auto; }
+.draft-banner { display: flex; align-items: center; gap: 6px; width: 100%; margin: 10px 0 2px; padding: 7px 10px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-low, #fff); font: inherit; font-size: 12.5px; color: var(--text-secondary); cursor: pointer; text-align: left; }
+.draft-banner b { font-weight: 500; color: var(--text-primary); }
+.draft-banner > span { color: var(--text-subtle); }
+.draft-banner .ic { width: 14px; height: 14px; flex: none; color: var(--text-secondary); }
+.draft-banner .ic:last-child { margin-left: auto; color: var(--text-subtle); }
+.draft-banner:hover { border-color: #d9dce0; }
+.card.draft { background: transparent; border: 1px dashed #cfd3d9; box-shadow: none; }
+.row-draft { color: var(--text-secondary); }

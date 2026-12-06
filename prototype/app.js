@@ -45,6 +45,7 @@ const ICON = {
   inbox: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
   panel: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',
   chevdown: '<path d="m6 9 6 6 6-6"/>',
+  chevright: '<path d="m9 6 6 6-6 6"/>',
   chevron: '<path d="m9 18 6-6-6-6"/>',
   more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
   sparkle: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
@@ -428,7 +429,7 @@ function preview(c) {
   const last = c.messages[c.messages.length - 1];
   // skip the greeting line so the preview shows what the email is about
   const text = last.body.replace(/^(hi|hello|hey|dear)\b[^\n]*\n+/i, "").replace(/\s+/g, " ");
-  return (last.out ? (last.from === "You" ? "You: " : "Agent: ") : "") + text;
+  return (last.out ? (last.from === "You" || last.approved ? "You: " : drafting(c) ? "Draft: " : "Agent: ") : "") + text;
 }
 
 // Row time from the latest message: today as a 24-hour clock time (ISO 8601), then "Yesterday", then the day
@@ -458,7 +459,7 @@ function row(c) {
       ${face(c)}
       <span class="row-body">
         <span class="row-top"><span class="row-name">${esc(c.title)}</span>${state.view === "needs" && c.needs && c.dueShort ? `<span class="row-time due ${c.dueSoon ? "soon" : ""}">${esc(c.dueShort)}</span>` : `<span class="row-time">${esc(rowTime(c))}</span>`}</span>
-        <span class="row-line2">${c.waiting && !c.needs ? `<span class="row-text row-waiting">Waiting on ${esc(c.waiting.on)}</span>` : `<span class="row-text">${esc(c.needs && c.why ? c.why : preview(c))}</span>`}${state.settled === c.id && state.view === "needs" ? `<span class="row-meta">${icon("check")}${c.sentByYou ? "Sent" : "Done"}</span>` : ""}${state.checked[c.id] && state.settled !== c.id ? `<span class="row-meta">${state.checked[c.id] === "corrected" ? "Corrected" : "Checked"}</span>` : ""}${state.view !== "needs" ? ownerTag(c) : ""}</span>
+        <span class="row-line2">${c.waiting && !c.needs ? `<span class="row-text row-waiting">Waiting on ${esc(c.waiting.on)}</span>` : `<span class="row-text">${esc(c.needs && c.why ? c.why : preview(c))}</span>`}${state.settled === c.id && state.view === "needs" ? `<span class="row-meta">${icon("check")}${c.sentByYou ? "Sent" : "Done"}</span>` : ""}${state.checked[c.id] && state.settled !== c.id ? `<span class="row-meta">${state.checked[c.id] === "corrected" ? "Corrected" : "Checked"}</span>` : ""}${drafting(c) ? `<span class="row-meta row-draft">Draft</span>` : state.view !== "needs" ? ownerTag(c) : ""}</span>
       </span>
     </button>`;
 }
@@ -468,7 +469,7 @@ const mark = (o) => (o.who ? who(o.who) : o.swatch ? `<span class="mi-swatch" st
 
 function setupStatus() {
   const ready = ["test", "live"].includes(state.guideStage);
-  if (ready) return `<div class="list-empty setup-empty"><span class="agent-orb look-right"></span><b>Ready to start</b>Your agent is set up but switched off. Start it when you're happy.<button class="btn btn-primary" data-guide="live">Start handling emails</button><button class="link-btn" data-setup="start">Back to setup</button></div>`;
+  if (ready) return `<div class="list-empty setup-empty"><span class="agent-orb look-right"></span><b>Ready to start</b>Your agent starts in draft mode, so nothing goes out until you send it.<button class="btn btn-primary" data-guide="live">Start in draft mode</button><button class="link-btn" data-setup="start">Back to setup</button></div>`;
   if (state.inboxConnected) return `<div class="list-empty setup-empty"><span class="agent-orb look-right"></span><b>Inbox connected</b>events@tidewater.co is connected. Finish setup and your agent will start on new emails.<button class="btn btn-outline" data-setup="start">Continue setup</button></div>`;
   const ghost = [[58, 80], [44, 66], [52, 74], [38, 70], [48, 62], [56, 78], [42, 68]].map(([t, p]) => `<div class="ghost-row"><span class="g-pic"></span><span class="g-lines"><span class="g-top"><span style="width:${t}%"></span><span class="g-time"></span></span><span style="width:${p}%"></span></span></div>`).join("");
   return `<div class="ghost-wrap"><div class="ghost-list">${ghost}</div><div class="ghost-note"><span class="g-icon">${icon("inbox")}</span><b>No emails yet</b><span>Your event emails show up here once your agent is set up.</span></div></div>`;
@@ -512,6 +513,7 @@ function list() {
         </div>
         <button class="filter-btn ${state.settings ? "set" : ""}" data-settings="toggle" title="How the agent works">${icon("settings")}</button>
       </div>
+      ${state.holdAll ? `<button class="draft-banner" data-draftmode="1">${icon("pencil")}<b>Draft mode</b><span>Nothing sends without you</span>${icon("chevright")}</button>` : ""}
       <div class="views">${Object.entries(VIEWS).map(([k, [l, n]]) => `<button class="pill ${state.view === k ? "on" : ""}" data-view="${k}">${l} <span class="n">${n}</span></button>`).join("")}</div>
       ${active.length ? `<div class="chips">${active.map(([k, o]) => `<button class="chip" data-remove="${k}" title="Remove ${esc(o.name)}"><span class="mi-ic">${mark(o)}</span><span class="chip-x">${icon("x")}</span><span class="chip-label">${esc(o.short || o.name)}</span></button>`).join("")}</div>` : ""}
     </div>
@@ -519,16 +521,19 @@ function list() {
   </section>`;
 }
 
-function message(m) {
+// Draft mode: a reply the agent would have sent waits for you instead
+const drafting = (c) => state.holdAll && !state.setup && !c.needs && !c.sentByYou && !c.waiting && !c.delegated && c.kind !== "notice" && c.messages.some((m) => m.out && m.from !== "You");
+const lastAgentIdx = (c) => { for (let i = c.messages.length - 1; i >= 0; i--) if (c.messages[i].out && c.messages[i].from !== "You") return i; return -1; };
+function message(m, draft) {
   return `
   <div class="msg ${m.out ? "out" : ""}">
     ${(m.out && m.from !== "You") || m.agent ? `<span class="avatar agent-orb ${m.out ? "look-left" : "look-right"}" title="Planned agent"></span>` : `<span class="avatar face-pic">${senderPic(m.from.split(",")[0].trim())}</span>`}
-    <div class="card">
+    <div class="card ${draft ? "draft" : ""}">
       ${m.out ? "" : `<div class="card-from">${esc(m.from)}</div><div class="card-to">${m.private ? esc(m.note || "Only you can see this") : `to ${esc(m.to)}`}</div><hr>`}
       <div class="card-body">${esc(m.body)}</div>
       ${m.why ? `<div class="card-why">${esc(m.why)}</div>` : ""}
       ${m.attach ? `<div class="attach">${m.attach.map((f) => `<span class="file">${icon("file")}${esc(f)}</span>`).join("")}</div>` : ""}
-      ${m.private ? "" : m.meta ? `<div class="card-meta">${icon("flask")}<span>${esc(m.meta)}</span></div>` : `<div class="card-meta">${icon("mail")}${m.out ? `<span>${m.from === "You" ? "Sent by you" : "Sent by the agent"}</span>` : ""}<span>${esc(m.time)}</span></div>`}
+      ${m.private ? "" : m.meta ? `<div class="card-meta">${icon("flask")}<span>${esc(m.meta)}</span></div>` : `<div class="card-meta">${icon("mail")}${draft ? `<span>Draft, not sent</span>` : m.out ? `<span>${m.from === "You" ? "Sent by you" : m.approved ? "Drafted by the agent, sent by you" : "Sent by the agent"}</span>` : ""}${draft ? "" : `<span>${esc(m.time)}</span>`}</div>`}
     </div>
   </div>`;
 }
@@ -579,7 +584,7 @@ function todayRow() {
       ${agentFace}
       <span class="row-body">
         <span class="row-top"><span class="row-name">Today so far</span><span class="row-time">10:30</span></span>
-        <span class="row-text">${state.live ? `The agent just started. ${needs().length} need you.` : `The agent handled ${handledToday()}. ${needs().length} need you.`}</span>
+        <span class="row-text">${state.holdAll ? `${ITEMS.filter(drafting).length} drafts ready. ${needs().length} need you.` : state.live ? `The agent just started. ${needs().length} need you.` : `The agent handled ${handledToday()}. ${needs().length} need you.`}</span>
       </span>
     </button>`;
 }
@@ -826,6 +831,7 @@ function guideSay(lines, replies = []) {
 function openSetupTest() { state.test = "done"; state.testMode = "email"; state.guideStage = "live"; state.aiBar = false; state.guideReplies = []; setTimeout(() => document.querySelector("[data-testmsg]")?.focus()); }
 function goLive() {
   state.setup = null; state.settings = false; state.test = null; state.aiBar = false; state.view = "all"; state.sel = null; state.live = true;
+  state.holdAll = true; // start in draft mode: every reply waits for you
   state.revealing = true; state.reveal = 0;
   const tick = () => {
     state.reveal++;
@@ -955,7 +961,7 @@ function askAgent(v) {
   const topicFor = (re) => state.topics.find((x) => re.test(x.name.toLowerCase()));
   const say = (x) => x.where === "agent" ? "I handle those on my own" : `I draft a reply and send it to ${x.where === "me" ? "you" : OWNER_NAME[x.where]}`;
   const k = KNOW.fw, docs = k.docs.map(([, n]) => n), gaps = k.gaps.map(([, n]) => n.toLowerCase());
-  if (state.holdAll && /send|own|handle|rule/.test(t)) return "Right now nothing goes out on its own. All emails is set to Send everything to Sam, so every reply waits for you.";
+  if (state.holdAll && /send|own|handle|rule/.test(t)) return "Right now I'm in draft mode, so nothing goes out on its own. Every reply waits for you to send it.";
   if (/refund/.test(t)) { const l = limitFor(/refund/); return `${l ? say(l).replace("those", "refunds") : "I handle refunds on my own"}. I can make the refund in Payments, but only once it's approved. Your Refund policy is where my answers about who qualifies come from.`; }
   if (/pay|invoice|deposit|\$/.test(t)) { const l = limitFor(/payment/); return `I can pay approved invoices. ${l ? `${l.name} go to ${OWNER_NAME[l.where] || "Sam"} first` : "There's no limit set right now"}, so a $2,150 deposit waits for a person.`; }
   if (/contract/.test(t)) return "I can read your signed supplier agreements but not change them. Any change to a contract comes to you with the new terms side by side.";
@@ -1003,7 +1009,7 @@ function chatHead() {
 }
 function chatMsg(m, fresh) {
   const inner = m.card === "inbox" ? `<div class="guide-card"><span class="gc-ic">${icon("mail")}</span><span class="gc-text"><span class="gc-title">${state.inboxConnected ? "Events inbox connected" : "Your events inbox"}</span><span class="gc-sub">events@tidewater.co</span></span>${state.inboxConnected ? `<span class="gc-done">${icon("check")}</span>` : `<button class="btn btn-primary" data-guide="connect">Connect</button>`}</div>`
-    : m.card === "live" ? `<div class="guide-card"><span class="gc-ic">${icon("inbox")}</span><span class="gc-text"><span class="gc-title">Start handling emails</span><span class="gc-sub">Only new emails from now on</span></span><button class="btn btn-primary" data-guide="live">Start</button></div>`
+    : m.card === "live" ? `<div class="guide-card"><span class="gc-ic">${icon("inbox")}</span><span class="gc-text"><span class="gc-title">Start in draft mode</span><span class="gc-sub">I'll draft replies to new emails. Nothing goes out until you send it.</span></span><button class="btn btn-primary" data-guide="live">Start</button></div>`
     : m.card ? `<div class="guide-card"><span class="gc-ic">${icon("flask")}</span><span class="gc-text"><span class="gc-title">Test the agent</span><span class="gc-sub">Nothing gets sent</span></span><button class="btn btn-primary" data-guide="test">Open</button></div>`
     : m.files ? `<div class="ai-msg you files">${m.files.map((x) => `<span class="file">${icon("file")}${esc(x)}</span>`).join("")}</div>`
     : `<div class="ai-msg ${m.you ? "you" : ""}">${esc(m.text)}</div>`;
@@ -1080,6 +1086,18 @@ const RECORD = {
   sg1: "12 of its drafts sent as is, none changed",
 };
 // One switch over all the rules: follow them, or send everything to you for now
+// Draft mode: the switch that decides whether anything goes out on its own
+function draftCard() {
+  const on = state.holdAll;
+  return `<div class="set-group">
+        <div class="set-title">Draft mode</div>
+        <div class="set-help">Try me on real emails before anything goes out.</div>
+        <div class="set-card rules-card"><button class="rule-row draft-row ${state.flash === "hold" ? "flash" : ""}" data-holdall="${on ? "off" : "on"}" role="switch" aria-checked="${on}">
+          <span class="rr-text"><span class="rr-title">Draft every reply</span><span class="rr-sub">${on ? "On. Nothing goes out until you send it. Turn it off and the rules below take over." : "Off. Only what the rules below allow goes out on its own."}</span></span>
+          <span class="switch ${on ? "on" : ""}"></span>
+        </button></div>
+      </div>`;
+}
 function holdRow() {
   const on = state.holdAll;
   const item = (v, label, pic) => `<button class="menu-item" data-holdall="${v}"><span class="mi-ic">${pic}</span><span>${label}</span>${(v === "on") === on ? icon("check") : '<span style="width:14px"></span>'}</button>`;
@@ -1273,12 +1291,13 @@ function settingsDetail() {
         <div class="set-help">I draft these and send them to a person, whatever the rules say.</div>
         ${ghostCard("list", "No instructions yet", "After tools, we'll agree in the chat on what always comes to you first.")}
       </div>` : `
+      ${draftCard()}
       ${state.suggestions.length && !state.setup ? `<div class="set-group"><div class="set-title">Suggested</div><div class="set-help">Based on how you've handled things so far.</div><div class="sg-list">${state.suggestions.map(suggestionCard).join("")}</div></div>` : ""}
       ${limitGroup("Always ask first", "I draft these and send them to a person, whatever the rules say.", state.limits, "person")}
       <div class="set-group">
         <div class="set-title">Rules</div>
+        ${state.holdAll ? '<div class="set-help">On hold while draft mode is on.</div>' : ""}
         <div class="set-card rules-card ${state.holdAll ? "held" : ""}">
-          ${holdRow()}
           ${(state.showAll ? state.topics : state.topics.slice(0, RULES_SHOWN)).map(ruleRow).join("")}
           ${nr ? `<div class="rule-row adding"><div class="add-line1"><input class="rr-input" data-newrule="1" value="${esc(nr.name)}" placeholder="What's it about? Like “Parking”">${actionBtn("new", nr.where)}</div><div class="add-line2"><button class="btn btn-ghost" data-cancelrule="1">Cancel</button><button class="btn btn-primary" data-saverule="1">Add</button></div></div>`
                : `<button class="rule-row add" data-addrule="1">${icon("plus")}<span>Add a rule</span></button>`}
@@ -1514,6 +1533,10 @@ function detail() {
       <button class="btn btn-ghost" data-takeover="${c.id}">Take over</button>
       <button class="btn btn-primary" data-followup="${c.id}">Follow up now</button>
     </div></div>`;
+  else if (drafting(c)) foot = `<div class="handled-foot"><div class="handled-bar plan">
+      <span class="note">${icon("pencil")}<b>Draft ready</b><span>Draft mode is on, so nothing has been sent.</span></span>
+      <button class="btn btn-primary" data-senddraft="${c.id}">Send</button>
+    </div></div>`;
   else if (c.kind === "notice" && !c.sentByYou) foot = `<div class="handled-foot"><div class="handled-bar">
       <span class="note">${icon("check")}<b>For your information</b></span>
     </div></div>`;
@@ -1546,7 +1569,7 @@ function detail() {
   return `
   <section class="thread">
     ${head(c)}
-    <div class="messages">${handoverNote(c)}${c.messages.map(message).join("")}${noteFor(c)}${learnFor(c)}</div>
+    <div class="messages">${handoverNote(c)}${c.messages.map((m, i) => message(m, drafting(c) && i === lastAgentIdx(c))).join("")}${noteFor(c)}${learnFor(c)}</div>
     ${foot}
   </section>`;
 }
@@ -1634,7 +1657,7 @@ function nextBtn(c) {
 
 // ------------------------------------------------------------------ events
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-inbev],[data-docadd],[data-reply],[data-unreply],[data-sendmore],[data-todaydismiss],[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
+  const t = e.target.closest("[data-senddraft],[data-draftmode],[data-inbev],[data-docadd],[data-reply],[data-unreply],[data-sendmore],[data-todaydismiss],[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
   if (!t) { if (state.menu || state.more || state.topicMenu) { state.menu = null; state.more = false; state.topicMenu = null; render(); } return; }
   if (!t.dataset.topic && !t.dataset.move) state.topicMenu = null;
   { const d = t.dataset; if ((d.sel && d.sel !== state.settled) || d.view || d.go || d.find || d.pulse) state.settled = null; } // moving on lets a finished thread leave Needs you
@@ -1680,6 +1703,11 @@ document.addEventListener("click", (e) => {
     c.delegated = ho.to; c.owner = ho.to; c.needs = false; c.handover = ho.text.trim(); c.time = "now";
     state.handover = null;
   }
+  if (d.senddraft) {
+    const c = ITEMS.find((x) => x.id === d.senddraft), m = c.messages[lastAgentIdx(c)];
+    m.approved = true; m.time = "Just now"; c.sentByYou = true; c.how = "Sent just now"; c.owner = "me"; c.time = "now";
+  }
+  if (d.draftmode) { state.settings = true; state.briefTab = "decide"; state.flash = "hold"; }
   if (d.holdall) { state.holdAll = d.holdall === "on"; state.flash = state.holdAll ? "hold" : null; }
   if (d.stoplike) state.stopLike[d.stoplike] = !state.stopLike[d.stoplike];
   if (d.next) {
