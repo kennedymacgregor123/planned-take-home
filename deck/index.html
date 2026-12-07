@@ -256,6 +256,15 @@
 
     /* scoping: three columns of vertical scopes */
     .s-fill > .scopes { margin-top: auto !important; margin-bottom: auto; }
+    /* assumptions: two columns, what I assumed and what changes if it's wrong */
+    .s-fill > .assume { margin-top: auto; margin-bottom: auto; }
+    .assume { background: var(--bg-low); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 8px 32px; }
+    .assume .ah, .assume .ar { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; }
+    .assume .ah { padding: 18px 0 12px; font-size: 18px; color: var(--text-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .assume .ar { padding: 18px 0; border-bottom: 1px solid var(--border-subtle); align-items: baseline; }
+    .assume .ar:last-child { border-bottom: 0; }
+    .assume .ar b { font-size: 24px; font-weight: 500; }
+    .assume .ar span { font-size: 22px; line-height: 1.4; color: var(--text-secondary); }
     .scopes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
     .sc-col { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 16px; border: 1px dashed #cfd3d9; }
     .sc-col.must { border: 1px solid var(--border-subtle); background: var(--bg-low); box-shadow: 0 1px 2px rgba(17,24,39,.05); }
@@ -575,6 +584,21 @@
         <div class="tile"><span class="glyph">↑</span><b>Drafts sent unchanged</b><p>Per rule. The first trust signal</p></div>
         <div class="tile"><span class="glyph">↓</span><b>Repeat corrections</b><p>The same mistake shouldn't come back</p></div>
         <div class="tile"><span class="glyph">↑</span><b>Rules loosened</b><p>Planners giving the agent more freedom</p></div>
+      </div>
+    </section>
+
+    <!-- assumptions: what the design rests on, and what changes if each is wrong -->
+    <section class="slide s-fill">
+      <div class="kicker">Assumptions</div>
+      <h2>What I took as true, and what changes if I'm wrong.</h2>
+      <div class="assume">
+        <div class="ah"><span>I assumed</span><span>If I'm wrong</span></div>
+        <div class="ar"><b>Planners already work in email.</b><span>Chat or WhatsApp plug into the same rows.</span></div>
+        <div class="ar"><b>They won't trust it on day one.</b><span>Draft mode becomes optional, and freedom comes sooner.</span></div>
+        <div class="ar"><b>Most emails are routine. Few need a person.</b><span>Needs you floods, and the rules need to be finer.</span></div>
+        <div class="ar"><b>Each event has docs to brief from.</b><span>Setup leans on Gaps. It asks instead of reads.</span></div>
+        <div class="ar"><b>Rules in plain words are enough.</b><span>Conditions go inside a rule, not into a rule builder.</span></div>
+        <div class="ar"><b>Teams share inboxes and hand over.</b><span>The handover becomes a nice-to-have, not a scope.</span></div>
       </div>
     </section>
 
