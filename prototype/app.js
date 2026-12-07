@@ -881,6 +881,21 @@ function revealStep() {
   const bar = v.querySelector(".reveal-bar"); bar.classList.remove("wait");
   bar.querySelector("span").style.width = Math.round((n / total) * 100) + "%";
 }
+// Nothing open: say where things stand and offer the next email, instead of "pick something"
+function nothingOpen() {
+  const items = visible().filter((x) => x.id !== "today"), first = items[0], n = items.length, needsView = state.view === "needs";
+  const title = !n ? (needsView ? "You're all caught up" : "Nothing here") : needsView ? `${n} email${n > 1 ? "s" : ""} need${n > 1 ? "" : "s"} you` : `${n} email${n > 1 ? "s" : ""}`;
+  const sub = !n ? (needsView ? "The agent will bring you anything new." : "Try another view or filter.") : needsView ? "Start with the one at the top." : "Open one to see what the agent did.";
+  return `
+  <section class="thread">
+    <div class="messages"><div class="test-empty nothing-open">
+      <span class="agent-orb look-right alive"></span>
+      <div class="setup-title">${title}</div>
+      <div class="empty-sub">${sub}</div>
+      ${first ? `<button class="btn btn-outline" data-sel="${first.id}">Open it</button>` : ""}
+    </div></div>
+  </section>`;
+}
 function revealDetail() {
   const n = state.reveal, total = ITEMS.length, need = live().filter((c) => c.needs).length;
   return `
@@ -1542,7 +1557,7 @@ function detail() {
   if (state.revealing) return revealDetail();
   if (state.sel === "today") return todayDetail();
   const c = ITEMS.find((x) => x.id === state.sel);
-  if (!c) return `<section class="thread"><div class="empty"><b>Nothing selected</b>Pick something on the left.</div></section>`;
+  if (!c) return nothingOpen();
   let foot;
   const ho = state.handover && state.handover.id === c.id ? state.handover : null;
   if (ho) foot = `<div class="composer-wrap"><div class="composer handover-compose">

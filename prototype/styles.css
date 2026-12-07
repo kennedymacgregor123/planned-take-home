@@ -1749,3 +1749,4 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 /* The draft banner slides in once, when draft mode turns on, not on every re-render */
 .test-banner.draft-strip { animation: none; }
 .test-banner.draft-strip.appear { animation: slidein .18s ease-out; }
+.nothing-open .btn { margin-top: 14px; }
