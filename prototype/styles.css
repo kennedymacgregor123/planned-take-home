@@ -1750,6 +1750,6 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .test-banner.draft-strip { animation: none; }
 .test-banner.draft-strip.appear { animation: slidein .18s ease-out; }
 .nothing-open .btn { margin-top: 14px; }
-/* A locked rule: says plainly that it never moves to the agent */
-.rr-lock { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 12.5px; color: var(--text-secondary); }
-.rr-lock .ic, .rr-lock svg { width: 12px; height: 12px; flex: none; color: var(--text-subtle); }
+.menu-item.menu-locked { cursor: default; color: var(--text-subtle); }
+.menu-item.menu-locked:hover { background: none; }
+.menu-item.menu-locked .ic, .menu-item.menu-locked > svg { width: 14px; height: 14px; color: var(--text-subtle); }

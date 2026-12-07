@@ -69,7 +69,7 @@
       clicks: [$('[data-sel="s1"]'), $(".thread-head [data-more]"), $('[data-delegate="s1:Noa"]'), $("[data-hosend]")],
     },
     {
-      text: "Trust is earned. Each rule shows its record, and the agent asks for more freedom, or less.",
+      text: "Trust is earned. The agent asks for more freedom, or less, and shows you why.",
       go() { live(); },
       clicks: [$('[data-settings="toggle"]'), $('[data-brief="decide"]'), $('[data-suggest="sg1:yes"]')],
     },
