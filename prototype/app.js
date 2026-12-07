@@ -1774,7 +1774,7 @@ document.addEventListener("click", (e) => {
     if (c.waiting) c.waiting = { ...c.waiting, since: "just now" };
     m.approved = true; m.time = "Just now"; c.sentByYou = true; c.how = "Sent just now"; c.owner = "me"; c.time = "now";
   }
-  if (d.draftmode) { state.settings = true; state.briefTab = "decide"; state.flash = "hold"; }
+  if (d.draftmode) { state.settings = true; state.test = null; state.aiBar = false; state.newRule = null; state.topicMenu = null; state.briefTab = "decide"; state.flash = "hold"; setTimeout(() => document.querySelector(".draft-row")?.scrollIntoView({ block: "center" })); } // always lands on the draft mode switch in Instructions
   if (d.holdall) { state.holdAll = d.holdall === "on"; state.flash = state.holdAll ? "hold" : null; }
   if (d.stoplike) state.stopLike[d.stoplike] = !state.stopLike[d.stoplike];
   if (d.next) {
