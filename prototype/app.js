@@ -516,7 +516,7 @@ function list() {
       <div class="views">${Object.entries(VIEWS).map(([k, [l, n]]) => `<button class="pill ${state.view === k ? "on" : ""}" data-view="${k}">${l} <span class="n">${n}</span></button>`).join("")}</div>
       ${active.length ? `<div class="chips">${active.map(([k, o]) => `<button class="chip" data-remove="${k}" title="Remove ${esc(o.name)}"><span class="mi-ic">${mark(o)}</span><span class="chip-x">${icon("x")}</span><span class="chip-label">${esc(o.short || o.name)}</span></button>`).join("")}</div>` : ""}
     </div>
-    ${state.holdAll ? `<div class="test-banner draft-strip"><span class="ds-ic">${icon("pencil")}</span><span class="ds-text"><b>Draft mode</b><span>Nothing sends without you</span></span><button class="btn btn-outline" data-draftmode="1">Change</button></div>` : ""}
+    ${state.holdAll ? `<div class="test-banner draft-strip ${document.querySelector(".draft-strip") ? "" : "appear"}"><span class="ds-ic">${icon("pencil")}</span><span class="ds-text"><b>Draft mode</b><span>Nothing sends without you</span></span><button class="btn btn-outline" data-draftmode="1">Change</button></div>` : ""}
     <div class="rows">${showToday() ? todayRow() : ""}${items.map(row).join("") || `<div class="list-empty">${state.view === "needs" ? (state.q ? "Nothing matches your search." : "Nothing needs you here.") : state.view === "progress" ? "Nothing in progress." : "Nothing here yet."}</div>`}</div>
   </section>`;
 }
@@ -857,7 +857,24 @@ function goLive() {
 function revealStep() {
   const l = document.querySelector(".list"), v = document.querySelector(".reveal-view");
   if (!l || !v) return render();
-  l.outerHTML = list();
+  // Swap only the counts and the rows, so the header and the draft banner stay put instead of re-animating
+  const t = document.createElement("div"); t.innerHTML = list();
+  l.querySelector(".views").outerHTML = t.querySelector(".views").outerHTML;
+  // Insert only the newly sorted rows; rows already shown keep their element, so their fade-in finishes
+  const oldRows = l.querySelector(".rows"), newRows = t.querySelector(".rows"), fresh = [...newRows.querySelectorAll(":scope > [data-sel]")];
+  if (!fresh.length) oldRows.outerHTML = newRows.outerHTML;
+  else {
+    oldRows.querySelectorAll(":scope > :not([data-sel])").forEach((e) => e.remove());
+    const ids = new Set(fresh.map((n) => n.dataset.sel));
+    oldRows.querySelectorAll(":scope > [data-sel]").forEach((o) => { if (!ids.has(o.dataset.sel)) o.remove(); });
+    let prev = null;
+    fresh.forEach((n) => {
+      const o = oldRows.querySelector(`:scope > [data-sel="${n.dataset.sel}"]`);
+      if (o) { prev = o; return; }
+      if (prev) prev.after(n); else oldRows.prepend(n);
+      prev = n;
+    });
+  }
   const n = state.reveal, total = ITEMS.length, need = live().filter((c) => c.needs).length;
   v.querySelector(".setup-title").textContent = "Sorting your inbox";
   v.querySelector(".empty-sub").textContent = `${n} of ${total} new emails sorted. ${need} need you so far.`;
@@ -1577,9 +1594,9 @@ function detail() {
       ${state.checked[c.id] || state.settled === c.id ? "" : `<button class="btn btn-primary" data-check="${c.id}">Looks right</button>`}${nextBtn(c)}
     </div></div>`;
   return `
-  <section class="thread">
+  <section class="thread ${drafting(c) && c.messages.length === 1 ? "fresh-draft" : ""}">
     ${head(c)}
-    <div class="messages">${drafting(c) && c.messages.length === 1 ? `<div class="draft-empty">${icon("pencil")}<b>Nothing sent yet</b><span>I drafted this email for you. Read it, edit it, and send it when it looks right.</span></div>` : ""}${handoverNote(c)}${c.messages.filter((m, i) => !(drafting(c) && i === lastAgentIdx(c))).map((m) => message(m)).join("")}${noteFor(c)}${learnFor(c)}</div>
+    <div class="messages">${handoverNote(c)}${c.messages.filter((m, i) => !(drafting(c) && i === lastAgentIdx(c))).map((m) => message(m)).join("")}${noteFor(c)}${learnFor(c)}</div>
     ${foot}
   </section>`;
 }
