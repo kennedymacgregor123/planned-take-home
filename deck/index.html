@@ -157,8 +157,9 @@
     .fc-card .orb { width: 22px; height: 22px; }
     .fc-card img.me { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
     .fc-out { display: flex; flex-direction: column; gap: 16px; }
-    .fc-arrow { position: relative; width: 64px; height: 2px; background: #cfd3d9; flex: none; }
-    .fc-arrow::after { content: ""; position: absolute; right: -1px; top: -5px; width: 10px; height: 10px; border-top: 2px solid #cfd3d9; border-right: 2px solid #cfd3d9; transform: rotate(45deg); }
+    .fc-arrow { position: relative; width: 44px; height: 2px; margin: 0 10px; background: #c4c9d0; flex: none; }
+    .fc-arrow::after { border-color: #c4c9d0 !important; }
+    .fc-arrow::after { content: ""; position: absolute; right: 0; top: -5px; width: 10px; height: 10px; border-top: 2px solid #cfd3d9; border-right: 2px solid #cfd3d9; transform: rotate(45deg); }
     .fc-agent { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 40px 32px 28px; border: 2px dashed #cfd3d9; border-radius: 24px; }
     .fc-name { font-size: 21px; font-weight: 500; }
     /* the hidden middle: readable for the audience, muted and dashed because the planner never gets it */
