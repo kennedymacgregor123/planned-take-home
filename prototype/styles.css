@@ -1742,10 +1742,6 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .inline-link { display: inline; text-align: inherit; } /* wraps like text, not a centred button */
 .inline-link:focus-visible { outline: 2px solid var(--accent, #2f6fed); outline-offset: 2px; border-radius: 3px; }
 
-/* A fresh draft has no thread yet: the draft is the page, like a compose window */
-.thread.fresh-draft .messages { flex: 0 0 auto; padding-bottom: 0; }
-.thread.fresh-draft .messages:empty { display: none; }
-.thread.fresh-draft .composer-wrap { margin-bottom: auto; padding-top: 24px; }
 /* The draft banner slides in once, when draft mode turns on, not on every re-render */
 .test-banner.draft-strip { animation: none; }
 .test-banner.draft-strip.appear { animation: slidein .18s ease-out; }

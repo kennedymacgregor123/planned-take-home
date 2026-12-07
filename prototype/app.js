@@ -1619,7 +1619,7 @@ function detail() {
       ${state.checked[c.id] || state.settled === c.id ? "" : `<button class="btn btn-primary" data-check="${c.id}">Looks right</button>`}${nextBtn(c)}
     </div></div>`;
   return `
-  <section class="thread ${drafting(c) && c.messages.length === 1 ? "fresh-draft" : ""}">
+  <section class="thread">
     ${head(c)}
     <div class="messages">${handoverNote(c)}${c.messages.filter((m, i) => !(drafting(c) && i === lastAgentIdx(c))).map((m) => message(m)).join("")}${noteFor(c)}${learnFor(c)}</div>
     ${foot}
