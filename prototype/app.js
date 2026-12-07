@@ -1192,6 +1192,17 @@ const LIMITS = {
 // The thread notes' "because …" link to the limit behind them
 const NOTE_LIMIT = { a1: "safety", a2: "refund", n1: "contracts", a3: "agenda", n2: "pay" };
 
+// Each doc: name, how much it's used, and a menu to remove it (with undo, in place)
+function docRows(ev, k) {
+  const rows = k.docs.map(([id, name, n]) => {
+    const mid = `doc:${ev}:${id}`;
+    const menu = state.topicMenu === mid ? `<div class="menu topic-menu"><button class="menu-item" data-docremove="${ev}:${id}"><span class="mi-ic">${icon("trash")}</span><span>Remove</span><span style="width:14px"></span></button></div>` : "";
+    return `<div class="rule-row doc-row ${state.flash === ev + ":" + id ? "flash" : ""}"><span class="doc-name">${icon("file")}<span class="rr-title">${esc(name)}</span></span><span class="doc-right"><span class="doc-used">${state.setup ? "Read" : n ? `Used in ${n} ${n === 1 ? "reply" : "replies"}` : "New"}</span><span class="tok-wrap"><button class="doc-more" data-topic="${mid}" title="More" aria-label="More for ${esc(name)}">${icon("more")}</button>${menu}</span></span></div>`;
+  });
+  const r = state.removedDoc;
+  if (r && r.ev === ev) rows.splice(Math.min(r.at, rows.length), 0, `<div class="rule-row doc-row doc-removed"><span class="doc-name">${icon("file")}<span class="rr-title">${esc(r.doc[1])} removed. I won't answer from it.</span></span><button class="btn btn-ghost" data-docundo="1">Undo</button></div>`);
+  return rows.join("");
+}
 function briefKnow() {
   const ev = state.briefEv, k = KNOW[ev], g = state.gapOpen;
   const menu = state.briefEvMenu ? `<div class="menu ev-menu">${EVENTS.map((e) => `<button class="menu-item" data-briefev="${e.id}"><span class="mi-ic"><span class="mi-swatch" style="background:${e.swatch}"></span></span><span>${esc(e.name)}</span>${e.id === ev ? icon("check") : '<span style="width:14px"></span>'}</button>`).join("")}</div>` : "";
@@ -1210,7 +1221,7 @@ function briefKnow() {
         <div class="set-title">Docs</div>
         <div class="set-help">What I answer from for this event.</div>
         <div class="set-card rules-card">
-          ${k.docs.map(([id, name, n]) => `<div class="rule-row doc-row ${state.flash === ev + ":" + id ? "flash" : ""}"><span class="doc-name">${icon("file")}<span class="rr-title">${esc(name)}</span></span><span class="doc-used">${state.setup ? "Read" : n ? `Used in ${n} ${n === 1 ? "reply" : "replies"}` : "New"}</span></div>`).join("")}
+          ${docRows(ev, k)}
           <button class="rule-row add">${icon("plus")}<span>Add a doc</span></button>
         </div>
       </div>
@@ -1712,7 +1723,7 @@ function nextBtn(c) {
 
 // ------------------------------------------------------------------ events
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-senddraft],[data-draftmode],[data-inbev],[data-docadd],[data-reply],[data-unreply],[data-sendmore],[data-todaydismiss],[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
+  const t = e.target.closest("[data-docremove],[data-docundo],[data-senddraft],[data-draftmode],[data-inbev],[data-docadd],[data-reply],[data-unreply],[data-sendmore],[data-todaydismiss],[data-newinbox],[data-cancelinbox],[data-saveinbox],[data-askidea],[data-navchat],[data-unstage],[data-view],[data-sel],[data-send],[data-done],[data-ev],[data-type],[data-urg],[data-by],[data-inbox],[data-fcat],[data-menu],[data-clear],[data-remove],[data-pick],[data-followup],[data-takeover],[data-search],[data-pulse],[data-go],[data-find],[data-ask],[data-check],[data-correct],[data-uncorrect],[data-settings],[data-more],[data-next],[data-hocancel],[data-hosend],[data-inbowner],[data-inbremove],[data-holdall],[data-stoplike],[data-delegate],[data-topic],[data-move],[data-renameopen],[data-aibar],[data-addline],[data-suggest],[data-aiapply],[data-addrule],[data-saverule],[data-else],[data-aiidea],[data-cancelrule],[data-showall],[data-brief],[data-briefev],[data-gap],[data-gapcancel],[data-gapsave],[data-doc],[data-limit],[data-addlimit],[data-cancellimit],[data-savelimit],[data-removelimit],[data-addtool],[data-test],[data-testbanner],[data-testtab],[data-testrow],[data-testfix],[data-testundo],[data-testimprove],[data-testrate],[data-testsave],[data-testsend],[data-testmode],[data-testidea],[data-setup],[data-guide],[data-guidereply],[data-guidesend],[data-chatmenu],[data-chatpick],[data-newchat],[data-chatwide]");
   if (!t) { if (state.menu || state.more || state.topicMenu) { state.menu = null; state.more = false; state.topicMenu = null; render(); } return; }
   if (!t.dataset.topic && !t.dataset.move) state.topicMenu = null;
   { const d = t.dataset; if ((d.sel && d.sel !== state.settled) || d.view || d.go || d.find || d.pulse) state.settled = null; } // moving on lets a finished thread leave Needs you
@@ -1894,6 +1905,12 @@ document.addEventListener("click", (e) => {
   if (d.aiapply) { const el = document.querySelector("[data-ai]"); if (el && el.value.trim()) aiApply(el.value); setTimeout(() => { const m = document.querySelector(".ai-msgs"); if (m) m.scrollTop = m.scrollHeight; }); setTimeout(() => document.querySelector("[data-ai]")?.focus()); }
   if (d.addline) { const t = { id: "t" + Date.now(), name: "New topic", obj: "clipboard", where: "me", until: "" }; state.topics.push(t); state.renaming = t.id; state.flash = t.id; setTimeout(() => { const el = document.querySelector("[data-rename]"); if (el) { el.focus(); el.select(); } }); }
   if (d.topic) state.topicMenu = state.topicMenu === d.topic ? null : d.topic;
+  if (d.docremove) {
+    const [ev, id] = d.docremove.split(":"), docs = KNOW[ev].docs, at = docs.findIndex((x) => x[0] === id);
+    if (at >= 0) { state.removedDoc = { ev, at, doc: docs[at] }; docs.splice(at, 1); }
+    state.topicMenu = null;
+  }
+  if (d.docundo && state.removedDoc) { const r = state.removedDoc; KNOW[r.ev].docs.splice(r.at, 0, r.doc); state.flash = r.ev + ":" + r.doc[0]; state.removedDoc = null; }
   if (d.move && d.move.startsWith("acc:")) {
     const [, id, k] = d.move.split(":");
     const a = state.access.find((x) => x.id === id);

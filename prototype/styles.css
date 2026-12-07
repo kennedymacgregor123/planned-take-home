@@ -1753,3 +1753,10 @@ button.rule-body:hover span:first-child { color: var(--text-primary); text-decor
 .menu-item.menu-locked { cursor: default; color: var(--text-subtle); }
 .menu-item.menu-locked:hover { background: none; }
 .menu-item.menu-locked .ic, .menu-item.menu-locked > svg { width: 14px; height: 14px; color: var(--text-subtle); }
+/* Docs: a quiet more button beside the usage, and an in-place undo after removing */
+.doc-right { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.doc-more { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-subtle); }
+.doc-more:hover, .doc-more:focus-visible { background: var(--bg-medium); color: var(--text-primary); }
+.doc-more .ic, .doc-more svg { width: 16px; height: 16px; }
+.doc-removed .rr-title { color: var(--text-secondary); font-weight: 400; }
+.doc-removed .doc-name .ic, .doc-removed .doc-name svg { opacity: .5; }
