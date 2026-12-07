@@ -1638,7 +1638,19 @@ function render() {
   const hoTa = document.querySelector("[data-handover]"); if (hoTa) fit(hoTa);
   const am = document.querySelector(".ai-msgs");
   if (am) {
-    if (hadPanel) { document.querySelector(".ai-panel").classList.add("steady"); am.scrollTop = oldTop; requestAnimationFrame(() => am.scrollTo({ top: am.scrollHeight, behavior: "smooth" })); }
+    if (hadPanel) {
+      // Jump to the bottom, then slide everything up from where it was, as one motion (no scroll fighting the message animation)
+      document.querySelector(".ai-panel").classList.add("steady");
+      const target = am.scrollHeight - am.clientHeight, delta = Math.round(target - oldTop);
+      am.scrollTop = target;
+      if (delta > 0 && delta < 600 && !calm.matches) {
+        const kids = [...am.children];
+        kids.forEach((k) => { k.style.transition = "none"; k.style.transform = `translateY(${delta}px)`; });
+        void am.offsetHeight;
+        kids.forEach((k) => { k.style.transition = "transform .34s cubic-bezier(.2,.7,.2,1)"; k.style.transform = ""; });
+        setTimeout(() => kids.forEach((k) => { k.style.transition = ""; }), 380);
+      }
+    }
     else am.scrollTop = am.scrollHeight;
   }
   if (!hadBanner) document.querySelector(".test-banner")?.classList.add("enter");
