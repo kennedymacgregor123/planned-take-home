@@ -342,7 +342,7 @@ const state = {
     { id: "agenda", name: "Agenda", sub: "Sessions, rooms and speakers", icon: "calendar", can: "read" },
   ],
   limits: [
-    { id: "L-safety", name: "Promises about safety", sub: "Allergies, medical needs and emergencies", where: "me", locked: "Always a person, never the agent" },
+    { id: "L-safety", name: "Promises about safety", where: "me", locked: "Always a person, never the agent" },
     { id: "L-refund", name: "Refunds", where: "me" },
     { id: "L-pay", name: "Payments over $1,000", where: "me" },
     { id: "L-contracts", name: "Contract changes", where: "me" },
@@ -1228,7 +1228,7 @@ function briefKnow() {
 // One action row: what it is, then who does it (same pill as rules)
 function limitRow(l) {
   const title = esc(l.name);
-  return `<div class="rule-row ${state.flash === l.id ? "flash" : ""}"><span class="rr-text"><span class="rr-title">${title}</span>${l.sub ? `<span class="rr-sub">${esc(l.sub)}</span>` : ""}${l.locked ? `<span class="rr-lock">${icon("lock")}${esc(l.locked)}</span>` : ""}</span>${actionBtn(l.id, l.where, !!l.locked, l.locked)}</div>`;
+  return `<div class="rule-row ${state.flash === l.id ? "flash" : ""}"><span class="rr-text"><span class="rr-title">${title}</span>${l.sub ? `<span class="rr-sub">${esc(l.sub)}</span>` : ""}</span>${actionBtn(l.id, l.where, !!l.locked, l.locked)}</div>`;
 }
 function limitGroup(title, help, list, where) {
   const nl = state.newLimit && state.newLimit.group === where ? state.newLimit : null;
